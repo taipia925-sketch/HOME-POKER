@@ -2580,6 +2580,7 @@ const resSorted=()=>S.res.slice().sort((a,b)=>String(a.reservedAt).localeCompare
 
 /* ===== Scrittura partita (una alla volta per documento) ===== */
 const wq={};
+let SAVE_QUIET=false;
 function saveGame(gid,fn,undoMsg){
   const prev=wq[gid]||Promise.resolve();
   const next=prev.then(async()=>{
@@ -2594,7 +2595,7 @@ function saveGame(gid,fn,undoMsg){
     }
     await db.doc('games/'+gid).set(g);
     S.games[gid]=g;render();
-    if(entry)toastUndo(entry.msg,()=>undoEntry(gid,entry.id));
+    if(entry&&!SAVE_QUIET)toastUndo(entry.msg,()=>undoEntry(gid,entry.id));
     return true;
   }).catch(e=>{toast(errMsg(e),'err');return false});
   wq[gid]=next;return next;
@@ -2965,7 +2966,8 @@ ${A?pinBar(adminPinOf(live.id)):''}
     h+=`<section class="hero stack" style="gap:16px"><div><h2 style="font-size:30px;line-height:1.08">Pronti a giocare?</h2><p class="mut" style="margin:8px 0 0">${realGames(gs).length?`Ultima serata: ${dDay(realGames(gs)[0].scheduledAt)} ${dMon(realGames(gs)[0].scheduledAt)}, ${eur(netPot(realGames(gs)[0]))} di montepremi.`:'Apri il tavolo, scegli chi gioca e la cassa si tiene da sola.'}</p></div><button class="btn" data-act="newgame">${ico('plus',18)} Nuova partita</button></section>`;
   }
   if(get>0||give>0)h+=`<div class="two"><button class="card tight tile" data-act="tab" data-t="classifica"><div class="mut xs">Da riscuotere</div><div class="num tval ${get>0?'green':'mut'}">${eur(get)}</div></button><button class="card tight tile" data-act="tab" data-t="classifica"><div class="mut xs">Da dare</div><div class="num tval ${give>0?'red':'mut'}">${eur(give)}</div></button></div>`;
-  if(cr.length)h+=`<div class="sec">Da riscuotere <small class="num">${eur(get)}</small></div><div class="list">${cr.map(x=>`<button class="li" data-act="detail" data-gid="${x.g.id}">${ava(pName(x.d.fromPlayerId,x.d.fromPlayerName),'xs')}<span class="grow"><b>${esc(pName(x.d.fromPlayerId,x.d.fromPlayerName))}</b><span class="mut xs"> · ${dDay(x.g.scheduledAt)} ${dMon(x.g.scheduledAt)}</span></span><b class="num green">${eur(x.d.remainingAmount)}</b>${ico('chevr',16)}</button>`).join('')}</div>`;
+  const cp=cr.length?debtPeopleList('get'):[];
+  if(cp.length)h+=`<div class="sec">Da riscuotere <small class="num">${eur(get)}</small></div><div class="list">${cp.map(x=>{const one=x.items.length===1?x.items[0]:null;return `<button class="li" data-act="dppay" data-k="${esc(x.k)}">${ava(x.name,'xs')}<span class="grow"><b>${esc(x.name)}</b><span class="mut xs"> · ${one?dDay(one.g.scheduledAt)+' '+dMon(one.g.scheduledAt):x.items.length+' serate'}</span></span><b class="num green">${eur(x.tot)}</b>${ico('chevr',16)}</button>`}).join('')}</div>`;
   if(mine.give.length)h+=`<div class="sec">Da dare <small class="num">${eur(give)}</small></div><div class="list">${mine.give.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).map(x=>`<button class="li" data-act="detail" data-gid="${x.gid}">${ava(x.who,'xs')}<span class="grow"><b>${esc(x.who)}</b><span class="mut xs"> · ${dDay(x.at)} ${dMon(x.at)}</span></span><b class="num red">${eur(x.amt)}</b>${ico('chevr',16)}</button>`).join('')}</div>`;
   if(live)h+=`<button class="btn ghost" style="margin-top:4px" data-act="newgame">${ico('plus',18)} Nuova partita</button>`;
   h+=`<div class="list" style="margin-top:10px"><a class="li" href="${inviteFriends()}" target="_blank" rel="noopener"><span class="lic">${ico('share',17)}</span><span class="grow">Invita gli amici nell'app</span>${ico('chevr',16)}</a></div>`;
@@ -7421,9 +7423,61 @@ function debtPeople(f){
   return `<div class="dp-sum ${get?'get':'give'}"><span>${get?'Ti devono in tutto':'Devi in tutto'}</span><b class="num">${eur(tot)}</b><span class="mut xs">${L.length} person${L.length===1?'a':'e'}</span></div>
 <div class="stack" style="gap:10px">${L.map(x=>{const open=!!F.open['dp:'+f+x.k];return `<div class="dp ${open?'open':''}">
 <button class="dp-h" data-act="dpopen" data-k="${esc(f+x.k)}" aria-expanded="${open}">${ava(x.name)}<span class="grow"><b>${esc(x.name)}</b><span class="mut xs">${x.items.length} serat${x.items.length===1?'a':'e'}</span></span><b class="num dp-amt ${get?'green':'red'}">${eur(x.tot)}</b><span class="mut chv">${ico('chev',16)}</span></button>
-${open?`<div class="dp-x">${x.items.sort((a,b)=>String(b.g.scheduledAt).localeCompare(String(a.g.scheduledAt))).map(it=>`<button class="li" data-act="detail" data-gid="${it.gid}"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?'Compensazione':'Serata di '+new Date(it.g.scheduledAt).toLocaleDateString('it-IT',{weekday:'long'})}</b><span class="mut xs" style="display:block">${[it.g.kind==='netting'?'':it.g.location?esc(it.g.location):plist(it.g).length+' giocatori',it.d.paidAmount>0?`pagati ${eur(it.d.paidAmount)} su ${eur(it.d.totalAmount)}`:''].filter(Boolean).join(' · ')}</span></span><b class="num">${eur(it.d.remainingAmount)}</b>${ico('chevr',16)}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
+${open?`<div class="dp-x">${get?`<button class="btn green" style="margin:2px 0 6px" data-act="dppay" data-k="${esc(x.k)}">${ico('check',18)} Segna un incasso da ${esc(x.name)}</button>`:''}${x.items.sort((a,b)=>String(b.g.scheduledAt).localeCompare(String(a.g.scheduledAt))).map(it=>`<button class="li" data-act="detail" data-gid="${it.gid}"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?'Compensazione':'Serata di '+new Date(it.g.scheduledAt).toLocaleDateString('it-IT',{weekday:'long'})}</b><span class="mut xs" style="display:block">${[it.g.kind==='netting'?'':it.g.location?esc(it.g.location):plist(it.g).length+' giocatori',it.d.paidAmount>0?`pagati ${eur(it.d.paidAmount)} su ${eur(it.d.totalAmount)}`:''].filter(Boolean).join(' · ')}</span></span><b class="num">${eur(it.d.remainingAmount)}</b>${ico('chevr',16)}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
 }
 H.dpopen=function(d){const k='dp:'+d.k;F.open[k]=!F.open[k];render()};
+
+/* ---------- incasso in un colpo solo: tutto quello che una persona ti deve, su tutte le serate ----------
+   Si scala dalle serate più vecchie. Ogni serata tiene la sua riga nella cronologia, come prima. */
+function personCredits(k){const x=debtPeopleList('get').find(p=>p.k===k);if(!x)return null;x.items.sort((a,b)=>String(a.g.scheduledAt).localeCompare(String(b.g.scheduledAt)));return x}
+async function authMine(){
+  const b=bioMine();
+  if(bioFreshUi()){F.bioOk=0}
+  else if(b&&!F.usePin&&!PIN_RE.test(F.pinp)){
+    try{await bioAssert(b.cred)}catch(e){F.usePin=true;render();toast('Face ID non riuscito: scrivi il PIN','err');return false}
+  }else{const ok=await checkMyPin(F.pinp);if(ok===null)return false;if(!ok){toast('PIN sbagliato, riprova','err');return false}}
+  F.pinp='';return true;
+}
+async function dpCollect(k,amt){
+  const x=personCredits(k);if(!x)return;
+  if(!(await authMine()))return;
+  let left=amt==null?x.tot:Math.min(amt,x.tot),got=0,n=0;const now=new Date().toISOString();
+  SAVE_QUIET=true;
+  try{
+    for(const it of x.items){
+      if(left<=0)break;
+      let paid=0;
+      const ok=await saveGame(it.gid,g=>{
+        const d=(g.debts||[]).find(y=>y.debtId===it.d.debtId);if(!d||!(d.remainingAmount>0))return false;
+        paid=0;let l=left;
+        d.transactions.filter(t=>t.status==='PENDING').forEach(t=>{if(l<=0)return;if(t.amount<=l){l-=t.amount;paid+=t.amount;dPayFull(d,t.subId,now)}else{dPartial(d,t.subId,l,now);paid+=l;l=0}});
+        return paid>0?undefined:false;
+      },()=>`Incasso da ${x.name}: ${eur(paid)}`);
+      if(ok){left-=paid;got+=paid;n++}
+    }
+  }finally{SAVE_QUIET=false}
+  if(got>0){SH=null;render();toast(`Segnati ${eur(got)} ricevuti da ${x.name}${n>1?` (${n} serate)`:''}`,'ok')}
+}
+H.dppay=function(d){F.pay={partial:false,v:''};F.pinp='';openSheet({type:'dppay',k:d.k})};
+H.dppart=function(){F.pay.partial=true;render()};
+H.dpfull=function(){if(SH&&SH.type==='dppay')dpCollect(SH.k,null)};
+H.dppartok=function(){const a=parseEur(F.pay.v);if(SH&&SH.type==='dppay'&&a>0)dpCollect(SH.k,a)};
+const _sheetDpPay=sheetHtml;
+sheetHtml=function(){
+  if(!(SH&&SH.type==='dppay'))return _sheetDpPay();
+  const x=personCredits(SH.k);if(!x){SH=null;return ''}
+  const perm={can:true,needPin:true},pr=pinReady(perm),pv=parseEur(F.pay.v),many=x.items.length>1;
+  const rows=x.items.map(it=>`<div class="li" style="cursor:default"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?'Compensazione':'Serata'}</b>${it.d.paidAmount>0?`<span class="mut xs" style="display:block">già dati ${eur(it.d.paidAmount)}</span>`:''}</span><b class="num green">${eur(it.d.remainingAmount)}</b></div>`).join('');
+  return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Incasso da ${esc(x.name)}"><div class="grab"></div><div class="sheet-body">
+<div class="row sp"><h2 style="font-size:22px">Incasso da ${esc(x.name)}</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+<div class="row" style="gap:12px">${ava(x.name)}<div class="grow"><div class="mut sm">${esc(x.name)} ti deve in tutto</div><div class="num" style="font-size:30px;font-weight:800;color:var(--green)">${eur(x.tot)}</div></div></div>
+${many?`<div class="list">${rows}</div><p class="mut xs" style="margin:0">Se ti dà solo una parte, si scala dalle serate più vecchie.</p>`:''}
+${pinField(perm)}
+<button class="btn green" data-act="dpfull" ${pr?'':'disabled'}>${ico('check',18)} Ricevuti tutti i ${eur(x.tot)}</button>
+${F.pay.partial?`<label class="field"><span>Quanto ti ha dato?</span><input class="in big-n" id="dp-v" inputmode="decimal" data-bind="pay.v" value="${esc(F.pay.v)}" placeholder="Es. 20,00"></label>
+<button class="btn" data-act="dppartok" ${pv>0&&pv<x.tot&&pr?'':'disabled'}>${pv>0&&pv<x.tot?`Registra ${eur(pv)} · restano ${eur(x.tot-pv)}`:'Registra'}</button>`:`<button class="btn ghost" data-act="dppart">Mi ha dato solo una parte</button>`}
+</div></div></div>`;
+};
 
 
 /* ---------- il tuo animale: compare sulla tua fiche al posto delle iniziali ---------- */
@@ -9292,7 +9346,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1795858064088';
+const APP_VERSION='1796514199033';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
