@@ -85,6 +85,7 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIF)
         Notifier.channel(this)
+        Push.refresh(this)
         Refresh.schedule(this)
         if (Store.token(this) != null) Refresh.now(this)
     }
@@ -111,7 +112,10 @@ class MainActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (web.canGoBack()) web.goBack() else moveTaskToBack(true)
+        // l'app decide: chiude la finestra aperta o torna alla schermata precedente; se non c'è niente da chiudere, va in background
+        web.evaluateJavascript("(window.hpBack&&window.hpBack())?'1':'0'") { r ->
+            if (r?.contains("1") != true) { if (web.canGoBack()) web.goBack() else moveTaskToBack(true) }
+        }
     }
 
     private inner class Client : WebViewClient() {
@@ -142,7 +146,16 @@ class MainActivity : Activity() {
         }
     }
 
+    /** link esterni (news, PayPal…): si aprono in una scheda dentro l'app, con la X per tornare */
     private fun open(u: Uri) {
+        if (u.scheme == "http" || u.scheme == "https") {
+            try {
+                val ct = androidx.browser.customtabs.CustomTabsIntent.Builder()
+                    .setDefaultColorSchemeParams(androidx.browser.customtabs.CustomTabColorSchemeParams.Builder().setToolbarColor(getColor(R.color.felt_dark)).build())
+                    .setShowTitle(true).setShareState(androidx.browser.customtabs.CustomTabsIntent.SHARE_STATE_ON).build()
+                ct.launchUrl(this, u); return
+            } catch (_: Exception) {}
+        }
         try { startActivity(Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE)) } catch (_: Exception) {}
     }
 
@@ -234,5 +247,7 @@ class MainActivity : Activity() {
         }
         @JavascriptInterface fun save(name: String, dataUrl: String) = runOnUiThread { saveFile(name, dataUrl) }
         @JavascriptInterface fun version(): String = BuildConfig.VERSION_NAME
+        /** gettone Firebase di questo telefono ("" se le notifiche immediate non sono attive) */
+        @JavascriptInterface fun pushToken(): String = Push.token(this@MainActivity)
     }
 }

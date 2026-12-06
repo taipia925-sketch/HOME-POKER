@@ -7,7 +7,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.58.0";
 import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
 
 const HE=(()=>{
-const RANKS='23456789TJQKA',SUITS='shdc',NS=9,NEXT_DELAY=4000,HIST=25;
+const RANKS='23456789TJQKA',SUITS='shdc',NS=9,NEXT_DELAY=7000,HIST=25;
 const LONELY_MS=150000,AWAY_MS=420000;
 const LV=[1,1.5,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,150,200];
 const rv=c=>RANKS.indexOf(c[0])+2;

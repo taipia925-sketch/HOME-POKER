@@ -48,6 +48,13 @@ android {
 }
 
 dependencies {
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-messaging")
     implementation("androidx.webkit:webkit:1.12.1")
+    implementation("androidx.browser:browser:1.8.0")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
 }
+
+// Notifiche immediate (Firebase): si accendono quando c'è app/google-services.json, preso dal progetto Firebase.
+// Senza il file l'app funziona lo stesso, con il controllo ogni 15 minuti.
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")

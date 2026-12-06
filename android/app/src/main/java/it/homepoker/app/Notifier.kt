@@ -25,6 +25,14 @@ object Notifier {
             })
     }
 
+    /** notifica arrivata con Firebase: subito, con il suo collegamento dentro l'app */
+    fun push(c: Context, title: String, body: String, url: String, tag: String) {
+        channel(c)
+        if (tag.startsWith("chat-") && MainActivity.visible) return
+        val full = if (url.startsWith("./")) BuildConfig.WEB_URL + url.removePrefix("./") else BuildConfig.WEB_URL
+        val id = if (tag.isNotEmpty()) 1000 + (tag.hashCode() and 0xffff) else (System.currentTimeMillis() % 100000).toInt()
+        show(c, id, title, body, full)
+    }
     fun clearChat(c: Context) = c.getSystemService(NotificationManager::class.java).cancel(ID_CHAT)
 
     private fun prefs(c: Context) = c.getSharedPreferences("homepoker_notif", Context.MODE_PRIVATE)
@@ -47,7 +55,7 @@ object Notifier {
             if (seen >= 0 && id > seen) fresh.add(m.optString("who") to m.optString("text"))
         }
         if (maxId != seen) p.edit().putLong("lastMsg", maxId).apply()
-        if (fresh.isNotEmpty() && !MainActivity.visible) {
+        if (fresh.isNotEmpty() && !MainActivity.visible && Push.token(c).isEmpty()) {
             val n = now.optInt("chat").coerceAtLeast(fresh.size)
             val style = Notification.InboxStyle().setSummaryText(tname)
             fresh.takeLast(5).forEach { (w, t) -> style.addLine(if (w.isNotEmpty()) "$w: $t" else t) }
