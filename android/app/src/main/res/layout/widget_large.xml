@@ -89,7 +89,7 @@
             android:gravity="center"
             android:orientation="vertical">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Ti devono" android:textColor="#A4B0A8" android:textSize="12sp" android:fontFamily="@font/is_semibold" />
+                android:text="Da riscuotere" android:textColor="#B4BEB8" android:textSize="12sp" android:fontFamily="@font/is_semibold" />
             <TextView android:id="@+id/owed" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:maxLines="1" android:text="65 €" android:textColor="#46DA80" android:textSize="26sp"
                 android:letterSpacing="-0.02" android:fontFamily="@font/bricolage_heavy" />
@@ -104,7 +104,7 @@
             android:gravity="center"
             android:orientation="vertical">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Devi" android:textColor="#A4B0A8" android:textSize="12sp" android:fontFamily="@font/is_semibold" />
+                android:text="Da dare" android:textColor="#B4BEB8" android:textSize="12sp" android:fontFamily="@font/is_semibold" />
             <TextView android:id="@+id/owe" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:maxLines="1" android:text="23,50 €" android:textColor="#FF5C50" android:textSize="26sp"
                 android:letterSpacing="-0.02" android:fontFamily="@font/bricolage_heavy" />
