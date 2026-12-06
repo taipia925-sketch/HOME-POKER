@@ -32,6 +32,7 @@ const strip = (s) => decode(decode(s).replace(/<[^>]*>/g, " ")).replace(/\s+/g, 
 const tagOf = (x, t) => { const m = x.match(new RegExp(`<${t}(?:\\s[^>]*)?>([\\s\\S]*?)</${t}>`, "i")); return m ? m[1] : ""; };
 const attrOf = (x, t, a) => { const m = x.match(new RegExp(`<${t}\\b[^>]*\\b${a}=["']([^"']+)["']`, "i")); return m ? decode(m[1]) : ""; };
 
+const BROKEN = /jamma/i;
 function parse(xml, feed) {
   const out = [];
   const items = xml.match(/<item\b[\s\S]*?<\/item>/gi) || xml.match(/<entry\b[\s\S]*?<\/entry>/gi) || [];
@@ -48,7 +49,12 @@ function parse(xml, feed) {
     let desc = feed.src ? strip(rawDesc).slice(0, 220) : "";
     if (desc && desc.length === 220) desc = desc.replace(/\s\S*$/, "") + "…";
     if (!title || !/^https?:\/\//.test(link)) continue;
-    out.push({ title: title.slice(0, 200), link, when, src: src || "", img, desc, lang: feed.lang, tag: feed.tag || classify(title + " " + desc) });
+    // la testata: serve per mostrare il suo logo quando l'articolo non ha un'immagine
+    let site = "";
+    try { site = new URL(attrOf(it, "source", "url") || (feed.src ? feed.url : link)).host.replace(/^www\./, ""); } catch { /* niente */ }
+    // fonti che aprono pagine rotte: non si mostrano
+    if (BROKEN.test(src) || BROKEN.test(site)) continue;
+    out.push({ title: title.slice(0, 200), link, when, src: src || "", site, img, desc, lang: feed.lang, tag: feed.tag || classify(title + " " + desc) });
   }
   return out;
 }

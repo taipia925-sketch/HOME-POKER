@@ -47,6 +47,51 @@ export async function dropMuted(db: any, table_id: string, accounts: string[]) {
   return accounts.filter((a) => !muted.has(a));
 }
 
+
+/* ---------- Firebase Cloud Messaging: notifiche immediate per l'app Android ----------
+   Si accende quando nei Secrets delle Edge Functions c'è FCM_SERVICE_ACCOUNT (il file JSON
+   dell'account di servizio di Firebase). I telefoni con l'app salvano il loro gettone come
+   endpoint "fcm:<gettone>". Senza il secret queste iscrizioni vengono semplicemente saltate. */
+type SA = { client_email: string; private_key: string; project_id: string; token_uri?: string };
+let saCache: SA | null | undefined;
+const sa = (): SA | null => {
+  if (saCache !== undefined) return saCache;
+  try { const r = Deno.env.get("FCM_SERVICE_ACCOUNT"); saCache = r ? JSON.parse(r) as SA : null; } catch { saCache = null; }
+  return saCache;
+};
+let fcmTok: { t: string; e: number } | null = null;
+async function fcmAccess(): Promise<string | null> {
+  const a = sa();
+  if (!a) return null;
+  if (fcmTok && fcmTok.e > Date.now() + 60_000) return fcmTok.t;
+  const now = Math.floor(Date.now() / 1000), aud = a.token_uri ?? "https://oauth2.googleapis.com/token";
+  const head = b64u(enc.encode(JSON.stringify({ alg: "RS256", typ: "JWT" })));
+  const claim = b64u(enc.encode(JSON.stringify({ iss: a.client_email, scope: "https://www.googleapis.com/auth/firebase.messaging", aud, iat: now, exp: now + 3600 })));
+  const pem = a.private_key.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, enc.encode(head + "." + claim)));
+  const r = await fetch(aud, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: head + "." + claim + "." + b64u(sig) }) });
+  const j = await r.json();
+  if (!j.access_token) { console.error("fcm auth", JSON.stringify(j).slice(0, 300)); return null; }
+  fcmTok = { t: j.access_token, e: Date.now() + (j.expires_in ?? 3600) * 1000 };
+  return fcmTok.t;
+}
+// risultato: "ok", "gone" (gettone scaduto: va cancellato) oppure un messaggio d'errore
+async function fcmSend(token: string, data: Record<string, string>): Promise<string> {
+  const a = sa(), at = await fcmAccess();
+  if (!a || !at) return "no_config";
+  const r = await fetch(`https://fcm.googleapis.com/v1/projects/${a.project_id}/messages:send`, {
+    method: "POST", headers: { Authorization: "Bearer " + at, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: { token, data, android: { priority: "HIGH", ttl: "86400s" } } }),
+  });
+  if (r.ok) return "ok";
+  const t = await r.text();
+  if (r.status === 404 || /UNREGISTERED|INVALID_ARGUMENT.*registration/i.test(t)) return "gone";
+  return `${r.status} ${t.slice(0, 160)}`;
+}
+
 type Msg = { title?: unknown; body?: unknown; url?: unknown; tag?: unknown; mid?: unknown };
 // deno-lint-ignore no-explicit-any
 export async function sendTo(db: any, table_id: string, accounts: string[], m: Msg) {
@@ -66,7 +111,15 @@ export async function sendTo(db: any, table_id: string, accounts: string[], m: M
   let sent = 0;
   const failed: { host: string; code: number | null; msg: string }[] = [];
   await Promise.all((subs ?? []).map(async (s: { endpoint: string; p256dh: string; auth: string; account_id: string }) => {
-    const host = (() => { try { return new URL(s.endpoint).host; } catch { return "?"; } })();
+    const host = (() => { try { return new URL(s.endpoint).host; } catch { return s.endpoint.startsWith("fcm:") ? "fcm" : "?"; } })();
+    if (s.endpoint.startsWith("fcm:")) {
+      // app Android: messaggio di soli dati, la notifica la disegna l'app (titolo, testo, dove aprire)
+      const r = await fcmSend(s.endpoint.slice(4), { title: base.title, body: base.body, url: base.url, tag: base.tag ?? "" });
+      if (r === "ok") sent++;
+      else if (r === "gone") await db.from("hpl_push_subs").delete().eq("endpoint", s.endpoint);
+      else if (r !== "no_config") failed.push({ host, code: null, msg: r });
+      return;
+    }
     try {
       let payload: Record<string, unknown> = base;
       if (isChat) {

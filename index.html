@@ -93,7 +93,7 @@ p{text-wrap:pretty}
 /* ---------- struttura ---------- */
 .app{max-width:480px;margin:0 auto;min-height:100dvh;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 /* con la barra in basso: altezza della barra + distanza dal fondo + area sicura + 24px di respiro */
-.app:has(>nav.tabs){padding-bottom:calc(var(--navh,66px) + 12px + env(safe-area-inset-bottom,0px) + 24px)}
+.app:has(>nav.tabs){padding-bottom:calc(var(--navh,66px) + 12px + env(safe-area-inset-bottom,0px) + 40px)}
 .app.sg:has(>nav.tabs) .pg{padding-bottom:calc(var(--navh,66px) + 12px + env(safe-area-inset-bottom,0px) + 24px)}
 .wrap{max-width:480px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 150px}
 .hd{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 14px;transition:padding .3s var(--ease),background-color .3s,box-shadow .3s}
@@ -2527,6 +2527,55 @@ html.hp-hidden *,html.hp-hidden *::before,html.hp-hidden *::after{animation-play
 .gd-pay>div.bj{background:rgba(255,194,26,.12);box-shadow:inset 0 0 0 1px rgba(255,194,26,.4)}
 .gd-pay>div.lose{background:rgba(255,92,80,.1);box-shadow:inset 0 0 0 1px rgba(255,92,80,.35)}
 .gd-pay i{font-style:normal;font-weight:800;color:#fff}.gd-pay span{color:#D8D2DD}
+
+/* ---- il testo dell'interfaccia non si seleziona trascinando il dito ---- */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],[contenteditable] *,.sel,.sel *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+.cmsg.res{display:block;max-width:100%;padding:0;background:none}
+.cmsg.res .ch-res{font-size:14px}
+.rk-d{margin-top:1px;white-space:normal!important;overflow:visible!important}
+
+.field>span .opt{font-style:normal;font-weight:500;font-size:12px;color:var(--mut);margin-left:4px}
+.wrap.has-bar{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.gst{display:inline-block;margin-left:5px;font-style:normal;font-size:10px;font-weight:700;color:var(--gold-l);background:rgba(255,194,26,.14);border-radius:6px;padding:0 5px;vertical-align:1px}
+.paylist{display:flex;flex-direction:column;gap:6px}
+.payrow{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--hair);text-align:left;color:#fff;font-weight:600}
+.paytag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:10px;color:var(--red-l);background:var(--red-bg)}
+.payrow.on .paytag{color:#062614;background:linear-gradient(180deg,#7CEBA6,#2FC46C)}
+
+.pm-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--hair)}
+.pm-row .grow{display:flex;flex-direction:column;gap:2px;min-width:0}.pm-row .grow b{font-size:14px}.pm-row .grow span{font-size:13px;overflow-wrap:anywhere}
+.pm-row .btn-s{min-height:40px;white-space:nowrap}
+.in.bad{box-shadow:inset 0 0 0 1.5px var(--red)!important}
+.prof-page .phead{margin-top:6px}
+.bot-st{font-style:normal;font-size:11px;opacity:.75}
+.sg-bank{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:rgba(255,194,26,.08);box-shadow:inset 0 0 0 1px rgba(255,194,26,.3)}
+.sg-bank-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#2A1600;background:var(--cta-soft)}
+.sg-bank .grow{display:flex;flex-direction:column;gap:2px;min-width:0}.sg-bank b{font-size:17px;color:var(--gold-l)}.sg-bank span{font-size:12px;color:var(--mut);line-height:1.35}
+
+/* ---- tavolo: gerarchia dei pulsanti (lascia neutro, chiama secondario, punta/rilancia principale) ---- */
+.vt3.vt3 .t3-go.fold,.t3-go.fold{background:#2E2F35!important;color:#D9DAE0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!important}
+.vt3.vt3 .t3-go.fold.warn{background:#4A2A2E!important;color:#FFB4AC!important;box-shadow:inset 0 0 0 1.5px #FF8A80!important}
+.vt3.vt3 .t3-go.call,.t3-go.call{background:rgba(255,255,255,.1)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)!important}
+.vt3.vt3 .t3-go.raise,.t3-go.raise{background:var(--cta)!important;color:#2A1600!important;box-shadow:0 8px 20px -10px rgba(255,194,26,.7)!important}
+.t3-go small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.t3-tline{display:flex;align-items:center;gap:8px}.t3-tline .t3-tbar{flex:1}
+.t3-tsec{flex:none;min-width:34px;text-align:right;font-weight:800;font-size:13px;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.t3-tsec.late{color:#FF7468}
+.vt3 .t3-tbar.late i{background:linear-gradient(90deg,#FF7468,#E2392C)!important}
+.t3-quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.t3-quick button{min-height:36px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.t3-quick button.on{color:#2A1600;background:var(--cta-soft)}
+.t3-quick button:disabled{opacity:.35}
+
+/* blackjack: pulsanti spenti grigi e poco visibili; scritta del tavolo leggibile */
+.bj .t3-go:disabled{background:#2A2B30!important;color:#7D7F87!important;box-shadow:none!important;opacity:.55}
+.bj-arc text{fill:rgba(255,236,190,.95)!important;font-weight:800!important;letter-spacing:.06em;font-size:19px!important}
+.bj-arc text.s{fill:rgba(255,255,255,.9)!important;font-size:16px!important}
+/* tavolo: l'azione (passa, buio…) è un badge sotto il nome, non sopra */
+.vt3.vt3 .s3-act,.vt3.vt3.many .s3-act{top:auto!important;bottom:-22px}
+.nw-th.logo{background:#F4F1EA!important}.nw-th.logo img{object-fit:contain!important;padding:12px;width:100%;height:100%}
 </style>
 
 <div id="app"></div>
@@ -3051,7 +3100,7 @@ function rankRow(r,i,bal){
   const items=(list,cls)=>list.slice().sort((x,y)=>String(y.at).localeCompare(String(x.at))).map(x=>`<button class="li" data-act="detail" data-gid="${x.gid}">${ava(x.who,'xs')}<span class="grow"><b>${esc(x.who)}</b><span class="mut xs"> · ${dDay(x.at)} ${dMon(x.at)}</span></span><b class="num ${cls}">${eur(x.amt)}</b></button>`).join('');
   const sub=[`${r.n} serat${r.n===1?'a':'e'}`,`${r.w} in attivo`];
   return `<div class="card rk ${open?'open':''}">
-<button class="row rkh" data-act="rk" data-k="${esc(k)}">${(r.v!=null?r.v:r.tot)?`<span class="rk-bar ${r.pct?'up':(r.v!=null?r.v:r.tot)>0?'up':'dn'}" style="width:${Math.max(4,Math.round(Math.abs(r.v!=null?r.v:r.tot)/RKMAX*100))}%"></span>`:''}<span class="medal ${i>=0&&i<3?'m'+(i+1):''}">${i>=0?i+1:'·'}</span>${ava(r.name,'s')}<div class="grow" style="min-width:0"><div class="nm">${esc(r.name)}</div><div class="mut xs">${sub.join(' · ')}</div>${get||give?`<div class="xs" style="margin-top:1px">${get?`<span class="green">da riscuotere ${eurS(get)}</span>`:''}${get&&give?'<span class="mut"> · </span>':''}${give?`<span class="red">da dare ${eurS(give)}</span>`:''}</div>`:''}</div><b class="num rkamt ${r.pct?'gold':(r.v!=null?r.v:r.tot)>0?'green':(r.v!=null?r.v:r.tot)<0?'red':'mut'}">${r.vs||sgnS(r.tot)}</b><span class="mut chv">${ico('chev',16)}</span></button>
+<button class="row rkh" data-act="rk" data-k="${esc(k)}"><span class="medal ${i>=0&&i<3?'m'+(i+1):''}">${i>=0?i+1:'·'}</span>${ava(r.name,'s')}<div class="grow" style="min-width:0"><div class="nm">${esc(r.name)}</div><div class="mut xs">${sub.join(' · ')}</div>${get?`<div class="xs rk-d green">da riscuotere ${eurS(get)}</div>`:''}${give?`<div class="xs rk-d red">da dare ${eurS(give)}</div>`:''}</div><b class="num rkamt ${r.pct?'gold':(r.v!=null?r.v:r.tot)>0?'green':(r.v!=null?r.v:r.tot)<0?'red':'mut'}">${r.vs||sgnS(r.tot)}</b><span class="mut chv">${ico('chev',16)}</span></button>
 ${open?`<div class="rkx"><button class="btn-s go" style="width:100%" data-act="pstats" data-k="${esc(k)}">${ico('bars',16)} Statistiche di ${esc(r.name)}</button>
 ${b.get.length?`<div class="cap">Da riscuotere ${eur(get)} da</div><div class="list in">${items(b.get,'green')}</div>`:''}
 ${b.give.length?`<div class="cap">Da dare ${eur(give)} a</div><div class="list in">${items(b.give,'red')}</div>`:''}
@@ -3148,30 +3197,7 @@ function ngVals(){
   const ok=n.host.trim()&&n.date&&n.time&&buy>0&&chips>0&&(seats===null||(seats>=2&&seats<=50));
   return {buy,chips,seats,ok:!!ok};
 }
-function vNew(){
-  const n=F.ng,v=ngVals(),ts=targetsFrom(n.sel),rb=rubrica().filter(p=>p.reg),all=rb.length&&rb.every(p=>n.sel[p.id]);
-  return `<div class="wrap">${backBtn('home','Indietro')}
-<h1>Nuova partita</h1>
-<div class="stack" style="margin-top:16px;gap:14px">
-<div class="card stack" style="gap:12px"><div class="row sp"><div class="lbl in">Chi gioca</div><button class="link" style="min-height:36px" data-act="nselall">${all?'Nessuno':'Tutti'}</button></div>
-${rb.length?`<div class="pgrid">${rb.map(p=>`<button class="pick ${n.sel[p.id]?'on':''}" data-act="nsel" data-id="${p.id}">${ava(p.name,'xs')}<span class="pnm">${esc(p.name)}</span><span class="tick">${ico('check',14)}</span></button>`).join('')}</div>`:''}
-${rb.length<2?`<div class="box o sm">Per giocare servono almeno 2 giocatori registrati nel tavolo.</div>`:''}
-<a class="link" style="align-self:flex-start;min-height:36px" href="${inviteFriends()}" target="_blank" rel="noopener">${ico('share',16)}&nbsp;Invita qualcuno nell'app</a></div>
-<div class="card stack" style="gap:14px"><div class="lbl in">Buy-in</div>
-<div class="cgrid">${[500,1000,2000,5000].map(c=>`<button class="chip t ${!n.custom&&n.buy===c?'on':''}" data-act="nbuy" data-v="${c}">${c/100} €</button>`).join('')}<button class="chip t ${n.custom?'on':''}" data-act="nbuy" data-v="custom">Altro</button></div>
-${n.custom?`<input class="in" id="ng-cv" inputmode="decimal" data-bind="ng.cv" value="${esc(n.cv)}" placeholder="Importo in euro, es. 15,50">`:''}
-<label class="field"><span>Fiches per buy-in</span><input class="in" id="ng-chips" inputmode="numeric" data-bind="ng.chips" value="${esc(n.chips)}"><span class="xs num">${v.buy>0&&v.chips>0?`${eur(v.buy)} = ${fch(v.chips)} fiches`:'Inserisci importo e fiches validi'}</span></label>
-<div class="field"><span>Il primo buy-in è</span><div class="seg" style="align-self:stretch"><button class="${n.pstatus==='PAID'?'on':''}" style="flex:1" data-act="nst" data-s="PAID">Già pagato</button><button class="${n.pstatus==='PENDING'?'on':''}" style="flex:1" data-act="nst" data-s="PENDING">Da pagare</button></div></div></div>
-<div class="card"><button class="row sp" style="width:100%;text-align:left;min-height:40px" data-act="ngmore"><span><span class="lbl in" style="margin:0;display:block">Dettagli serata</span><span class="mut sm">${esc(dDay(n.date+'T12:00'))} ${esc(dMon(n.date+'T12:00'))} · ${esc(n.time)}${n.loc?' · '+esc(n.loc):''}</span></span><span class="gold">${ico(F.ngMore?'chevu':'chev',20)}</span></button>
-${F.ngMore?`<div class="stack" style="gap:14px;margin-top:14px">
-<div class="two"><label class="field"><span>Data</span><input class="in" id="ng-date" type="date" data-bind="ng.date" data-ev="change" value="${esc(n.date)}"></label>
-<label class="field"><span>Ora</span><input class="in" id="ng-time" type="time" data-bind="ng.time" data-ev="change" value="${esc(n.time)}"></label></div>
-<label class="field"><span>Luogo (opzionale)</span><input class="in" id="ng-loc" data-bind="ng.loc" value="${esc(n.loc)}" placeholder="Casa di Giovanni, via Roma 1"></label>
-<label class="field"><span>Posti al tavolo (opzionale)</span><input class="in" id="ng-seats" inputmode="numeric" data-bind="ng.seats" value="${esc(n.seats)}" placeholder="Da 2 a 50"></label>
-<label class="field"><span>Chi gestisce la cassa</span><input class="in" id="ng-host" data-bind="ng.host" value="${esc(n.host)}" placeholder="Il tuo nome"><span class="xs">Riceve il PIN Admin per modificare la partita.</span></label></div>`:''}</div>
-</div></div>
-<div class="bar"><div class="bar-in"><button class="btn" data-act="creategame" ${v.ok&&ts.length>=2&&canWrite?'':'disabled'}>${ts.length>=2?`Inizia con ${ts.length} giocatori · ${v.buy>0?eur(v.buy*ts.length):'—'}`:'Scegli almeno 2 giocatori'}</button></div></div>`;
-}
+function vNew(){return vNewImpl()}
 /* --- Prenotazioni, inviti --- */
 function seatsText(g,n){
   if(g.maxSeats){const m=g.maxSeats;return `${Math.min(n,m)}/${m} posti occupati · ${Math.max(m-n,0)} liberi${n>m?` · ${n-m} in attesa`:''}`}
@@ -4356,8 +4382,8 @@ function nettingBanner(){
   rows.sort((x,y)=>((y.r&&y.r.to===S.me.id)?1:0)-((x.r&&x.r.to===S.me.id)?1:0));
   const inc=rows.filter(x=>x.r&&x.r.to===S.me.id);
   const row=x=>{const d=x.tO-x.iO,inq=x.r&&x.r.to===S.me.id,out=x.r&&x.r.from===S.me.id;
-    const sub=inq?`<span class="xs" style="display:block;color:var(--gold-l);font-weight:600">Ti chiede di compensare · tocca per rispondere</span>`:out?`<span class="mut xs" style="display:block">Richiesta inviata · aspetta che accetti</span>`:`<span class="mut xs" style="display:block">Devi ${eurS(x.iO)} · ti deve ${eurS(x.tO)}</span>`;
-    return `<button class="li" data-act="netting" data-pid="${esc(x.o)}">${ava(x.on,'xs')}<span class="grow" style="min-width:0"><b>${esc(x.on)}</b>${sub}</span>${x.gone?'':`<b class="num ${d>0?'green':d<0?'red':''}" style="white-space:nowrap">${d?(d>0?'+':'−')+eur(Math.abs(d)):'pari'}</b>`}${ico('chevr',16)}</button>`};
+    const sub=inq?`<span class="xs" style="display:block;color:var(--gold-l);font-weight:600">Ti chiede di compensare · tocca per rispondere</span>`:out?`<span class="mut xs" style="display:block">Richiesta inviata · aspetta che accetti</span>`:`<span class="mut xs" style="display:block">Devi ${eurS(x.iO)} · ti deve ${eurS(x.tO)}</span><span class="xs" style="display:block;font-weight:700;color:${d>0?'var(--green)':d<0?'var(--red-l)':'var(--ivory)'}">${d>0?`Resta: ${esc(firstNm(x.on))} ti deve ${eurS(d)}`:d<0?`Resta: devi ${eurS(-d)} a ${esc(firstNm(x.on))}`:'Risultato: siete pari'}</span>`;
+    return `<button class="li" data-act="netting" data-pid="${esc(x.o)}">${ava(x.on,'xs')}<span class="grow" style="min-width:0"><b>${esc(x.on)}</b>${sub}</span>${ico('chevr',16)}</button>`};
   const title=inc.length?(inc.length===1?`${esc(inc[0].on)} ti chiede di compensare`:`${inc.length} richieste di compensazione`):'Vi dovete soldi a vicenda';
   return `<div class="card stack netb" style="gap:6px;padding:14px 16px 8px"><div class="row" style="gap:12px"><span class="suit">${ico('link',20)}</span><div class="grow"><div style="font-weight:700">${title}</div><div class="mut xs">Compensa: si fa la differenza e resta un solo debito</div></div></div><div class="list">${rows.map(row).join('')}</div></div>`;
 }
@@ -4761,7 +4787,7 @@ tabSerata=function(D){
   return h;
 };
 const _tabClassF=tabClassifica;
-tabClassifica=function(D){const nb=nettingBanner();return (nb?nb:'')+_tabClassF(D)};
+tabClassifica=function(D){return _tabClassF(D)};
 /* ---------- Storico: solo le partite, nuovo layout ---------- */
 F.stf=LS.get('stf','all');
 tabStorico=function(D){
@@ -4783,7 +4809,7 @@ tabStorico=function(D){
 <div class="hs-top"><div><div class="mut sm">Serate del gruppo</div><div class="bignum" style="font-size:44px">${closed.length}</div></div><div style="text-align:right"><div class="mut sm">Montepremi totale</div><div class="hs-big num">${eurS(totPot)}</div><div class="mut xs">media ${eurS(Math.round(totPot/Math.max(1,closed.length)/100)*100)} a serata</div></div></div>
 ${mine.length?`<div class="hs-me"><div class="grow"><div class="mut xs">Il tuo bilancio · hai giocato ${mine.length} serat${mine.length===1?'a':'e'} su ${closed.length}, ${myWins} in attivo</div><div class="hs-big num ${myTot>0?'green':myTot<0?'red':''}">${sgnS(myTot)}</div></div>${spark}</div>`:''}
 </section>
-<div class="seg hs-seg">${[['all','Tutte',0],['mine','Le mie',0],['get','Da riscuotere',debtPeopleList('get').length],['open','Da dare',debtPeopleList('open').length]].map(([k,l,n])=>`<button class="${f===k?'on':''}" data-act="stf" data-f="${k}">${l}${n?` <span class="hs-n">${n}</span>`:''}</button>`).join('')}</div>`;
+<div class="seg hs-seg">${[['all','Tutte',0],['mine','Le mie',0],['get','Da riscuotere',debtPeopleList('get').length],['open','Da dare',debtPeopleList('open').length]].map(([k,l,n])=>`<button class="${f===k?'on':''}" data-act="stf" data-f="${k}">${l}${n?` <span class="hs-n" aria-label="${n} person${n===1?'a':'e'}">👤${n}</span>`:''}</button>`).join('')}</div>${f==='get'||f==='open'?`<div class="mut xs" style="margin:-4px 4px 0">👤 = persone. Ogni persona raccoglie tutte le serate in cui c'è un debito aperto.</div>`:''}`;
   if(f==='get'||f==='open')return h+debtPeople(f)+`<button class="link" style="align-self:center;margin-top:10px" data-act="export">${ico('share',16)}&nbsp;Esporta in Excel o backup</button>`;
   if(!shown.length)h+=`<div class="card" style="margin-top:12px;text-align:center"><p class="mut sm" style="margin:0">${f==='open'?'Non devi niente a nessuno 🎉':f==='get'?'Nessuno ti deve dei soldi.':'Nessuna partita qui.'}</p></div>`;
   const groups=[];shown.forEach(g=>{const d=new Date(g.scheduledAt),k=d.getFullYear()*12+d.getMonth();let G=groups[groups.length-1];if(!G||G.k!==k)groups.push(G={k,m:d.toLocaleDateString('it-IT',{month:'long',year:'numeric'}),list:[]});G.list.push(g)});
@@ -4797,12 +4823,15 @@ function gameCard(g,mp,o){
   const wd=d.toLocaleDateString('it-IT',{weekday:'short'}).replace('.','');
   const best=lv?null:L.slice().sort((a,b)=>(b.netCents||0)-(a.netCents||0))[0];
   const T=g.kind==='tournament';
-  const where=g.location?esc(g.location):'Serata di '+d.toLocaleDateString('it-IT',{weekday:'long'});
+  const same=Object.entries(S.games).filter(([,x])=>x.kind!=='netting'&&x.status!=='scheduled'&&new Date(x.scheduledAt).toDateString()===d.toDateString()).sort((a,b)=>String(a[1].createdAt||a[1].scheduledAt).localeCompare(String(b[1].createdAt||b[1].scheduledAt)));
+  const nth=same.length>1?same.findIndex(([,x])=>x===g||(x.createdAt===g.createdAt&&x.scheduledAt===g.scheduledAt))+1:0;
+  const where=(g.location?esc(g.location):'Serata di '+d.toLocaleDateString('it-IT',{weekday:'long'}))+(nth?` (${nth}ª)`:'');
   const my=mp&&!lv?(mp.netCents||0):null,meBest=best&&mp&&best.playerId===mp.playerId&&(best.netCents||0)>0;
   const st=lv?'<span class="badge live"><i class="dot"></i>In corso</span>':o?`<span class="badge pend num">${o} da saldare</span>`:'<span class="badge paid">Saldata</span>';
   const chips=[];
   if(best&&(best.netCents||0)>0)chips.push(`<span class="gchip win">🏆 ${meBest?'Tu':esc(firstName(best.playerName))} <b class="num">${sgnS(best.netCents)}</b></span>`);
   if(my!=null&&!meBest)chips.push(`<span class="gchip ${my>0?'up':my<0?'dn':''}">Tu <b class="num">${my?sgnS(my):'pari'}</b></span>`);
+  if(!mp&&!lv)chips.push(`<span class="gchip">Non hai giocato</span>`);
   if(lv)chips.push(`<span class="gchip">${stackAva(L.map(p=>p.playerName),4)}</span>`);
   return `<button class="gc ${lv?'is-live':''}" data-act="${lv?'live':'detail'}" data-gid="${g.id}">
 <div class="gc-row"><span class="gc-date"><b>${d.getDate()}</b><span>${wd}</span></span>
@@ -4851,10 +4880,9 @@ vNew=function(){
   h=h.replace('<h1>Nuova partita</h1>',`<h1>${n.fromGid?'Si gioca!':'Nuova partita'}</h1><div class="seg" style="display:flex;margin-top:14px"><button class="${!T?'on':''}" style="flex:1" data-act="nkind" data-k="cash">Cash game</button><button class="${T?'on':''}" style="flex:1" data-act="nkind" data-k="tournament">Torneo</button></div>`);
   if(T){
     h=h.replace('<div class="lbl in">Buy-in</div>','<div class="lbl in">Buy-in del torneo</div>').replace('<span>Fiches per buy-in</span>','<span>Fiches iniziali</span>');
-    h=h.replace('<div class="field"><span>Il primo buy-in è</span>',`<div class="field"><span>Livelli dei bui</span><div class="cgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[10,15,20,30].map(m=>`<button class="chip t ${(n.tmins||15)===m?'on':''}" data-act="ntmins" data-m="${m}">${m} min</button>`).join('')}</div><span class="xs">Si parte da ${bl(tourLevels(parseCh(n.chips)||2000)[0][0])} / ${bl(tourLevels(parseCh(n.chips)||2000)[0][1])}, poi salgono a ogni livello.</span></div>
+    h=h.replace('<!--tour-->',`<div class="field"><span>Livelli dei bui</span><div class="cgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[10,15,20,30].map(m=>`<button class="chip t ${(n.tmins||15)===m?'on':''}" data-act="ntmins" data-m="${m}">${m} min</button>`).join('')}</div><span class="xs">Si parte da ${bl(tourLevels(parseCh(n.chips)||2000)[0][0])} / ${bl(tourLevels(parseCh(n.chips)||2000)[0][1])}, poi salgono a ogni livello.</span></div>
 <div class="field"><span>Premi</span><div class="chips">${[1,2,3,4].map(k=>`<button class="chip t ${pk===k?'on':''}" data-act="npay" data-k="${k}">${payLabel(k)}</button>`).join('')}</div></div>
-<button class="li" style="padding:6px 0;min-height:44px" data-act="ntrebuy"><span class="grow">Rientri consentiti</span><span class="sw ${n.trebuy!==false?'on':''}"><i></i></span></button>
-<div class="field"><span>Il primo buy-in è</span>`);
+<button class="li" style="padding:6px 0;min-height:44px" data-act="ntrebuy"><span class="grow">Rientri consentiti</span><span class="sw ${n.trebuy!==false?'on':''}"><i></i></span></button>`);
     h=h.replace(/Inizia con (\d+) giocatori · /,'Inizia il torneo con $1 giocatori · ');
   }
   return h;
@@ -4979,7 +5007,7 @@ async function pushTest(){
    Modalità: cash (fiches ricaricabili) e sng (torneo Sit & Go, bui crescenti).
    ===================================================================== */
 const HE=(()=>{
-const RANKS='23456789TJQKA',SUITS='shdc',NS=9,NEXT_DELAY=4000,HIST=25;
+const RANKS='23456789TJQKA',SUITS='shdc',NS=9,NEXT_DELAY=7000,HIST=25;
 const LONELY_MS=150000,AWAY_MS=420000;
 const LV=[1,1.5,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,150,200];
 const rv=c=>RANKS.indexOf(c[0])+2;
@@ -5360,7 +5388,7 @@ setInterval(()=>{
   if(!inVt){if(S.vt.awake&&V.name!=='live'){S.vt.awake=false;keepAwake(false)}return}
   if(!S.vt.awake&&vtSeat()>=0){S.vt.awake=true;keepAwake(true)}
   const st=S.vt.st,h=st&&st.hand,sn=vtNow();
-  document.querySelectorAll('[data-dl]').forEach(el=>{const dl=+el.dataset.dl,tot=(st?st.cfg.turnSec:30)*1000,left=Math.max(0,dl-sn);el.style.setProperty('--p',(left/tot).toFixed(3));const t=el.querySelector('.tsec');if(t){const sc=Math.ceil(left/1000);t.textContent=sc>=100?Math.floor(sc/60)+':'+String(sc%60).padStart(2,'0'):sc+'s'}el.classList.toggle('late',left<8000)});
+  document.querySelectorAll('[data-dl]').forEach(el=>{const dl=+el.dataset.dl,tot=(st?st.cfg.turnSec:30)*1000,left=Math.max(0,dl-sn);el.style.setProperty('--p',(left/tot).toFixed(3));const t=el.querySelector('.tsec');if(t){const sc=Math.ceil(left/1000);t.textContent=sc>=100?Math.floor(sc/60)+':'+String(sc%60).padStart(2,'0'):sc+'s'}el.classList.toggle('late',left<10000)});
   if(!st)return;
   let need=false;
   if(h&&h.stage!=='done'&&h.toAct!=null&&sn>h.deadline+400)need=true;
@@ -6135,6 +6163,9 @@ Object.assign(H,{
   vtlobby(){F.vt.raise=null;SH=null;go('vlobby');vtLoad()},
   vtopen(d){vtOpenRoom(d.rid)},
   vtmove(d){F.vt.raise=null;vtMove({type:d.m})},
+  vtfoldq(){if(!arm('vtfold')){vtPaint();return}F.vt.raise=null;vtMove({type:'fold'})},
+  vtrs(d){F.vt.raise=+d.v;vtPaint()},
+  vtnextnow(){const st=S.vt.st,rid=st&&st.room&&st.room.id;if(!rid||!isLocal(rid)||!LR[rid])return;const h=LR[rid].st.hand;if(h&&h.stage==='done'){h.endedAt=Date.now()-HE.NEXT_DELAY-1;vtCall('tick',{room_id:rid},true)}},
   vtraiseok(){const v=vtRaiseVal();F.vt.raise=null;vtMove({type:'raise',amount:v})},
   vtleave(){if(!arm('vtleave'))return;SH=null;vtDo('leave').then(r=>{if(r){toast('Ti sei alzato dal tavolo','ok');go('vlobby');vtLoad()}})},
   vtreshide(){const st=S.vt.st;if(st)F.vt.hideRes=st.sng&&st.sng.endedAt&&!st.closed?st.sng.endedAt:(st.closedAt||1);vtPaint()},
@@ -6183,7 +6214,7 @@ function vtChatPanel(){
 <form class="v2-cin" id="v2-cform" autocomplete="off"><input id="v2-cin" maxlength="160" placeholder="Scrivi un messaggio…" aria-label="Messaggio"><button class="v2-csend" type="submit" aria-label="Invia">${ico('send',19)}</button></form></div>`;
     wrap.__open=true;
     const f=$$id('v2-cform');if(f)f.addEventListener('submit',e=>{e.preventDefault();vtChatSend($$id('v2-cin').value)});
-    vtChatPaint();vtChatScroll();setTimeout(()=>{const i=$$id('v2-cin');if(i)i.focus()},60);
+    vtChatPaint();vtChatScroll();
   }else vtChatPaint();
 }
 
@@ -6446,7 +6477,7 @@ H.vtmusic=function(){S.vt.music=S.vt.music===false;LS.set('vtmusic',S.vt.music);
    Schermata di ingresso: scegli Reale o Virtuale
    ===================================================================== */
 vMode=function(){
-  const R=Object.values(S.vt.rooms).filter(x=>!x.closed),ppl=R.reduce((a,x)=>a+x.seats.filter(Boolean).length,0);
+  const allR=Object.values(S.vt.rooms).filter(x=>!x.closed),botR=allR.filter(x=>x.room&&x.room.local),R=allR.filter(x=>!(x.room&&x.room.local)),ppl=R.reduce((a,x)=>a+x.seats.filter(s=>s&&!s.bot).length,0);
   const liveR=R.filter(x=>x.running||(x.hand&&x.hand.stage!=='done')).length;
   const gs=Object.values(S.games||{}).filter(g=>g.status==='closed'&&g.kind!=='netting').sort((a,b)=>String(b.scheduledAt).localeCompare(String(a.scheduledAt)));
   const liveG=Object.values(S.games||{}).find(g=>g.status==='live');
@@ -6479,7 +6510,7 @@ vMode=function(){
       <span class="pk-stack s4">${pkChips(['k','k','v','k'],'pd')}</span>
     </span>
     <span class="pk-tx"><span class="pk-k">Fiches finte · gratis</span><b>Sala giochi</b><span class="pk-d">Hold'em, Omaha e blackjack</span>
-    <span class="pk-pills">${liveR?'<i class="pk-pill live">● Live</i>':''}<i class="pk-pill">${S.vt.missing?'Da attivare':R.length?`${R.length} tavol${R.length===1?'o':'i'} · ${ppl} giocator${ppl===1?'e':'i'}`:'Nessun tavolo aperto'}</i></span></span>
+    <span class="pk-pills">${liveR?'<i class="pk-pill live">● Live</i>':''}<i class="pk-pill">${S.vt.missing?'Da attivare':R.length?`${R.length} tavol${R.length===1?'o':'i'} con amici · ${ppl} giocator${ppl===1?'e':'i'}`:botR.length?'Hai una partita in corso':'Nessun tavolo aperto'}</i></span></span>
     <span class="pk-cta">Gioca</span>
   </button>
 </main>
@@ -6519,7 +6550,9 @@ function nwAgo(t){
 const nwHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 function nwItem(it,big){
   const [tl,suit]=NW_TAG[it.tag]||NW_TAG.news,src=it.src||nwHost(it.link);
-  const th=it.img?`<span class="nw-th img"><img src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('img');this.remove()"><i>${suit}</i></span>`:`<span class="nw-th"><i>${suit}</i></span>`;
+  /* immagine dell'articolo, altrimenti il logo della testata */
+  const logo=!it.img&&it.site?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(it.site)}&sz=128`:'';
+  const th=it.img?`<span class="nw-th img"><img src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('img');this.remove()"><i>${suit}</i></span>`:logo?`<span class="nw-th img logo"><img src="${esc(logo)}" alt="${esc(it.src||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('img','logo');this.remove()"><i>${suit}</i></span>`:`<span class="nw-th"><i>${suit}</i></span>`;
   return `<a class="nw-it t-${esc(it.tag||'news')}${big?' big':''}" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">${th}
 <span class="nw-tx"><span class="nw-k"><b>${tl}</b>${it.lang==='en'?'<em>EN</em>':''}</span><span class="nw-t">${esc(it.title)}</span>${big&&it.desc?`<span class="nw-d">${esc(it.desc)}</span>`:''}<span class="nw-m">${esc(src)}${it.when?' · '+nwAgo(it.when):''}</span></span></a>`;
 }
@@ -6688,6 +6721,13 @@ vtMenuSheet=function(){
       `<div class="list"><button class="li" data-act="vtkill" data-rid="${esc(st.room.id)}"><span class="lic">${ico('trash',17)}</span><span class="grow" style="color:#FF6A60">${armed['vtkill'+st.room.id]?'Chiudi questa partita per tutti · tocca ancora per confermare':'Chiudi questa partita per tutti'}<span class="mut xs" style="display:block">Puoi farlo perché sei gestore del tavolo</span></span></button></div><div class="lbl in">Regole del tavolo</div>`);
   }
   return h;
+};
+/* partita contro il computer: ci si alza e la partita si chiude */
+H.lrclose=async function(d){
+  if(!arm('lrclose'+d.rid))return;
+  SH=null;render();
+  const r=await vtCall('leave',{room_id:d.rid});
+  if(r){delete S.vt.rooms[d.rid];toast('Partita chiusa: le fiches sono tornate nel tuo saldo','ok');if(V.name==='vt')go('vlobby');else render()}
 };
 H.vtkill=function(d,e){
   if(e&&e.stopPropagation)e.stopPropagation();
@@ -7040,7 +7080,7 @@ function vRoomSheet(){
 ${sat.length?`<div class="list">${sat.map(({x})=>`<div class="li">${ava(x.name,'xs')}<span class="grow"><b>${esc(x.acct===acct?'Tu':x.name)}</b>${x.away?'<span class="mut xs"> · in pausa</span>':''}</span><span class="num mut sm">${x.out?'eliminato':fchip(x.stack)+' fiches'}</span></div>`).join('')}</div>`:'<p class="mut sm" style="margin:0">Nessuno è seduto: il primo posto è tuo.</p>'}
 <div class="lbl in">Regole</div>${vtRulesHtml(st.cfg,ms)}
 <button class="btn" data-act="vtjoin" data-rid="${esc(st.room.id)}">${jl}</button>
-${kill}</div></div></div>`;
+${st.room&&st.room.local?`<button class="vm-danger" data-act="lrclose" data-rid="${esc(st.room.id)}">${ico('close',18)}<span class="grow">${armed['lrclose'+st.room.id]?'Tocca ancora per confermare':'Alzati e chiudi la partita'}<small>Le fiches che hai davanti tornano nel tuo saldo</small></span></button>`:kill}</div></div></div>`;
 }
 
 /* ---------- controlli condivisi: creazione e modifica regole ---------- */
@@ -7260,16 +7300,20 @@ function t3Ctl(st,me,disp){
   if(S.vt.optPending&&h&&h.toAct==null&&h.stage!=='done')return `<div class="t3-wait"><span class="mut">Fatto</span></div>`;
   if(live&&h.toAct===me){
     const toCall=Math.max(0,h.curBet-P.bet),allIn=P.bet+s.stack,maxTo=Math.min(allIn,HE.potCap(st,me)),bb=h.bbAmt||st.cfg.bb,minTo=Math.min(maxTo,h.curBet>0?h.curBet+h.minRaise:bb),canRaise=s.stack>toCall&&maxTo>h.curBet,busy=S.vt.busy?'disabled':'';
-    const bar=`<div class="t3-tbar" data-dl="${h.deadline}"><i></i></div>`;
+    const bar=`<div class="t3-tline"><div class="t3-tbar" data-dl="${h.deadline}"><i></i></div><span class="t3-sec t3-tsec" data-dl="${h.deadline}"><span class="tsec"></span></span></div>`;
     const rk=h.no+'|'+h.stage+'|'+h.curBet;if(F.vt.raiseKey!==rk){F.vt.raiseKey=rk;F.vt.raise=null}
     let sizer='',val=minTo;
     if(canRaise){
       const step=Math.max(1,st.cfg.sb||1);
       val=Math.max(minTo,Math.min(maxTo,F.vt.raise!=null?F.vt.raise:minTo));
-      sizer=`<div class="t3-sz"><div class="t3-szr"><span class="t3-szv num" id="vt-rv">${fchip(val)}</span><button class="t3-step" data-act="vtstep" data-d="-1" aria-label="Meno">−</button><input type="range" id="vt-range" min="${minTo}" max="${maxTo}" step="${step}" value="${val}" aria-label="Quanto punti" style="--f:${maxTo>minTo?((val-minTo)/(maxTo-minTo)*100).toFixed(1):100}%"><button class="t3-step" data-act="vtstep" data-d="1" aria-label="Più">+</button></div></div>`;
+      const pot=Object.values(h.p).reduce((a,x)=>a+(x.contrib||0),0),cb=h.curBet;
+      const sc=[['2x',cb?cb*2:bb*2],['3x',cb?cb*3:bb*3],['½ piatto',cb?cb+Math.round((pot+toCall)/2):Math.round(pot/2)],['Piatto',cb?cb+pot+toCall:pot],['All-in',allIn]]
+        .map(([l,v])=>[l,Math.max(minTo,Math.min(maxTo,Math.round(v)))]);
+      sizer=`<div class="t3-quick">${sc.map(([l,v])=>`<button class="${val===v?'on':''}" data-act="vtrs" data-v="${v}" ${v<minTo||v>maxTo?'disabled':''}>${l}</button>`).join('')}</div><div class="t3-sz"><div class="t3-szr"><span class="t3-szv num" id="vt-rv">${fchip(val)}</span><button class="t3-step" data-act="vtstep" data-d="-1" aria-label="Meno">−</button><input type="range" id="vt-range" min="${minTo}" max="${maxTo}" step="${step}" value="${val}" aria-label="Quanto punti" style="--f:${maxTo>minTo?((val-minTo)/(maxTo-minTo)*100).toFixed(1):100}%"><button class="t3-step" data-act="vtstep" data-d="1" aria-label="Più">+</button></div></div>`;
     }
     const rl=v=>v>=allIn?`All-in<small class="num">${fchip(v)}</small>`:`${h.curBet?'Rilancia a':'Punta'}<small class="num">${fchip(v)}</small>`;
-    return `${bar}${sizer}<div class="t3-acts ${canRaise?'':'two'}"><button class="t3-go fold" data-act="vtmove" data-m="fold" ${busy}>Lascia</button>
+    const fq=!toCall&&armed['vtfold'];
+    return `${bar}${sizer}<div class="t3-acts ${canRaise?'':'two'}"><button class="t3-go fold ${fq?'warn':''}" data-act="${toCall?'vtmove':'vtfoldq'}" data-m="fold" ${busy}>${fq?'Lascia davvero?<small>puoi passare gratis</small>':'Lascia'}</button>
 <button class="t3-go call" data-act="vtmove" data-m="${toCall?'call':'check'}" ${busy}>${toCall?(toCall>=s.stack?`All-in<small class="num">${fchip(s.stack)}</small>`:`Chiama<small class="num">${fchip(toCall)}</small>`):'Passa'}</button>
 ${canRaise?`<button class="t3-go raise" data-act="vtraiseok" data-all="${allIn}" ${busy}>${rl(val)}</button>`:''}</div>`;
   }
@@ -7285,6 +7329,7 @@ ${canRaise?`<button class="t3-go raise" data-act="vtraiseok" data-all="${allIn}"
   const nextW=next?`<div class="t3-next">Prossima mano<span class="t3-sec" data-dl="${Math.max((h.endedAt||0)+HE.NEXT_DELAY,T3.resAt?vtNow()+Math.max(0,T3.resAt+2600-Date.now()):0)}"><span class="tsec"></span></span></div>`:'';
   if(h&&h.stage==='done'&&P&&!(h.reveal&&h.reveal[me])&&S.vt.cardsHand===h.no&&S.vt.cards)
     return `<div class="t3-acts two"><button class="t3-go call" data-act="vtshow">${ico('eye',18)} Mostra le carte</button>${nextW||'<span></span>'}</div>`;
+  if(next&&st.room&&st.room.local)return `<div class="t3-acts two"><span class="t3-wait">${nextW}</span><button class="t3-go raise" data-act="vtnextnow">Prossima mano ›</button></div>`;
   if(next)return `<div class="t3-wait wide">${nextW}</div>`;
   if(s.out)return `<div class="t3-note">Sei fuori dal torneo: guarda come finisce</div>`;
   if(st.lonelyAt&&st.cfg.mode!=='sng')
@@ -7403,7 +7448,7 @@ vtPaint=function(){
   }
   let msg='';
   if(showRes){const W=h.results.filter(r=>r.win>0),meWin=W.some(r=>r.seat===me);
-    msg=`<div class="t3-win ${meWin?'mine':''}"><b>${W.map(r=>r.seat===me?'Hai vinto':esc(firstName(r.name))+' vince').join(' · ')} <span class="num">${fchip(W.reduce((a,r)=>a+r.win,0))}</span></b><span>${W[0].hand?esc(W[0].hand):'Gli altri hanno lasciato'}</span></div>`}
+    msg=`<div class="t3-win ${meWin?'mine':''}"><b>${W.map(r=>`${r.seat===me?'Hai vinto':esc(firstName(r.name))+' vince'} <span class="num">${fchip(r.win)}</span>`).join(' · ')}</b><span>${W[0].hand?'con '+esc(W[0].hand):'gli altri hanno lasciato'}</span></div>`}
   else if(!h&&st){const n=st.seats.filter(Boolean).length;msg=st.sng&&st.sng.done?'':`<span class="t3-hint">${n<2?(n?'Aspettate un altro giocatore':'Scegli un posto per sederti'):!st.running?(st.cfg.mode==='sng'?'Torneo pronto: si parte quando volete':'Pronti: si parte quando volete'):'Si mescola…'}</span>`}
   else if(!st)msg='<span class="t3-hint">Scegli un posto per sederti</span>';
   setH($$id('t3-msg'),msg);
@@ -7777,7 +7822,7 @@ ${F.pay.partial?`<label class="field"><span>Quanto hai dato a ${esc(firstNm(to))
   if(s.type==='claim'){
     const g=S.games[s.gid],d=g&&(g.debts||[]).find(x=>x.debtId===s.did);if(!d){SH=null;return ''}
     const to=pName(d.toPlayerId,d.toPlayerName),free=d.remainingAmount-claimTot(d);
-    return wrap('Ho pagato',`<div class="row" style="gap:12px">${ava(to)}<div class="grow"><div class="mut sm">Da dare a ${esc(to)}</div><div class="num" style="font-size:28px;font-weight:800;color:var(--red)">${eur(d.remainingAmount)}</div></div></div>${free>0?choose(free,to):'<div class="box sm">C\'è già un pagamento in attesa di conferma.</div>'}`);
+    return wrap(`Ho pagato ${firstNm(to)}`,`<div class="row" style="gap:12px">${ava(to)}<div class="grow"><div class="mut sm">Serata del ${dDay(g.scheduledAt)} ${dMon(g.scheduledAt)}</div><div class="num" style="font-size:28px;font-weight:800;color:var(--red)">${eur(d.remainingAmount)}</div></div></div>${free>0?choose(free,to):'<div class="box sm">C\'è già un pagamento in attesa di conferma.</div>'}`);
   }
   if(s.type==='claimyes'){
     const g=S.games[s.gid],d=g&&(g.debts||[]).find(x=>x.debtId===s.did);if(!d){SH=null;return ''}
@@ -7789,7 +7834,7 @@ ${F.pay.partial?`<label class="field"><span>Quanto hai dato a ${esc(firstNm(to))
   const x=giveList(s.k);if(!x){SH=null;return ''}
   const it0=x.items[0],pend=sum(x.items.map(it=>claimTot(it.d))),free=x.tot-pend;
   const rows=x.items.map(it=>`<div class="li" style="cursor:default"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?'Compensazione':'Serata'}</b>${oldBadge(it.g.scheduledAt)}${claimTot(it.d)?`<span class="mut xs" style="display:block">${eurS(claimTot(it.d))} in attesa di conferma</span>`:''}</span><b class="num red">${eur(it.d.remainingAmount)}</b></div>`).join('');
-  return wrap(`Da dare a ${firstNm(x.name)}`,`<div class="row" style="gap:12px">${ava(x.name)}<div class="grow"><div class="mut sm">Da dare a ${esc(x.name)}</div><div class="num" style="font-size:30px;font-weight:800;color:var(--red)">${eur(x.tot)}</div></div></div>
+  return wrap(`Da dare a ${firstNm(x.name)}`,`<div class="row" style="gap:12px">${ava(x.name)}<div class="grow"><div class="mut sm">${x.items.length===1?`Serata del ${dDay(it0.g.scheduledAt)} ${dMon(it0.g.scheduledAt)}`:`${x.items.length} serate, dal ${dDay(it0.g.scheduledAt)} ${dMon(it0.g.scheduledAt)}`}</div><div class="num" style="font-size:30px;font-weight:800;color:var(--red)">${eur(x.tot)}</div></div></div>
 ${x.items.length>1?`<div class="list">${rows}</div>`:''}
 ${pend?`<div class="box o sm"><b>${eur(pend)} in attesa di conferma</b><div class="mut xs">Hai detto di averli pagati: ${esc(firstNm(x.name))} deve confermare.</div></div>`:''}
 ${payMethods(it0.d.toPlayerId,x.name,free>0?free:x.tot)}
@@ -8079,7 +8124,7 @@ function vBJ(){
     ctl=`<div class="bj-chiprow">${BJCHIPS.map(([v,c1,c2])=>`<button class="bj-chip" style="--c:${c1};--e:${c2}" data-act="bjadd" data-v="${v}" ${b<BJ.bet+v?'disabled':''} aria-label="Aggiungi ${v}"><b>${v}</b></button>`).join('')}</div>
 <div class="bj-acts two"><button class="t3-go fold" data-act="bjclear" ${BJ.bet?'':'disabled'}>Annulla</button><button class="t3-go raise" data-act="bjdeal" ${BJ.bet>0&&BJ.bet<=b?'':'disabled'}>Distribuisci<small class="num">${fchip(BJ.bet)}</small></button></div>`;
   }else if(P==='play'){
-    ctl=`<div class="bj-acts four"><button class="t3-go fold" data-act="bjstand" ${BJ.busy?'disabled':''}>Stai</button><button class="t3-go call" data-act="bjhit" ${BJ.busy?'disabled':''}>Carta</button><button class="t3-go raise" data-act="bjdouble" ${BJ.busy||!bjCanDouble()?'disabled':''}>Raddoppia</button><button class="t3-go raise" data-act="bjsplit" ${BJ.busy||!bjCanSplit()?'disabled':''}>Dividi</button></div>`;
+    ctl=`<div class="bj-acts four"><button class="t3-go fold" data-act="bjstand" ${BJ.busy?'disabled':''}>Stai</button><button class="t3-go call" data-act="bjhit" ${BJ.busy?'disabled':''}>Carta</button><button class="t3-go raise" data-act="bjdouble" ${BJ.busy||!bjCanDouble()?'disabled':''}>Raddoppia</button><button class="t3-go call" data-act="bjsplit" ${BJ.busy||!bjCanSplit()?'disabled':''}>Dividi</button></div>`;
   }else if(P==='done'){
     ctl=`<div class="bj-acts two"><button class="t3-go fold" data-act="bjnewbet">Cambia puntata</button><button class="t3-go raise" data-act="bjagain" ${b>=BJ.bet&&BJ.bet>0?'':'disabled'}>Rigioca<small class="num">${fchip(BJ.bet)}</small></button></div>`;
   }else ctl=`<div class="t3-wait wide"><span>${P==='dealer'?'Gioca il banco…':'Si distribuisce…'}</span></div>`;
@@ -8092,7 +8137,7 @@ function vBJ(){
   <svg class="bj-arc" viewBox="0 0 400 200" aria-hidden="true"><defs><path id="bjarc" d="M30 40 Q200 175 370 40"/><path id="bjarc2" d="M60 72 Q200 190 340 72"/></defs><text><textPath href="#bjarc" startOffset="50%" text-anchor="middle">IL BLACKJACK PAGA 3 A 2</textPath></text><text class="s"><textPath href="#bjarc2" startOffset="50%" text-anchor="middle">IL BANCO STA SU TUTTI I 17</textPath></text></svg>
   <div class="bj-shoe" aria-hidden="true"><i></i><span>${BJ.shoe.length||312}</span></div>
   <div class="bj-dealer"><div class="bj-cards">${bjCards(d,BJ.hole)}</div>${d.length?`<span class="bj-tot d">${BJ.hole?dt.t:(dt.t>21?'Sballato · '+dt.t:dt.t)}</span>`:'<span class="bj-lbl">Banco</span>'}</div>
-  <div class="bj-msg">${BJ.msg&&P==='done'?`<div class="t3-win ${BJ.net>0?'mine':''}"><b>${esc(BJ.msg)}</b><span>${BJ.net>0?'+'+fchip(BJ.net)+' fiches':BJ.net<0?'−'+fchip(-BJ.net)+' fiches':'ti tieni la puntata'}</span></div>`:P==='bet'?`<span class="t3-hint">${low?'Saldo finito: ricaricalo':'Scegli le fiches e distribuisci'}</span>`:''}</div>
+  <div class="bj-msg">${BJ.msg&&P==='done'?`<div class="t3-win ${BJ.net>0?'mine':''}"><b>${esc(BJ.msg)}</b><span>${BJ.net>0?'+'+fchip(BJ.net)+' fiches':BJ.net<0?'−'+fchip(-BJ.net)+' fiches':'ti tieni la puntata'}</span></div>`:P==='bet'?`<span class="t3-hint">${low?'Saldo finito: ricaricalo':BJ.bet?`Ultima puntata: ${fchip(BJ.bet)} · cambiala con le fiches o tocca Distribuisci`:'Tocca le fiches per puntare'}</span>`:''}</div>
   <div class="bj-player">${BJ.hands.length?handsH:`<div class="bj-hand"><div class="bj-spot">${BJ.bet?bjChipsHTML(BJ.bet)+`<b class="num">${fchip(BJ.bet)}</b>`:'<span>Puntata</span>'}</div></div>`}</div>
 </div>
 <div class="t3-ctl bj-ctl">${low?`<button class="btn" data-act="bjrefill">${ico('coins',18)} Ricarica ${fchip(CASINO_START)} fiches</button>`:ctl}</div>
@@ -8163,12 +8208,19 @@ vLobby=function(){
       omaha:['Omaha','4 carte a testa, ne usi esattamente 2 · pot limit',`<span class="pk-cards pkt-cards o"><span class="c1">${cardHTML('Ad','b')}</span><span class="c2">${cardHTML('Kd','b')}</span><span class="c3">${cardHTML('Qs','b')}</span></span>`],
       bj:['Blackjack','Batti il banco: arriva a 21 senza sballare · paga 3 a 2',`<span class="pk-cards pkt-cards"><span class="c1">${cardHTML('Ac','b')}</span><span class="c2">${cardHTML('Jh','b')}</span></span>`]}[k];
     return `<section class="pkb pkb-${k}"><span class="pk-rays"></span><span class="pkb-art">${B[2]}</span><span class="pkb-tx"><span class="pk-k">Sala giochi · fiches finte</span><b>${B[0]}</b><span class="pkb-sub">${B[1]}</span></span></section>`};
+  /* il saldo delle fiches del casinò, sempre in vista, con cosa vale e dove */
+  const bankBar=`<div class="sg-bank"><span class="sg-bank-ic">${ico('coins',20)}</span><div class="grow"><b class="num">${fchip(bank())} fiches</b><span>Il tuo saldo per il blackjack e le partite contro il computer: quando ti siedi porti al tavolo una parte del saldo, quando ti alzi torna qui. I tavoli con gli amici hanno fiches proprie.</span></div>${bank()<1000?`<button class="btn-s go" data-act="bjrefill">Ricarica</button>`:''}</div>`;
+  const how=k=>`<div class="sg-how">${(k==='bj'?[['Punta le fiches e distribuisci'],['Chiedi carta o stai: non superare 21'],['Batti il banco: blackjack paga 3 a 2']]:[['Scegli: con gli amici o contro il computer'],['Siediti con le fiches'],['Vinci il piatto con la mano migliore']]).map(([t],i)=>`<div><b>${i+1}</b><span>${t}</span></div>`).join('')}</div>`;
   const rules=k=>`<button class="sg-rules" data-act="rules" data-g="${k==='bj'?'blackjack':k}">${ico('list',17)} Impara a giocare ${k==='bj'?'a blackjack':k==='omaha'?"a Omaha":"a Texas Hold'em"}</button>`;
   let body='';
   if(t==='bj'){
-    body=`${banner('bj')}
-<button class="sg-play" data-act="bjopen"><span class="sg-play-ic">♣</span><span class="grow"><b>Gioca a blackjack</b><span>Tu contro il banco · 6 mazzi</span></span><span class="sg-play-go">GIOCA</span></button>
-<div class="sg-how"><div><b>1</b><span>Punta le fiches e distribuisci</span></div><div><b>2</b><span>Chiedi carta o stai: non superare 21</span></div><div><b>3</b><span>Batti il banco: blackjack paga 3 a 2</span></div></div>
+    body=`${banner('bj')}${bankBar}
+<div class="sg-h">Inizia a giocare</div>
+<div class="sg-acts">
+<button class="sg-act bots" data-act="bjopen"><span class="sg-act-ic">♣</span><b>Contro il banco</b><span>Si parte subito · 6 mazzi</span></button>
+<button class="sg-act friends" data-act="rules" data-g="blackjack"><span class="sg-act-ic">${ico('list',24)}</span><b>Impara a giocare</b><span>Guida passo passo in 5 minuti</span></button>
+</div>
+<div class="sg-h">Come si gioca</div>${how('bj')}
 ${rules('bj')}`;
   }else{
     const my=mine.filter(st=>gameOf(st)===t),others=all.filter(st=>!isMine(st)&&!st.closed&&gameOf(st)===t&&!(st.room&&st.room.local));
@@ -8183,13 +8235,14 @@ ${rules('bj')}`;
     const card=st=>{const [stt,cls]=roomStatus(st),[jl,jc]=vtJoinLabel(st),rid=esc(st.room.id),b=HE.blinds(st,vtNow()),sat=st.seats.filter(Boolean);
       return `<div class="sg-room"><button class="sg-room-main" data-act="vroom" data-rid="${rid}"><span class="grow"><b class="ell">${esc(st.room.name)}</b><span class="sg-room-meta">${mode(st)} · bui ${fchip(b.sb)}/${fchip(b.bb)} · ${sat.length}/${HE.maxSeats(st)} seduti</span>${sat.length?`<span class="sg-room-ppl">${stackAva(sat.map(x=>x.name),5)}</span>`:''}</span></button>
 <div class="sg-room-foot"><span class="vl-st ${cls}"><i></i>${esc(stt)}</span><button class="vl-go ${jc}" data-act="vtjoin" data-rid="${rid}">${jl}</button></div></div>`};
-    body=`${banner(t)}
+    body=`${banner(t)}${bankBar}
 ${my.length?`<div class="sg-h">Stai giocando</div><div class="stack" style="gap:12px">${my.map(hero).join('')}</div>`:''}
 <div class="sg-h">${my.length?'Nuova partita':'Inizia a giocare'}</div>
 <div class="sg-acts">
 <button class="sg-act friends" data-act="salanew" data-g="${t}"><span class="sg-act-ic">${ico('uplus',26)}</span><b>Con gli amici</b><span>Crea un tavolo e invitali</span></button>
 <button class="sg-act bots" data-act="lnew" data-g="${t}"><span class="sg-act-ic">🤖</span><b>Contro il computer</b><span>Si parte subito</span></button>
 </div>
+<div class="sg-h">Come si gioca</div>${how(t)}
 <div class="sg-h">Tavoli degli amici${others.length?' · '+others.length:''}</div>
 ${!S.vt.roomsLoaded&&!all.length?'<div class="stack" aria-hidden="true"><div class="sk"></div></div>':others.length?`<div class="stack" style="gap:10px">${others.map(card).join('')}</div>`:`<p class="sg-empty">Nessun tavolo di ${t==='omaha'?'Omaha':"Hold'em"} aperto in questo momento. Creane uno con <b>Con gli amici</b>: gli altri ricevono l'invito sul telefono.</p>`}
 ${rules(t)}`;
@@ -8206,11 +8259,11 @@ function lnewSheet(){
   const n=F.ln,g=GAMES[n.g],b=bank(),[sb,bb]=VC_BL[n.bi],stack=bb*n.depth;
   return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="${g.t} contro il computer"><div class="grab"></div><div class="sheet-body">
 <div class="row sp"><div class="grow"><h2>${g.t}</h2><div class="mut sm">contro il computer</div></div><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
-<div class="vc-prev"><div class="vc-prev-mini">${gameBadge(n.g)}</div><div class="vc-prev-tx"><span class="vl-k">Avversari</span><b>${n.bots} ${n.bots===1?'avversario':'avversari'}</b><span>${lnPool(n).map(x=>x[1]).join(' ')} · bui ${fchip(sb)}/${fchip(bb)}${n.g==='omaha'?' · pot limit':''}</span></div></div>
+<div class="vc-prev"><div class="vc-prev-mini">${gameBadge(n.g)}</div><div class="vc-prev-tx"><span class="vl-k">Avversari</span><b>${n.bots} ${n.bots===1?'avversario':'avversari'}</b><span>${lnPool(n).map(x=>`${x[1]} ${esc(x[0])} <i class="bot-st">${esc(x[2])}</i>`).join(' · ')}</span><span>bui ${fchip(sb)}/${fchip(bb)}${n.g==='omaha'?' · pot limit':''}</span></div></div>
 <section class="vc-sec"><div class="vc-lab">Avversari</div><div class="vc-seats" style="grid-template-columns:repeat(5,minmax(0,1fr))">${[1,2,3,4,5].map(k=>`<button class="vc-seat ${n.bots===k?'on':''}" data-act="lnset" data-k="bots" data-v="${k}">${k}</button>`).join('')}</div></section>
-<section class="vc-sec"><div class="vc-lab">Bui</div><div class="vc-opts c4">${VC_BL.map(([s,b2,l],i)=>`<button class="vc-opt ${n.bi===i?'on':''}" data-act="lnset" data-k="bi" data-v="${i}"><b>${l}</b><span>${fchip(s)}/${fchip(b2)}</span></button>`).join('')}</div></section>
-<section class="vc-sec"><div class="vc-lab">Fiches con cui ti siedi</div><div class="vc-opts c3">${VC_DEPTH.map(([d,l])=>`<button class="vc-opt ${n.depth===d?'on':''}" data-act="lnset" data-k="depth" data-v="${d}" ${bb*d>b?'disabled':''}><b>${l}</b><span>${fchip(bb*d)}</span></button>`).join('')}</div></section>
-<p class="vc-hint" style="margin:0">Ti siedi con ${fchip(stack)} fiches. Quando ti alzi, quelle che hai davanti restano tue per le prossime partite.</p>
+<section class="vc-sec"><div class="vc-lab">Bui</div><div class="vc-opts c4">${VC_BL.map(([s,b2,l],i)=>`<button class="vc-opt ${n.bi===i?'on':''}" data-act="lnset" data-k="bi" data-v="${i}" ${b2*VC_DEPTH[0][0]>b?'disabled':''}><b>${l}</b><span>${fchip(s)}/${fchip(b2)}</span></button>`).join('')}</div>${VC_BL.some(([,b2])=>b2*VC_DEPTH[0][0]>b)?`<div class="vc-hint" style="margin-top:6px">I bui più alti servono almeno 50 bui grandi di fiches: con il tuo saldo (${fchip(b)}) non sono disponibili.</div>`:''}</section>
+<section class="vc-sec"><div class="vc-lab">Fiches con cui ti siedi</div><div class="vc-opts c3">${VC_DEPTH.map(([d,l])=>`<button class="vc-opt ${n.depth===d?'on':''}" data-act="lnset" data-k="depth" data-v="${d}" ${bb*d>b?'disabled':''}><b>${l}</b><span>${fchip(bb*d)} = ${d} bui</span></button>`).join('')}</div></section>
+<p class="vc-hint" style="margin:0">Ti siedi con <b>${fchip(stack)}</b> fiches (= ${n.depth} bui grandi), prese dal tuo saldo di ${fchip(b)}. Quando ti alzi, quelle che hai davanti tornano nel saldo.</p>
 ${stack>b?`<button class="btn ghost" data-act="bjrefill">${ico('coins',18)} Ricarica le fiches</button>`:''}
 <button class="btn" data-act="lcreate" ${stack>b||n.busy?'disabled':''}>${ico('chip',18)} ${n.busy?'Preparo il tavolo…':'Siediti al tavolo'}</button>
 <button class="link" style="align-self:center" data-act="rules" data-g="${n.g}">Non sai giocare? Impara in 5 minuti</button>
@@ -8218,7 +8271,10 @@ ${stack>b?`<button class="btn ghost" data-act="bjrefill">${ico('coins',18)} Rica
 }
 Object.assign(H,{
   lnew(d){const b=bank();F.ln={g:d.g==='omaha'?'omaha':'holdem',bots:3,pool:BOTS.map(x=>x[0]).sort(()=>Math.random()-.5),bi:b>=25000?1:0,depth:100,busy:false};if(VC_BL[F.ln.bi][1]*100>b)F.ln.depth=50;openSheet({type:'lnew'})},
-  lnset(d){F.ln[d.k]=+d.v;render()},
+  lnset(d){const n=F.ln,b=bank();n[d.k]=+d.v;
+    while(n.bi>0&&VC_BL[n.bi][1]*VC_DEPTH[0][0]>b)n.bi--;
+    const bb=VC_BL[n.bi][1];if(bb*n.depth>b){const ok=VC_DEPTH.filter(([dd])=>bb*dd<=b);n.depth=ok.length?ok[ok.length-1][0]:VC_DEPTH[0][0]}
+    render()},
   async lcreate(){
     const n=F.ln;if(!n||n.busy)return;const [sb,bb]=VC_BL[n.bi];n.busy=true;render();
     const r=await vtCall('create',{local:true,game:n.g,bots:n.bots,pool:lnPool(n).map(x=>x[0]),blinds:[sb,bb],stack:bb*n.depth},false);
@@ -9461,7 +9517,12 @@ function vtChatSend(txt){
 function vtChatPaint(){
   const log=$$id('v2-chatlog');if(!log)return;const me=chMe();
   const L=CH.order.map(id=>CH.msgs.get(id)).filter(m=>m&&!m.deleted).slice(-40);
-  setH(log,L.length?L.map(m=>{const mine=m.author_acct===me;return `<div class="cmsg ${mine?'me':''}">${mine?'':`<span class="cwho">${esc(firstName(m.author_name||''))}</span>`}<span class="ctxt">${esc(chSnip(m))}</span><span class="cat">${chatTime(m.created_at)}</span></div>`}).join(''):`<div class="cempty">Scrivete qui durante la partita: i messaggi restano nella chat del tavolo.</div>`);
+  const near=log.scrollHeight-log.scrollTop-log.clientHeight<80||!log.__seen;
+  const ch=setH(log,L.length?L.map(m=>{const mine=m.author_acct===me;
+    if(m.kind==='result')return `<div class="cmsg res">${chResHtml(m)}<span class="cat">${chatTime(m.created_at)}</span></div>`;
+    return `<div class="cmsg ${mine?'me':''}">${mine?'':`<span class="cwho">${esc(firstName(m.author_name||''))}</span>`}<span class="ctxt">${esc(chSnip(m))}</span><span class="cat">${chatTime(m.created_at)}</span></div>`}).join(''):`<div class="cempty">Scrivete qui durante la partita: i messaggi restano nella chat del tavolo.</div>`);
+  if(L.length)log.__seen=true;
+  if(ch&&near)log.scrollTop=log.scrollHeight;
 }
 const _vtPanelChat=vtChatPanel;
 vtChatPanel=function(){
@@ -9899,7 +9960,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1796570855886';
+const APP_VERSION='1796588825913';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -9941,11 +10002,15 @@ async function widgetLink(quiet){
 setInterval(()=>{try{if(!window.HPAndroid||!S.acct||S.locked||sessionStorage.getItem('hp_wlink')===S.acct.id)return;sessionStorage.setItem('hp_wlink',S.acct.id)}catch(e){return}widgetLink(true)},3000);
 // dentro il programma Android: se ne esiste una versione più nuova, lo dice una volta
 setTimeout(()=>{try{if(appOld()&&!sessionStorage.getItem('hp_upd')){sessionStorage.setItem('hp_upd','1');toast('C\'è una nuova versione dell\'app Android: tocca il tuo nome in alto → Aggiorna')}}catch(e){}},6000);
+/* notifiche immediate dell'app Android (Firebase): il telefono si iscrive come qualsiasi altro */
+const appPushToken=()=>{try{return window.HPAndroid&&window.HPAndroid.pushToken?String(window.HPAndroid.pushToken()||''):''}catch(e){return ''}};
+setInterval(async()=>{try{if(!window.HPAndroid||!S.acct||S.locked)return;const t=appPushToken();if(!t||LS.get('fcmsaved','')===t+'|'+S.acct.id)return;
+  await BASE.rpc('hpl_save_push',{p_endpoint:'fcm:'+t,p_p256dh:'fcm',p_auth:'fcm'});LS.set('fcmsaved',t+'|'+S.acct.id)}catch(e){}},4000);
 H.appnotif=()=>{try{window.HPAndroid.notifSettings()}catch(e){}};
 document.addEventListener('pointerup',()=>{try{if(!inAndroidApp()||!S.acct||S.locked||sessionStorage.getItem('hp_wlink')===S.acct.id)return}catch(e){return}widgetLink(true)},true);
 H.widgetlink=()=>widgetLink(false);
 // il file si scarica con Chrome vero (dall'app installata si aprirebbe una finestrella che non installa)
-const APK_VER='1.7';
+const APK_VER='1.8';
 // il numero nell'indirizzo evita che il telefono riscarichi una copia vecchia dalla memoria
 const APK_URL='https://taipia925-sketch.github.io/HOME-POKER/home-poker.apk?v='+APK_VER;
 const appVer=()=>{try{return window.HPAndroid&&window.HPAndroid.version?String(window.HPAndroid.version()):''}catch(e){return ''}};
@@ -9975,7 +10040,7 @@ ${st(5,'Tieni premuto sulla schermata Home → <b>Widget</b> → <b>Home Poker</
   const pushErr=!S.pushOn&&LS.get('pusherr','');
   const pushSub=!pushSupported()&&isIOS()&&!isStandalone()?'Aggiungi prima l\'app alla schermata Home':pushErr?`<span style="color:#FF8A8F">${esc(pushErr)}</span>`:'Serate, inviti, pagamenti e chat';
   const app=[
-    inNativeApp()?li('bell','Notifiche','appnotif',{sub:'Chat, serate e pagamenti: le controlla l\'app ogni 15 minuti'}):li('bell','Notifiche','pushtoggle',{sw:!!S.pushOn,sub:pushSub}),
+    inNativeApp()?li('bell','Notifiche','appnotif',{sub:appPushToken()?'Chat, serate e pagamenti: arrivano subito':'Notifiche immediate non ancora attive: per ora l\'app controlla ogni 15 minuti'}):li('bell','Notifiche','pushtoggle',{sw:!!S.pushOn,sub:pushSub}),
     !inNativeApp()&&S.pushOn?li('bell','Prova le notifiche','pushtest',{sub:'Manda una notifica a questo telefono'}):'',
     li('music','Musica di sottofondo','vtmusic',{sw:S.vt.music!==false,sub:'Jazz leggero in tutta l\'app'}),
     S.bioOk?li('face','Accesso con Face ID',acctBio()?'biooff':'bioask',{sw:!!acctBio(),sub:'Entri e confermi i pagamenti senza PIN'}):'',
@@ -9990,12 +10055,12 @@ ${st(5,'Tieni premuto sulla schermata Home → <b>Widget</b> → <b>Home Poker</
 ${sec('Il tuo profilo',[
   li('','Immagine del profilo','picopen',{lic:me.pic?ava(S.me.name,'xs'):'🦀',sub:'Una tua foto o un animale al posto delle iniziali'}),
   li('bars','Le mie statistiche','pstats',{attrs:`data-k="${esc(S.me.id)}"`}),
-  li('coins','Come vuoi essere pagato','paym',{sub:'PayPal, IBAN o altro: lo vede chi ti deve soldi'})])}
+  li('coins','Come vuoi essere pagato','paym',{sub:paySummary(me.pay)})])}
 ${sec('Questo tavolo',[
   li('gear','Impostazioni tavolo','settings',{sub:mgr?'Giocatori, gestori e nuova partita':'Giocatori e nuova partita'}),
   li('share','Esporta i dati','export',{sub:'Excel o copia di sicurezza'}),
   li('chip','Cambia tavolo','tables',{sub:'Torna all\'elenco dei tuoi tavoli'}),
-  legacyProfiles().length?li('link','Collega il mio vecchio profilo','relink'):''])}
+  legacyProfiles().length?li('link','Collega il mio vecchio profilo','relink',{sub:'Giocavi in questo tavolo prima di avere l\'account? Collegalo per ritrovare le tue serate e i tuoi saldi'}):''])}
 ${sec('App',app)}
 ${sec('Account',acct)}
 <button class="btn ghost" style="margin-top:6px" data-act="logout">${acctBio()?'Blocca l\'app':'Esci dall\'account'}</button>
@@ -10027,6 +10092,204 @@ ${acctBio()?'<button class="btn ghost" style="margin-top:6px" data-act="logout">
   if(S.acct){LS.set('hadacct',1);S.locked=!!acctBio()}
   render();
 })();
+
+/* ---------- un solo blocco «Dettagli della serata» per Nuova partita e Programma una serata ---------- */
+const nowHM=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+/* la prossima data sensata per programmare: stasera alle 21 se c'è tempo, altrimenti domani alle 21 */
+function nextPlanSlot(){const d=new Date();if(d.getHours()>=19)d.setDate(d.getDate()+1);return {date:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),time:'21:00'}}
+function serataFields(o,path,opt){
+  opt=opt||{};
+  return `${opt.when===false?'':`<div class="two"><label class="field"><span>Data</span><input class="in" id="${path}-date" type="date" data-bind="${path}.date" data-ev="change" value="${esc(o.date)}"></label>
+<label class="field"><span>Ora</span><input class="in" id="${path}-time" type="time" data-bind="${path}.time" data-ev="change" value="${esc(o.time)}"></label></div>`}
+<label class="field"><span>Luogo <i class="opt">facoltativo</i></span><input class="in" id="${path}-loc" data-bind="${path}.loc" value="${esc(o.loc)}" placeholder="es. casa di Marco, via Roma 1"></label>
+<label class="field"><span>Posti al tavolo <i class="opt">facoltativo</i></span><input class="in" id="${path}-seats" inputmode="numeric" data-bind="${path}.seats" value="${esc(o.seats)}" placeholder="es. 8 · vuoto = nessun limite"></label>
+${opt.note?`<label class="field"><span>Nota <i class="opt">facoltativo</i></span><input class="in" id="${path}-note" data-bind="${path}.note" maxlength="80" value="${esc(o.note||'')}" placeholder="es. buy-in 20 €, porto le birre"></label>`:''}`;
+}
+/* chi gioca di solito: presenze nelle ultime 8 serate */
+function habituals(){
+  const G=Object.values(S.games).filter(g=>(g.status==='closed'||g.status==='live')&&g.kind!=='netting').sort((a,b)=>String(b.scheduledAt).localeCompare(String(a.scheduledAt)));
+  const cnt={};G.slice(0,8).forEach(g=>plist(g).forEach(p=>{if(S.players[p.playerId])cnt[p.playerId]=(cnt[p.playerId]||0)+1}));
+  const last=G[0]?plist(G[0]).map(p=>p.playerId).filter(id=>S.players[id]):[];
+  return {cnt,last,lastAt:G[0]&&G[0].scheduledAt};
+}
+const isGuest=p=>p&&!isReg(p);
+function ngTargets(n){
+  const out=[];Object.keys(n.sel||{}).filter(id=>n.sel[id]&&S.players[id]).forEach(id=>out.push({id,name:S.players[id].name}));
+  (n.guests||[]).forEach(nm=>{if(!out.some(t=>t.name.toLowerCase()===nm.toLowerCase()))out.push({name:nm,guest:true})});
+  return out;
+}
+const ngKey=t=>t.id||('g:'+t.name);
+resetNew=function(){
+  F.ng={host:(S.me&&S.me.name)||'',hostId:S.me?S.me.id:null,date:todayStr(),time:nowHM(),loc:'',seats:'',buy:defBuy(),custom:![500,1000,2000,5000].includes(defBuy()),cv:[500,1000,2000,5000].includes(defBuy())?'':(defBuy()/100).toFixed(2).replace('.',','),chips:String((S.cfg&&S.cfg.defChips)||2000),sel:S.me?{[S.me.id]:true}:{},names:'',pstatus:'PENDING',paid:{},guests:[],q:'',gname:''};
+};
+function vNewImpl(){
+  const n=F.ng,v=ngVals(),ts=ngTargets(n),hb=habituals(),q=(n.q||'').trim().toLowerCase();
+  const P=Object.entries(S.players).map(([id,p])=>({id,name:p.name,guest:isGuest(p)})).filter(p=>!q||p.name.toLowerCase().includes(q));
+  const ab=P.filter(p=>hb.cnt[p.id]>=2).sort((a,b)=>hb.cnt[b.id]-hb.cnt[a.id]||a.name.localeCompare(b.name,'it'));
+  const oth=P.filter(p=>!(hb.cnt[p.id]>=2)).sort((a,b)=>a.name.localeCompare(b.name,'it'));
+  const pick=p=>`<button class="pick ${n.sel[p.id]?'on':''}" data-act="nsel" data-id="${p.id}">${ava(p.name,'xs')}<span class="pnm">${esc(p.name)}${p.guest?'<i class="gst">ospite</i>':''}</span><span class="tick">${ico('check',14)}</span></button>`;
+  const same=hb.last.length&&hb.last.every(id=>n.sel[id])&&ts.length===hb.last.length;
+  const hostOpts=ts.filter(t=>t.id&&S.players[t.id]&&isReg(S.players[t.id]));
+  if(n.hostId&&!hostOpts.some(t=>t.id===n.hostId)&&S.me){n.hostId=S.me.id;n.host=S.me.name}
+  return `<div class="wrap has-bar">${backBtn('home','Indietro')}
+<h1>Nuova partita</h1>
+<div class="stack" style="margin-top:16px;gap:14px">
+<div class="card stack" style="gap:12px"><div class="lbl in">Chi gioca</div>
+${hb.last.length?`<button class="btn-s go" style="min-height:44px" data-act="nsame" ${same?'disabled':''}>${ico('refresh',16)} ${same?'Stessi dell\'ultima volta ✓':`Stessi dell'ultima volta (${hb.last.length})`}</button>`:''}
+<input class="in" id="ng-q" data-bind="ng.q" value="${esc(n.q||'')}" placeholder="🔍 Cerca un giocatore" autocomplete="off">
+${ab.length?`<div class="cap">Abituali</div><div class="pgrid">${ab.map(pick).join('')}</div>`:''}
+${oth.length?`<div class="cap">${ab.length?'Tutti gli altri':'Giocatori del tavolo'}</div><div class="pgrid">${oth.map(pick).join('')}</div>`:''}
+${!ab.length&&!oth.length?`<div class="mut sm">Nessuno si chiama così.</div>`:''}
+<div class="cap">Ospite senza app</div>
+<div class="row" style="gap:8px"><input class="in" id="ng-gname" data-bind="ng.gname" value="${esc(n.gname||'')}" placeholder="Nome, es. Paolo" maxlength="24" style="flex:1"><button class="btn-s go" style="min-height:48px" data-act="nguest" ${String(n.gname||'').trim()?'':'disabled'}>${ico('plus',16)} Aggiungi</button></div>
+${(n.guests||[]).length?`<div class="chips">${n.guests.map((g,i)=>`<button class="chip t on" data-act="nguestdel" data-i="${i}">${esc(g)} ✕</button>`).join('')}</div>`:''}
+<a class="link" style="align-self:flex-start;min-height:36px" href="${inviteFriends()}" target="_blank" rel="noopener">${ico('share',16)}&nbsp;Invita qualcuno a scaricare l'app</a></div>
+<div class="card stack" style="gap:14px"><div class="lbl in">Buy-in</div>
+<div class="cgrid">${[500,1000,2000,5000].map(c=>`<button class="chip t ${!n.custom&&n.buy===c?'on':''}" data-act="nbuy" data-v="${c}">${c/100} €</button>`).join('')}<button class="chip t ${n.custom?'on':''}" data-act="nbuy" data-v="custom">Altro</button></div>
+${n.custom?`<input class="in" id="ng-cv" inputmode="decimal" data-bind="ng.cv" value="${esc(n.cv)}" placeholder="Importo in euro, es. 15,50">`:''}
+<label class="field"><span>Fiches per buy-in</span><input class="in" id="ng-chips" inputmode="numeric" data-bind="ng.chips" value="${esc(n.chips)}"><span class="xs num">${v.buy>0&&v.chips>0?`${eur(v.buy)} = ${fch(v.chips)} fiches`:'Inserisci importo e fiches validi'}</span></label>
+${ts.length?`<!--tour--><div class="field"><span>Chi ha già pagato il primo buy-in?</span>
+<div class="paylist">${ts.map(t=>{const k=ngKey(t),pd=!!n.paid[k];return `<button class="payrow ${pd?'on':''}" data-act="npaid" data-k="${esc(k)}">${ava(t.name,'xs')}<span class="grow">${esc(t.name)}</span><span class="paytag">${pd?'Pagato ✓':'Da pagare'}</span></button>`}).join('')}</div>
+<button class="link" style="align-self:flex-start;min-height:36px" data-act="npaidall">${ts.every(t=>n.paid[ngKey(t)])?'Nessuno ha pagato':'Hanno pagato tutti'}</button>
+<span class="xs">Chi non ha pagato resta «da pagare»: lo puoi segnare anche dopo, nella cassa.</span></div>`:''}</div>
+<div class="card stack" style="gap:12px"><div class="lbl in">Chi tiene la cassa</div>
+<div class="chips">${hostOpts.map(t=>`<button class="chip t ${n.hostId===t.id?'on':''}" data-act="nhost" data-id="${t.id}">${esc(t.name)}</button>`).join('')||'<span class="mut sm">Scegli prima chi gioca.</span>'}</div>
+<span class="xs">Chi tiene la cassa segna re-buy e cash-out e chiude la partita dal suo telefono. Gli altri possono farlo solo con il <b>PIN Admin</b>, un codice di 4 cifre che compare nella cassa.</span></div>
+<div class="card"><button class="row sp" style="width:100%;text-align:left;min-height:40px" data-act="ngmore"><span><span class="lbl in" style="margin:0;display:block">Dettagli della serata</span><span class="mut sm">${n.fromGid?esc(dDay(n.date+'T12:00'))+' '+esc(dMon(n.date+'T12:00'))+' · '+esc(n.time):'Inizia adesso'}${n.loc?' · '+esc(n.loc):''}${n.seats?' · '+esc(n.seats)+' posti':''}</span></span><span class="gold">${ico(F.ngMore?'chevu':'chev',20)}</span></button>
+${F.ngMore?`<div class="stack" style="gap:14px;margin-top:14px">${serataFields(n,'ng',{when:!!n.fromGid||!!F.ngWhen})}${!n.fromGid&&!F.ngWhen?`<button class="link" style="align-self:flex-start;min-height:36px" data-act="ngwhen">La partita è iniziata prima? Cambia data e ora</button>`:''}</div>`:''}</div>
+</div></div>
+<div class="bar"><div class="bar-in"><button class="btn" data-act="creategame" ${v.ok&&ts.length>=2&&canWrite?'':'disabled'}>${ts.length>=2?`Inizia con ${ts.length} giocatori · ${v.buy>0?eur(v.buy*ts.length):'—'}`:'Scegli almeno 2 giocatori'}</button></div></div>`;
+};
+Object.assign(H,{
+  nsame(){const hb=habituals();F.ng.sel={};hb.last.forEach(id=>F.ng.sel[id]=true);if(S.me)F.ng.sel[S.me.id]=true;render()},
+  nguest(){const nm=String(F.ng.gname||'').trim().replace(/\s+/g,' ').slice(0,24);if(!nm)return;
+    const ex=Object.entries(S.players).find(([id,p])=>String(p.name).toLowerCase()===nm.toLowerCase());
+    if(ex){F.ng.sel[ex[0]]=true}else if(!(F.ng.guests||[]).some(g=>g.toLowerCase()===nm.toLowerCase()))(F.ng.guests=F.ng.guests||[]).push(nm);
+    F.ng.gname='';render()},
+  nguestdel(d){F.ng.guests.splice(+d.i,1);render()},
+  npaid(d){F.ng.paid[d.k]=!F.ng.paid[d.k];render()},
+  npaidall(){const ts=ngTargets(F.ng),all=ts.every(t=>F.ng.paid[ngKey(t)]);ts.forEach(t=>F.ng.paid[ngKey(t)]=!all);render()},
+  nhost(d){F.ng.hostId=d.id;F.ng.host=S.players[d.id]?S.players[d.id].name:'';render()},
+  ngwhen(){F.ngWhen=true;render()}
+});
+/* la partita parte con i pagamenti di ognuno, gli ospiti e chi tiene davvero la cassa */
+createGame=async function(){
+  const n=F.ng;if(!n)return;
+  const v=ngVals();if(!v.ok||!db)return;
+  let ts=ngTargets(n);if(ts.length<2)return;
+  const paidK=new Set(ts.filter(t=>n.paid[ngKey(t)]).map(ngKey));
+  try{ts=(await ensurePlayers(ts.map(t=>({id:t.id,name:t.name})))).map((r,i)=>Object.assign(r,{paid:paidK.has(ngKey(ts[i]))}))}catch(e){toast(errMsg(e),'err');return}
+  const gid=n.fromGid||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+  if(n.fromGid){try{const sn=await db.doc('games/'+gid).get(),cur=sn&&sn.data&&sn.data();if(cur&&cur.status!=='scheduled'){F.ng=null;go(cur.status==='live'?'live':'detail',gid);toast('La partita è già stata iniziata: eccola','ok');return}}catch(e){}}
+  const pin=String(crypto.getRandomValues(new Uint32Array(1))[0]%10000).padStart(4,'0');
+  const now=new Date().toISOString(),players={};
+  ts.forEach((r,i)=>{players[r.id]={playerId:r.id,playerName:r.name,seq:i+1,buyIns:[{buyInId:nid('b'),amountCents:v.buy,paymentStatus:r.paid?'PAID':'PENDING',timestamp:now}],cashOuts:[],cashOutCents:null,netCents:null}});
+  const prev=n.fromGid&&S.games[n.fromGid]||{};
+  const when=n.fromGid||F.ngWhen?new Date(n.date+'T'+n.time).toISOString():now;
+  const hostId=n.hostId&&players[n.hostId]?n.hostId:(S.me?S.me.id:null);
+  const doc={scheduledAt:when,hostName:(hostId&&S.players[hostId]&&S.players[hostId].name)||n.host.trim()||S.me.name,location:n.loc.trim(),maxSeats:v.seats,dealerChips:0,buyInCents:v.buy,chipsPerBuyIn:v.chips,status:'live',pinHash:await sha(gid+':'+pin),hostId,adminPin:pin,holeCents:null,holeMode:'',createdAt:prev.createdAt||now,players,debts:[],seq:ts.length,hist:[]};
+  if(prev.note)doc.note=prev.note;
+  if(n.kind==='tournament'){const pk=n.payKey||defPayKey(ts.length);doc.kind='tournament';doc.tour={mins:n.tmins||15,levels:tourLevels(v.chips),payouts:PAYOUTS[pk],payKey:pk,rebuy:n.trebuy!==false,startedAt:null,pausedAt:null,pausedMs:0,shiftMs:0}}
+  try{await db.doc('games/'+gid).set(doc)}catch(e){toast(errMsg(e),'err');return}
+  S.games[gid]=doc;
+  const pins=LS.get('pins',{});pins[gid]=pin;LS.set('pins',pins);S.admin[gid]=true;
+  LS.set('active',gid);F.ng=null;F.ngWhen=false;
+  go('live',gid);toast(doc.kind==='tournament'?'Torneo creato: avvia il timer quando siete pronti':'Partita creata: buon divertimento!','ok');
+};
+/* Programma una serata: stessi campi, data proposta sensata, pulsante corto */
+vPlan=function(){
+  const p=F.plan||(F.plan=Object.assign({loc:'',seats:'',note:''},nextPlanSlot()));
+  const past=p.date&&p.time&&new Date(p.date+'T'+p.time).getTime()<Date.now();
+  const ok=p.date&&p.time&&!past&&(String(p.seats).trim()===''||(+p.seats>=2&&+p.seats<=50));
+  return `<div class="wrap has-bar">${backBtn('home','Indietro')}
+<h1>Programma una serata</h1><p class="mut" style="margin:6px 0 0">Gli amici del tavolo ricevono una notifica e prenotano il posto.</p>
+<div class="card stack" style="gap:14px;margin-top:16px">${serataFields(p,'plan',{note:true})}${past?'<div class="box r sm">Data e ora sono già passate: scegline una nel futuro.</div>':''}</div></div>
+<div class="bar"><div class="bar-in"><button class="btn" data-act="plansave" ${ok?'':'disabled'}>${ico('cal',18)} Programma e invita</button></div></div>`;
+};
+/* con una sola serata programmata oggi, «Nuova partita» parte già compilata con quei dati e i prenotati */
+H.newgame=function(d){
+  const P=todayPlans();
+  if(P.length===1&&!(d&&d.force)){SH=null;H.startplan({gid:P[0].id});return}
+  if(P.length>1&&!(d&&d.force)){openSheet({type:'plantoday'});return}
+  SH=null;resetNew();F.ngMore=false;F.ngWhen=false;go('new');
+};
+
+
+/* ---------- metodi di pagamento strutturati: PayPal, Satispay, IBAN, contanti ---------- */
+const ibanClean=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function ibanOk(s){const x=ibanClean(s);if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(x))return false;if(x.startsWith('IT')&&x.length!==27)return false;
+  const r=(x.slice(4)+x.slice(0,4)).replace(/[A-Z]/g,c=>String(c.charCodeAt(0)-55));let m=0;for(const ch of r)m=(m*10+(+ch))%97;return m===1}
+const ibanFmt=s=>ibanClean(s).replace(/(.{4})/g,'$1 ').trim();
+const satiClean=s=>String(s||'').replace(/[^\d+]/g,'');
+function payOf(pid,name){const c=S.players[pid]||Object.values(S.players).find(p=>String(p.name).toLowerCase()===String(name).toLowerCase());return (c&&c.pay)||{}}
+function paySummary(p){p=p||{};const L=[];if(p.paypal)L.push('PayPal ✓');if(p.satispay)L.push('Satispay ✓');if(p.iban)L.push('IBAN ✓');if(p.cash)L.push('Contanti ✓');return L.length?L.join(' · '):'Non impostato: chi ti deve soldi non sa come pagarti'}
+payMethods=function(pid,name,amt){
+  const pay=payOf(pid,name),fn=esc(firstNm(name));let h='';
+  if(pay.paypal)h+=`<a class="btn" style="background:#0070E0;color:#fff" href="https://paypal.me/${encodeURIComponent(pay.paypal)}/${(amt/100).toFixed(2)}EUR" target="_blank" rel="noopener">Paga con PayPal · ${eur(amt)}</a>`;
+  if(pay.satispay)h+=`<div class="pm-row"><div class="grow"><b>Satispay</b><span class="sel num">${esc(pay.satispay)}</span></div><button class="btn-s" data-act="copyraw" data-t="${esc(pay.satispay)}">Copia numero</button><a class="btn-s go" href="satispay://" rel="noopener">Apri Satispay</a></div>`;
+  if(pay.iban)h+=`<div class="pm-row"><div class="grow"><b>Bonifico</b><span class="sel num">${esc(ibanFmt(pay.iban))}</span>${pay.holder?`<span class="mut xs">intestato a ${esc(pay.holder)}</span>`:''}</div><button class="btn-s go" data-act="copyraw" data-t="${esc(ibanClean(pay.iban))}">Copia IBAN</button></div>`;
+  if(pay.cash)h+=`<div class="pm-row"><div class="grow"><b>Contanti</b><span class="mut xs">${fn} accetta anche i contanti</span></div></div>`;
+  if(pay.note)h+=`<div class="box o sm"><div class="mut xs">Nota di ${fn}</div><div class="sel" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px">${esc(pay.note)}</div></div>`;
+  if(h)return h;
+  return `<div class="box sm"><b>${fn} non ha ancora indicato come vuole essere pagato.</b><div class="mut xs" style="margin-top:4px">Di solito si usa: contanti · Satispay · PayPal · bonifico.</div>
+<button class="btn ghost sm" style="margin-top:10px;min-height:44px;width:100%" data-act="askpay" data-pid="${esc(pid||'')}" data-n="${esc(name)}">${ico('chat',16)} Chiedi a ${fn} come pagarlo</button></div>`;
+};
+H.paym=function(){const p=(S.players[S.me.id]||{}).pay||{};F.pm={paypal:p.paypal||'',satispay:p.satispay||'',iban:p.iban?ibanFmt(p.iban):'',holder:p.holder||'',cash:!!p.cash,note:p.note||''};openSheet({type:'paym',back:SH&&SH.type})};
+H.pmcash=function(){F.pm.cash=!F.pm.cash;render()};
+H.paymok=async function(){
+  const pm=F.pm,pp=String(pm.paypal||'').trim().replace(/^https?:\/\//i,'').replace(/^(www\.)?paypal\.me\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'');
+  if(pp&&!/^[A-Za-z0-9._-]{2,40}$/.test(pp)){toast('Nome PayPal.me non valido','err');return}
+  const sp=satiClean(pm.satispay);if(sp&&!/^\+?\d{8,14}$/.test(sp)){toast('Numero Satispay non valido','err');return}
+  const ib=ibanClean(pm.iban);if(ib&&!ibanOk(ib)){toast('IBAN non valido: controlla le cifre','err');return}
+  const pay={paypal:pp,satispay:sp,iban:ib,holder:String(pm.holder||'').trim().slice(0,60),cash:!!pm.cash,note:String(pm.note||'').trim().slice(0,200)};
+  const p=S.players[S.me.id];const doc=Object.assign({},p,{pay});
+  try{await db.doc('players/'+S.me.id).set(doc);S.players[S.me.id]=doc;SH=null;render();toast('Metodi di pagamento salvati','ok')}catch(e){toast(errMsg(e),'err')}
+};
+const _sheetPay2=sheetHtml;
+sheetHtml=function(){
+  const s=SH;if(!(s&&s.type==='paym'&&S.me))return _sheetPay2();
+  const pm=F.pm,ib=ibanClean(pm.iban),ibBad=ib.length>=15&&!ibanOk(ib);
+  return `<div class="back" data-act="closesheet"><div class="sheet ${s.anim?'anim':''}" role="dialog" aria-label="Come vuoi essere pagato"><div class="grab"></div><div class="sheet-body">
+<div class="row sp"><h2 style="font-size:22px">Come vuoi essere pagato</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+<p class="mut sm" style="margin:0">Chi ti deve dei soldi li vede nella scheda del debito, con i pulsanti per pagarti. Compila solo quelli che usi.</p>
+<label class="field"><span>PayPal.me</span><input class="in" id="pm-pp" data-bind="pm.paypal" value="${esc(pm.paypal)}" placeholder="es. mariorossi" autocapitalize="off" autocomplete="off" spellcheck="false"><span class="xs">La parte dopo paypal.me/ nel tuo link PayPal.</span></label>
+<label class="field"><span>Satispay (numero di telefono)</span><input class="in" id="pm-sp" data-bind="pm.satispay" inputmode="tel" value="${esc(pm.satispay)}" placeholder="es. 333 1234567"></label>
+<label class="field"><span>IBAN per il bonifico</span><input class="in ${ibBad?'bad':''}" id="pm-iban" data-bind="pm.iban" value="${esc(pm.iban)}" placeholder="es. IT60 X054 2811 1010 0000 0123 456" autocapitalize="characters" autocomplete="off" spellcheck="false"><span class="xs ${ibBad?'red':''}">${ibBad?'Questo IBAN non è valido: controlla le cifre.':ib&&ibanOk(ib)?'IBAN valido ✓':'Si controlla da solo mentre lo scrivi.'}</span></label>
+${ib?`<label class="field"><span>Intestatario <i class="opt">facoltativo</i></span><input class="in" id="pm-holder" data-bind="pm.holder" value="${esc(pm.holder)}" placeholder="es. Mario Rossi"></label>`:''}
+<button class="li" style="padding:6px 0;min-height:48px" data-act="pmcash"><span class="grow">Accetto anche i contanti</span><span class="sw ${pm.cash?'on':''}"><i></i></span></button>
+<label class="field"><span>Nota <i class="opt">facoltativo</i></span><input class="in" id="pm-note" data-bind="pm.note" maxlength="200" value="${esc(pm.note)}" placeholder="es. Revolut @mario"></label>
+<button class="btn" data-act="paymok" ${ibBad?'disabled':''}>Salva</button></div></div></div>`;
+};
+
+/* ---------- il profilo è una pagina vera ---------- */
+function vProfile(){
+  const save=SH;SH={type:'me',anim:false};let h='';try{h=sheetHtml()}finally{SH=save}
+  const a=h.indexOf('<div class="sheet-body">'),b=h.lastIndexOf('</div></div></div>');
+  let body=a>=0&&b>a?h.slice(a+'<div class="sheet-body">'.length,b):'';
+  body=body.replace(/<div class="row sp"><h2[^>]*>[\s\S]*?<\/h2><button class="x" data-act="closesheet"[\s\S]*?<\/button><\/div>/,'');
+  return `<div class="wrap prof-page">${`<button class="back-p" data-act="profback" aria-label="Indietro">${ico('back',20)}</button>`}<h1 style="margin-top:4px">Profilo</h1><div class="stack" style="gap:10px;margin-top:10px">${body}</div></div>`;
+}
+const _viewProf=view;
+view=function(){if(V&&V.name==='profile'&&S.me)return vProfile();return _viewProf()};
+H.meopen=function(){if(!S.me){openSheet({type:'me'});return}if(V&&V.name==='profile')return;const prev=Object.assign({},V);go('profile',null,{prev})};
+H.profback=function(){const p=V&&V.prev;if(p&&p.name){V=p;ENTER='back';render();scrollTo(0,0)}else go('home')};
+
+
+/* ---------- tasto «indietro» di Android (gesto o tasto): prima chiude la finestra, poi torna indietro ---------- */
+function hpBack(){
+  try{
+    if(SH){SH=null;render();return true}
+    if(V&&V.name==='chat'){const b=document.querySelector('.ch-back');if(b){b.click();return true}}
+    if(V&&(V.name==='home'||V.name==='mode'||V.name==='tables'))return false;
+    const b=document.querySelector('#app .back-p, #app .pkh-home, #app .vl-top button, #app [data-act="vtback"]');
+    if(b){b.click();return true}
+    if(V&&V.name!=='home'){go('home');return true}
+  }catch(e){}
+  return false;
+}
+window.hpBack=hpBack;
+/* nel browser e nella app installata da Chrome: un passo di cronologia «di guardia» intercetta il tasto indietro */
+(function(){try{if(window.HPAndroid)return;history.pushState({hp:1},'');addEventListener('popstate',()=>{if(hpBack())history.pushState({hp:1},'');else history.back()})}catch(e){}})();
 </script>
 
 
