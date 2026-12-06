@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "703264673183",
+    "project_id": "home-poker-4fb15",
+    "storage_bucket": "home-poker-4fb15.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:703264673183:android:0445f5278ef8db359f41aa",
+        "android_client_info": {
+          "package_name": "it.homepoker.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBMgB9PZRZbdcvn3DcZL6e1G7JvCdriSNQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

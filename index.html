@@ -9960,7 +9960,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1796588825913';
+const APP_VERSION='1796589806872';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -10010,7 +10010,7 @@ H.appnotif=()=>{try{window.HPAndroid.notifSettings()}catch(e){}};
 document.addEventListener('pointerup',()=>{try{if(!inAndroidApp()||!S.acct||S.locked||sessionStorage.getItem('hp_wlink')===S.acct.id)return}catch(e){return}widgetLink(true)},true);
 H.widgetlink=()=>widgetLink(false);
 // il file si scarica con Chrome vero (dall'app installata si aprirebbe una finestrella che non installa)
-const APK_VER='1.8';
+const APK_VER='1.9';
 // il numero nell'indirizzo evita che il telefono riscarichi una copia vecchia dalla memoria
 const APK_URL='https://taipia925-sketch.github.io/HOME-POKER/home-poker.apk?v='+APK_VER;
 const appVer=()=>{try{return window.HPAndroid&&window.HPAndroid.version?String(window.HPAndroid.version()):''}catch(e){return ''}};
