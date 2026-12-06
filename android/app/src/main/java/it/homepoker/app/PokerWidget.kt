@@ -156,8 +156,8 @@ class PokerWidget : AppWidgetProvider() {
                     else -> fill(c, d)
                 }
                 if (money) balance = when {
-                    owe > 0 -> "Devi ${eurS(owe)}"
-                    owed > 0 -> "Ti devono ${eurS(owed)}"
+                    owe > 0 -> "Da dare ${eurS(owe)}"
+                    owed > 0 -> "Da riscuotere ${eurS(owed)}"
                     else -> "Conti in pari"
                 }
             }

@@ -68,7 +68,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Ti devono 65 €"
+            android:text="Da riscuotere 65 €"
             android:textColor="#E6FFFFFF"
             android:textSize="11sp"
             android:fontFamily="@font/is_semibold" />

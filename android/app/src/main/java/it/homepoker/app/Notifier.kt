@@ -71,8 +71,8 @@ object Notifier {
                 deep("book", nx.optString("tid"), nx.optString("id")))
         }
         val owe = now.optLong("owe"); val owed = now.optLong("owed")
-        if (owe > old.optLong("owe")) show(c, ID_MONEY, "Conto da saldare", "Devi ${PokerWidget.euro(owe)} in tutto", BuildConfig.WEB_URL)
-        else if (owed > old.optLong("owed")) show(c, ID_MONEY, "Ti devono dei soldi", "Ti devono ${PokerWidget.euro(owed)} in tutto", BuildConfig.WEB_URL)
+        if (owe > old.optLong("owe")) show(c, ID_MONEY, "Nuovo debito", "Da dare: ${PokerWidget.euro(owe)} in tutto", BuildConfig.WEB_URL)
+        else if (owed > old.optLong("owed")) show(c, ID_MONEY, "Nuovo credito", "Da riscuotere: ${PokerWidget.euro(owed)} in tutto", BuildConfig.WEB_URL)
     }
 
     private fun deep(v: String, tid: String, gid: String) =
