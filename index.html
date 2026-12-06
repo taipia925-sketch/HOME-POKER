@@ -2442,6 +2442,91 @@ body::after{opacity:1!important;background-image:url("data:image/svg+xml,%3Csvg 
    caricamenti, «sta scrivendo» e il pallino «in corso». Con «riduci animazioni» si ferma tutto (regola più sopra). */
 .btn::after,.pod .pb::after,.crown,.vr-cta::after,.tcard::after,.gm::after,.gl-sw,.pk-rays,.ent-rays{animation:none!important}
 html.hp-hidden *,html.hp-hidden *::before,html.hp-hidden *::after{animation-play-state:paused!important}
+
+/* ---- scuola di gioco (regolamento interattivo) ---- */
+.gd p{margin:0;font-size:15px;line-height:1.5;color:#E9E4EE}
+.gd b{color:#fff}
+.gd .cd b,.gd .cd i{color:inherit}
+.gd-prog{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--mut);margin-top:4px}
+.gd-bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.gd-bar i{display:block;height:100%;background:var(--cta-soft);border-radius:3px}
+.gd-chaps{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.gd-chaps::-webkit-scrollbar{display:none}
+.gd-chaps button{flex:none;width:34px;height:34px;border-radius:10px;font-weight:800;font-size:13px;color:var(--mut);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--hair)}
+.gd-chaps button.done{color:#7CEBA6;background:rgba(70,218,128,.1)}
+.gd-chaps button.on{color:#2A1600;background:var(--cta-soft)}
+.gd-h{margin:2px 0 0;font-family:var(--sans);font-weight:800;font-style:italic;text-transform:uppercase;font-size:21px;line-height:1.1;color:#fff}
+.gd-body{display:flex;flex-direction:column;gap:12px}
+.gd-scene{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 12px;border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,#1C7A4E,#0E4A30 60%,#0A3322);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 30px rgba(0,0,0,.35)}
+.gd-cards{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.gd-cards.inl{display:inline-flex;margin:4px 6px 0 0;vertical-align:middle}
+.gd-lbl{font-size:13px;font-weight:700;color:rgba(255,255,255,.9);text-align:center}
+.gd-lbl.sm{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.74)}
+.gd-pot{font-size:13px;color:#fff;padding:4px 12px;border-radius:12px;background:rgba(0,0,0,.35)}.gd-pot b{color:var(--gold-l)}
+.gd-res{font-weight:800;font-size:16px;color:#2A1600;padding:6px 14px;border-radius:12px;background:var(--cta-soft);text-align:center}
+.gd-res.bad{color:#fff;background:linear-gradient(180deg,#E8343D,#B3141D)}
+.gd-key{font-size:14px;line-height:1.45;padding:12px 14px;border-radius:14px;background:rgba(255,194,26,.1);box-shadow:inset 0 0 0 1px rgba(255,194,26,.3);color:#F3E7C4}
+.gd-note{font-size:13px;color:var(--mut);text-align:center}
+.gd-box{font-size:14px;line-height:1.45;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--hair)}
+.gd-box.good{background:rgba(70,218,128,.12);box-shadow:inset 0 0 0 1px rgba(70,218,128,.4)}.gd-box.good>b:first-child{color:#7CEBA6}
+.gd-box.bad{background:rgba(255,92,80,.12);box-shadow:inset 0 0 0 1px rgba(255,92,80,.4)}.gd-box.bad>b:first-child{color:#FF9A90}
+.gd-b{min-height:46px;padding:0 18px;border-radius:14px;font-weight:800;font-size:15px;color:#2A1600;background:var(--cta-soft);box-shadow:0 6px 16px -8px rgba(255,194,26,.6)}
+.gd-b.ghost{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.gd-b.green{color:#062614;background:linear-gradient(180deg,#7CEBA6,#2FC46C)}
+.gd-b.sq{width:46px;padding:0}
+.gd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--hair)}
+.gd-nav .gd-b{flex:1}.gd-nav span{flex:1}
+.gd-nav2{display:flex;gap:8px}.gd-nav2 .gd-b:last-child{flex:1}
+.gd-ul,.gd-ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45;color:#E9E4EE}
+.gd-ol.tips li::marker{color:var(--gold);font-weight:800}
+.gd-mk{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:11px;font-size:11px;font-weight:800;vertical-align:middle}
+.gd-mk.d{background:#fff;color:#111}.gd-mk.sb{background:#2F5DB8;color:#fff}.gd-mk.bb{background:#C8323C;color:#fff}
+.gd-table{position:relative;height:230px;margin:4px 0}
+.gd-table::before{content:"";position:absolute;inset:34px 26px;border-radius:999px;background:radial-gradient(120% 90% at 50% 30%,#1C7A4E,#0B3D28);box-shadow:inset 0 0 0 6px #3A2414,inset 0 0 0 8px rgba(228,182,86,.5),0 10px 30px rgba(0,0,0,.5)}
+.gd-felt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-size:11px;color:rgba(255,255,255,.8)}.gd-felt b{font-size:18px;color:#fff}
+.gd-seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:5px 8px;border-radius:12px;background:#1E1828;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:12px}
+.gd-seat b{font-size:13px}.gd-seat i{font-style:normal;font-size:10px;color:#2A1600;background:var(--cta-soft);border-radius:6px;padding:1px 5px}
+.gd-seat.turn{box-shadow:inset 0 0 0 2px var(--gold)}
+.gd-seat.s0{left:50%;top:92%}.gd-seat.s1{left:12%;top:70%}.gd-seat.s2{left:12%;top:28%}.gd-seat.s3{left:50%;top:8%}.gd-seat.s4{left:88%;top:28%}.gd-seat.s5{left:88%;top:70%}
+.gd-stage{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;font-size:12px;color:rgba(255,255,255,.6)}
+.gd-stage span{padding:3px 8px;border-radius:8px}.gd-stage span.on{color:#2A1600;background:var(--cta-soft);font-weight:800}.gd-stage span.done{color:#fff}
+.gd-stage i{font-style:normal;opacity:.6}
+.gd-tabs{display:flex;gap:6px;justify-content:center}
+.gd-tabs button{min-width:44px;min-height:38px;padding:0 12px;border-radius:12px;font-weight:700;font-size:13px;color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--hair)}
+.gd-tabs button.on{color:#2A1600;background:var(--cta-soft)}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.gd-vs>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gd-hand-top{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:12px;font-weight:700;color:var(--mut)}
+.gd-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.gd-opts button{min-height:48px;border-radius:14px;font-weight:800;font-size:15px;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.gd-opts button.ok{color:#062614;background:linear-gradient(180deg,#7CEBA6,#2FC46C)}
+.gd-opts button.ko{background:linear-gradient(180deg,#E8343D,#B3141D)}
+.gd-opts button.off{opacity:.45}
+.gd-acts{display:flex;flex-direction:column;gap:10px}
+.gd-acts>div{display:flex;gap:12px;align-items:flex-start}
+.gd-acts p{font-size:14px!important}
+.gd-ab{flex:none;min-width:92px;text-align:center;padding:9px 10px;border-radius:12px;font-weight:800;font-size:14px;color:#2A1600;background:var(--cta-soft)}
+.gd-ab.grey{color:#fff;background:rgba(255,255,255,.12)}.gd-ab.green{color:#062614;background:linear-gradient(180deg,#7CEBA6,#2FC46C)}
+.gd-ab.red{color:#fff;background:linear-gradient(180deg,#E8343D,#B3141D)}.gd-ab.gold{color:#2A1600;background:linear-gradient(180deg,#FFE680,#F09A00)}
+.gd-pots{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.gd-potbox{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:14px;background:rgba(0,0,0,.35);font-size:12px;color:rgba(255,255,255,.85)}
+.gd-potbox b{font-size:14px;color:var(--gold-l)}.gd-potbox i{font-style:normal;color:#7CEBA6;font-weight:700}
+.gd-potbox.side b{color:#9FC2FF}
+.gd-gl{display:flex;flex-direction:column;gap:2px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--hair)}
+.gd-gl>div{display:flex;flex-direction:column;padding:9px 12px;background:rgba(255,255,255,.03);font-size:14px}.gd-gl span{color:var(--mut);font-size:13px}
+.gd-diff{display:flex;flex-direction:column;gap:8px}
+.gd-diff>div{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--hair);font-size:15px}
+.gd-diff>div>b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#2A1600;background:var(--cta-soft)}
+.gd-calc{align-items:stretch}.gd-cr{display:flex;flex-direction:column;gap:6px;color:#fff;font-size:13px;font-weight:700}
+.gd-cr>div{display:flex;gap:6px}.gd-cr button{flex:1;min-height:40px;border-radius:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.gd-cr button.on{color:#2A1600;background:var(--cta-soft)}
+.gd-vals{display:flex;flex-direction:column;gap:8px}
+.gd-vals>div{display:flex;align-items:center;gap:12px;font-size:14px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.04)}
+.gd-vals .gd-cards{justify-content:flex-start;flex:none}
+.gd-pal{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.gd-pal button{padding:2px;border-radius:7px}.gd-pal button:active{background:rgba(255,255,255,.2)!important}
+.gd-pay{display:flex;flex-direction:column;gap:8px}
+.gd-pay>div{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:rgba(70,218,128,.1);box-shadow:inset 0 0 0 1px rgba(70,218,128,.3);font-size:14px}
+.gd-pay>div.bj{background:rgba(255,194,26,.12);box-shadow:inset 0 0 0 1px rgba(255,194,26,.4)}
+.gd-pay>div.lose{background:rgba(255,92,80,.1);box-shadow:inset 0 0 0 1px rgba(255,92,80,.35)}
+.gd-pay i{font-style:normal;font-weight:800;color:#fff}.gd-pay span{color:#D8D2DD}
 </style>
 
 <div id="app"></div>
@@ -8073,7 +8158,7 @@ vLobby=function(){
       omaha:['Omaha','4 carte a testa, ne usi esattamente 2 · pot limit',`<span class="pk-cards pkt-cards o"><span class="c1">${cardHTML('Ad','b')}</span><span class="c2">${cardHTML('Kd','b')}</span><span class="c3">${cardHTML('Qs','b')}</span></span>`],
       bj:['Blackjack','Batti il banco: arriva a 21 senza sballare · paga 3 a 2',`<span class="pk-cards pkt-cards"><span class="c1">${cardHTML('Ac','b')}</span><span class="c2">${cardHTML('Jh','b')}</span></span>`]}[k];
     return `<section class="pkb pkb-${k}"><span class="pk-rays"></span><span class="pkb-art">${B[2]}</span><span class="pkb-tx"><span class="pk-k">Sala giochi · fiches finte</span><b>${B[0]}</b><span class="pkb-sub">${B[1]}</span></span></section>`};
-  const rules=k=>`<button class="sg-rules" data-act="rules" data-g="${k==='bj'?'blackjack':k}">${ico('list',17)} Regolamento ${k==='bj'?'del blackjack':k==='omaha'?"dell'Omaha":"del Texas Hold'em"}</button>`;
+  const rules=k=>`<button class="sg-rules" data-act="rules" data-g="${k==='bj'?'blackjack':k}">${ico('list',17)} Impara a giocare ${k==='bj'?'a blackjack':k==='omaha'?"a Omaha":"a Texas Hold'em"}</button>`;
   let body='';
   if(t==='bj'){
     body=`${banner('bj')}
@@ -8123,7 +8208,7 @@ function lnewSheet(){
 <p class="vc-hint" style="margin:0">Ti siedi con ${fchip(stack)} fiches. Quando ti alzi, quelle che hai davanti restano tue per le prossime partite.</p>
 ${stack>b?`<button class="btn ghost" data-act="bjrefill">${ico('coins',18)} Ricarica le fiches</button>`:''}
 <button class="btn" data-act="lcreate" ${stack>b||n.busy?'disabled':''}>${ico('chip',18)} ${n.busy?'Preparo il tavolo…':'Siediti al tavolo'}</button>
-<button class="link" style="align-self:center" data-act="rules" data-g="${n.g}">Leggi il regolamento</button>
+<button class="link" style="align-self:center" data-act="rules" data-g="${n.g}">Non sai giocare? Impara in 5 minuti</button>
 </div></div></div>`;
 }
 Object.assign(H,{
@@ -8138,42 +8223,270 @@ Object.assign(H,{
 });
 
 /* ---------- regolamenti ---------- */
-const RULES={
-  holdem:{t:'Texas Hold\'em',p:[
-    ['Lo scopo','Vincere le fiches del piatto: o avendo il punto più alto alla fine, o facendo lasciare tutti gli altri prima.'],
-    ['Le carte','Ognuno riceve 2 carte coperte. Al centro escono 5 carte comuni: 3 insieme (il flop), poi 1 (il turn) e 1 (il river). Il tuo punto sono le 5 carte migliori tra le tue 2 e le 5 in tavola: puoi usarne 2, 1 o nessuna delle tue.'],
-    ['I bui','Prima di ogni mano i due giocatori a sinistra del mazziere (il bottone D) mettono una puntata obbligatoria: piccolo buio e grande buio. Il bottone gira di un posto a ogni mano.'],
-    ['I giri di puntata','Ci sono 4 giri: dopo le carte coperte, dopo il flop, dopo il turn e dopo il river. A turno puoi: passare (se nessuno ha puntato), puntare, chiamare (pareggiare la puntata), rilanciare (alzarla) o lasciare (rinunciare alla mano). Un rilancio deve essere almeno grande quanto quello precedente.'],
-    ['All-in','Se metti tutte le tue fiches sei all-in: resti nella mano fino alla fine ma puoi vincere solo la parte di piatto che hai coperto. Il resto va in un piatto laterale.'],
-    ['Lo showdown','Se dopo il river restano almeno due giocatori, si scoprono le carte: vince il punto più alto. A pari punto si guardano le carte più alte rimaste (il kicker); se è tutto uguale il piatto si divide.'],
-    ['In questa app','Senza limite (no-limit): puoi puntare in qualsiasi momento tutte le fiches che hai. Le fiches sono finte.']]},
-  omaha:{t:'Omaha Pot Limit',p:[
-    ['Come l\'Hold\'em, ma…','Si gioca come il Texas Hold\'em (bui, flop, turn, river, quattro giri di puntata), con due differenze importanti.'],
-    ['4 carte, ne usi 2','Ognuno riceve 4 carte coperte. Per fare il punto devi usare esattamente 2 delle tue carte e esattamente 3 di quelle in tavola. Non una di più, non una di meno: se in tavola ci sono quattro cuori e tu ne hai una sola, non hai colore.'],
-    ['Pot limit','Il rilancio più alto possibile è grande quanto il piatto: il piatto in quel momento più quello che ti serve per chiamare. Per questo, se porti la barra della puntata fino in fondo, il pulsante dice «Rilancia a…» con il massimo consentito e non sempre «All-in».'],
-    ['Perché è diverso','Con 4 carte a testa le mani forti escono molto più spesso: una coppia o una doppia coppia valgono meno che nell\'Hold\'em, e servono spesso scale, colori e full per vincere.'],
-    ['Lo showdown','Si confrontano i punti come nell\'Hold\'em. L\'app ti mostra sotto le tue carte il punto migliore che stai facendo con la regola 2+3.']]},
-  blackjack:{t:'Blackjack',p:[
-    ['Lo scopo','Battere il banco: fare un punteggio più alto del suo senza superare 21.'],
-    ['I valori','Le carte da 2 a 10 valgono il loro numero, figure (J, Q, K) valgono 10, l\'asso vale 11 oppure 1, come conviene. Una mano con un asso contato 11 si dice "morbida" (es. 6/16).'],
-    ['La mano','Punti con le fiches e premi Distribuisci: ricevi 2 carte scoperte, il banco una scoperta e una coperta.'],
-    ['Le tue scelte','Carta: ne chiedi un\'altra. Stai: ti fermi. Raddoppia: sulle prime due carte raddoppi la puntata e ricevi una sola carta. Dividi: se le prime due carte hanno lo stesso valore le separi in due mani, ognuna con la sua puntata (gli assi divisi ricevono una carta ciascuno).'],
-    ['Il banco','Quando hai finito, il banco scopre la carta coperta e tira finché non arriva almeno a 17. Sta su tutti i 17, anche morbidi.'],
-    ['I pagamenti','Vinci: ti paga 1 a 1. Blackjack (asso + carta da 10 con le prime due carte): paga 3 a 2. Pareggio: ti tieni la puntata. Se superi 21 hai sballato e perdi subito, anche se poi sballa il banco.'],
-    ['In questa app','Sabot da 6 mazzi, rimescolato quando ne resta un quarto. Niente assicurazione. Le fiches sono finte e vengono dal tuo saldo del casinò.']]}
-};
 const RANKS=[['Scala reale','A, K, Q, J, 10 dello stesso seme',['Ah','Kh','Qh','Jh','Th']],['Scala colore','5 carte in fila dello stesso seme',['9s','8s','7s','6s','5s']],['Poker','4 carte dello stesso valore',['Qd','Qh','Qs','Qc','4d']],['Full','Un tris e una coppia',['Kc','Kd','Kh','7s','7c']],['Colore','5 carte dello stesso seme',['Ad','Jd','8d','6d','2d']],['Scala','5 carte in fila',['Ts','9h','8d','7c','6s']],['Tris','3 carte dello stesso valore',['8h','8c','8s','Kd','3c']],['Doppia coppia','Due coppie',['Jh','Js','4c','4d','9h']],['Coppia','2 carte dello stesso valore',['Ac','Ad','Th','6s','3c']],['Carta alta','Nessuna combinazione: conta la carta più alta',['Ks','Jd','8c','5h','2s']]];
+
+/* =====================================================================
+   SCUOLA DI GIOCO: il regolamento come guida passo passo per chi non ha
+   mai giocato. Lezioni con le carte vere, esempi da toccare, una mano
+   giocata dall'inizio alla fine e piccoli quiz con la spiegazione.
+   Si apre in una finestra sopra il tavolo: la partita resta sotto.
+   ===================================================================== */
+const GD_SEATS=['Tu','Anna','Bruno','Carla','Dario','Elena'];
+const gdC=(c,cls,sz)=>cardHTML(c,sz||'m',cls||'');
+const gdRow=(cs,opt)=>{opt=opt||{};const hi=opt.hi?new Set(opt.hi):null;return `<div class="gd-cards ${opt.cls||''}">${cs.map(c=>gdC(c,hi?(hi.has(c)?'hi':'dim'):'',opt.sz)).join('')}</div>`};
+const gdBox=(t,cls)=>`<div class="gd-box ${cls||''}">${t}</div>`;
+const gdKey=t=>`<div class="gd-key">💡 ${t}</div>`;
+const gdBtn=(label,act,attrs,cls)=>`<button class="gd-b ${cls||''}" data-act="${act}" ${attrs||''}>${label}</button>`;
+const gdSt=()=>F.gd||(F.gd={});
+const gdV=(k,d)=>{const s=gdSt();return s[k]==null?d:s[k]};
+/* che punto è (per spiegare chi vince) */
+const gdBest=(hole,board,omaha)=>omaha?HE.bestOmaha(hole,board):HE.best5(hole.concat(board));
+const GD_CAT=['Carta alta','Coppia','Doppia coppia','Tris','Scala','Colore','Full','Poker','Scala colore'];
+const gdCat=e=>e?(e.n==='Scala reale'?'Scala reale':GD_CAT[e.s[0]]):'';
+
+/* ---------------- TEXAS HOLD'EM ---------------- */
+const GD_HOLDEM_HAND=[
+  {b:[],pot:15,t:'Inizia la mano. Carla ha il bottone (D). Bruno mette il <b>piccolo buio</b> da 5 e Carla il <b>grande buio</b> da 10: nel piatto ci sono già 15. Tu ricevi <b>A♥ Q♥</b>.',who:'Tocca a te per primo (sei a sinistra del grande buio).'},
+  {b:[],pot:45,t:'A♥ Q♥ è una mano forte: asso, donna e stesso seme. Invece di chiamare 10 <b>rilanci a 30</b>.',who:'Piatto 15 + i tuoi 30 = 45.'},
+  {b:[],pot:70,t:'Bruno <b>chiama</b>: aveva già messo 5, ne aggiunge 25 per arrivare a 30. Carla <b>lascia</b>: butta le carte e i suoi 10 restano nel piatto.',who:'Restate in due: tu e Bruno.'},
+  {b:['Kh','7h','2c'],pot:110,t:'Esce il <b>flop</b>: K♥ 7♥ 2♣. Non hai ancora niente, ma hai 4 cuori: se ne arriva un altro fai <b>colore</b>. Bruno parla per primo e <b>passa</b>. Tu <b>punti 40</b>.',who:'Dopo il flop parla per primo il primo giocatore ancora in gioco a sinistra del bottone.'},
+  {b:['Kh','7h','2c'],pot:150,t:'Bruno <b>chiama</b> i tuoi 40.',who:'Il giro è finito: avete messo la stessa cifra.'},
+  {b:['Kh','7h','2c','Js'],pot:150,t:'Esce il <b>turn</b>: J♠. Non ti aiuta. Bruno passa e anche tu <b>passi</b>: vedi la carta dopo gratis.',who:'Se nessuno punta, si può passare tutti.'},
+  {b:['Kh','7h','2c','Js','9h'],pot:470,t:'Esce il <b>river</b>: 9♥, il quinto cuore! Hai <b>colore all\'asso</b>. Bruno punta 60, tu <b>rilanci a 160</b>, Bruno chiama.',who:'Piatto 150 + 160 + 160 = 470.'},
+  {b:['Kh','7h','2c','Js','9h'],pot:470,show:true,t:'<b>Showdown</b>: si scoprono le carte. Bruno ha K♠ J♦: <b>doppia coppia</b> K e J. Tu hai <b>colore</b>, che è più forte. <b>Vinci 470 fiches!</b>',who:'Il colore batte la doppia coppia: guarda la classifica dei punti.'}
+];
+const GD_HQ=[
+  {b:['Ah','9c','9d','4s','2h'],y:['Ac','Kd'],o:['9h','5c'],why:'Marco ha <b>tris di 9</b>: due 9 in tavola più il suo. Batte la tua <b>doppia coppia</b> (assi e 9).'},
+  {b:['Kd','Kc','7s','4h','2d'],y:['Ah','9d'],o:['Qs','Jc'],why:'Avete tutti e due <b>coppia di K</b> (è sul tavolo). Allora conta la carta più alta che resta, il <b>kicker</b>: il tuo asso batte la sua donna.'},
+  {b:['Qh','Jh','Ts','9d','8c'],y:['2c','3d'],o:['4s','5h'],why:'Sul tavolo c\'è già una <b>scala alla donna</b> e nessuno dei due la migliora: è la mano di tutti e due. <b>Pareggio</b>, il piatto si divide.'},
+  {b:['8h','6h','2h','Kc','4d'],y:['Ah','3c'],o:['7s','5s'],why:'Attento: con il tuo A♥ i cuori sono solo <b>4</b>, per il colore ne servono <b>5</b>. Marco invece fa <b>scala</b> 4-5-6-7-8.'},
+  {b:['5c','5d','Jh','Js','3c'],y:['Ac','2d'],o:['Kh','4s'],why:'Tutti e due avete <b>doppia coppia</b> J e 5 (è sul tavolo). Decide la quinta carta: il tuo <b>asso</b> batte il suo K.'}
+];
+function gdHoldem(){
+  const L=[];
+  L.push({t:'Il poker in 30 secondi',h:()=>`
+<p>Ogni mano funziona così: ricevi <b>2 carte</b> che vedi solo tu, poi in mezzo al tavolo escono <b>5 carte comuni</b> che valgono per tutti. Con quelle 7 carte cerchi di fare la <b>combinazione migliore</b> (coppia, tris, scala…).</p>
+<div class="gd-scene"><div class="gd-lbl">Le tue carte</div>${gdRow(['As','Kh'])}<div class="gd-lbl">Le carte comuni</div>${gdRow(['Kd','9c','4h','Ks','2s'],{sz:'s'})}<div class="gd-pot">Piatto: <b>120</b> fiches</div></div>
+<p>Durante la mano si <b>punta</b>: le fiches puntate finiscono nel <b>piatto</b>, al centro. Alla fine il piatto va a chi vince.</p>
+${gdKey('Ci sono <b>due modi per vincere</b>: avere la combinazione migliore quando si scoprono le carte, oppure puntare e far <b>lasciare tutti gli altri</b>. Nel secondo caso le tue carte non le vede nessuno.')}`});
+  L.push({t:'Il tavolo e i bui',h:()=>{const d=gdV('dl',0),n=GD_SEATS.length,sb=(d+1)%n,bb=(d+2)%n,ft=(d+3)%n;
+    return `<p>Uno dei giocatori ha il <b>bottone</b> <span class="gd-mk d">D</span>: indica chi «fa le carte» in quella mano. Dopo ogni mano il bottone passa al giocatore a sinistra (in senso orario).</p>
+<div class="gd-table">${GD_SEATS.map((nm,i)=>`<div class="gd-seat s${i} ${i===ft?'turn':''}"><b>${nm}</b>${i===d?'<span class="gd-mk d">D</span>':''}${i===sb?'<span class="gd-mk sb">5</span>':''}${i===bb?'<span class="gd-mk bb">10</span>':''}${i===ft?'<i>parla per primo</i>':''}</div>`).join('')}<div class="gd-felt">Piatto<br><b>15</b></div></div>
+${gdBtn('Mano successiva ›','gdset','data-k="dl" data-v="'+((d+1)%n)+'"')}
+<p>I due giocatori a sinistra del bottone mettono una puntata <b>obbligatoria</b> prima di vedere le carte:</p>
+<ul class="gd-ul"><li><span class="gd-mk sb">5</span> il <b>piccolo buio</b> (qui 5 fiches)</li><li><span class="gd-mk bb">10</span> il <b>grande buio</b> (il doppio, qui 10)</li></ul>
+${gdKey('I bui servono a far partire ogni mano con qualcosa in palio. Visto che il bottone gira, tutti li pagano a turno.')}`}});
+  L.push({t:'Le tue due carte',h:()=>{const o=gdV('peek',false);
+    return `<p>All'inizio ognuno riceve <b>2 carte coperte</b>. Le vedi solo tu: gli altri vedono solo il dorso.</p>
+<div class="gd-scene">${o?gdRow(['Ah','Qh'],{sz:'l'}):gdRow([null,null],{sz:'l'})}${gdBtn(o?'Copri le carte':'👀 Guarda le tue carte','gdset','data-k="peek" data-v="'+(o?'':'1')+'"')}</div>
+<p>Già da queste due carte capisci se vale la pena giocare. Sono buone, per esempio:</p>
+<ul class="gd-ul"><li><b>una coppia</b> in mano (due carte uguali, come 9-9 o K-K)</li><li><b>due carte alte</b> (A, K, Q, J), meglio se dello <b>stesso seme</b></li><li>carte <b>in fila</b> dello stesso seme (come 9♥ 8♥): possono diventare scala o colore</li></ul>
+${gdKey('Se le tue carte sono basse e diverse (come 7♣ 2♦), di solito si <b>lascia</b> subito: non costa niente, se non sei di buio.')}`}});
+  L.push({t:'Le 5 carte comuni',h:()=>{const k=gdV('rev',0),B=['Kh','7h','2c','Js','9h'],shown=[0,3,4,5][k];
+    const stages=['Carte coperte','Flop','Turn','River'];
+    return `<p>Le carte comuni non escono tutte insieme, ma in <b>tre momenti</b>. Prima di ognuno (e dopo l'ultimo) c'è un <b>giro di puntate</b>.</p>
+<div class="gd-scene"><div class="gd-cards">${B.map((c,i)=>i<shown?gdC(c,i>=([0,0,3,4][k])?'flip':''):gdC(null,'')).join('')}</div>
+<div class="gd-stage">${stages.map((s,i)=>`<span class="${i===k?'on':i<k?'done':''}">${s}</span>`).join('<i>›</i>')}</div>
+${k<3?gdBtn(['Gira il flop (3 carte)','Gira il turn (1 carta)','Gira il river (ultima carta)'][k],'gdset','data-k="rev" data-v="'+(k+1)+'"'):gdBtn('Ricomincia','gdset','data-k="rev" data-v="0"','ghost')}</div>
+<ol class="gd-ol"><li><b>Carte coperte</b> → primo giro di puntate</li><li><b>Flop</b>: escono 3 carte insieme → secondo giro</li><li><b>Turn</b>: esce la quarta → terzo giro</li><li><b>River</b>: esce la quinta → ultimo giro</li><li><b>Showdown</b>: chi è rimasto scopre le carte</li></ol>`}});
+  L.push({t:'Il tuo punto: le 5 migliori su 7',h:()=>{
+    const ex=[
+      {t:'Usi tutte e 2 le tue carte',y:['Kh','Ks'],b:['Kd','8c','8h','3s','2d'],d:'Con le tue due K e la K in tavola fai tris; con le due 8 del tavolo diventa <b>full</b>.'},
+      {t:'Usi 1 sola delle tue carte',y:['Ah','4c'],b:['Ad','Kc','Js','7d','2h'],d:'Il tuo asso fa coppia con quello in tavola. Il 4 non serve: le altre 3 carte del punto sono K, J e 7 del tavolo.'},
+      {t:'Non usi nessuna delle tue carte',y:['3c','2d'],b:['Th','9h','8s','7c','6d'],d:'La scala dal 6 al 10 è già tutta sul tavolo. È il punto migliore che hai: si dice che «giochi il tavolo».'}];
+    const i=gdV('ex',0),e=ex[i],be=gdBest(e.y,e.b);
+    return `<p>Alla fine hai <b>7 carte</b>: le tue 2 più le 5 comuni. Il tuo punto è la combinazione delle <b>5 migliori</b>. Puoi usare 2, 1 o anche nessuna delle tue carte.</p>
+<div class="gd-tabs">${ex.map((x,k)=>`<button class="${k===i?'on':''}" data-act="gdset" data-k="ex" data-v="${k}">${k+1}</button>`).join('')}</div>
+<div class="gd-scene"><div class="gd-lbl">${e.t}</div><div class="gd-lbl sm">Le tue carte</div>${gdRow(e.y,{hi:be.cards})}<div class="gd-lbl sm">Il tavolo</div>${gdRow(e.b,{hi:be.cards,sz:'s'})}<div class="gd-res">${be.n}</div></div>
+<p>${e.d}</p>${gdKey('Le carte illuminate sono le 5 che formano il punto; quelle scure non contano.')}`}});
+  L.push({t:'La classifica dei punti',h:()=>`<p>Dal punto <b>più forte</b> al più debole. Più una combinazione è rara, più vale.</p>${gdRanks()}
+${gdKey('A parità di punto vince la combinazione più alta (coppia di K batte coppia di 9). Se è uguale anche quella, contano le altre carte, una per una: si chiamano <b>kicker</b>. Se è tutto uguale il piatto si divide.')}`});
+  L.push({t:'Quiz: chi vince?',h:()=>gdQuiz('hq',GD_HQ.length,q=>{const x=GD_HQ[q],a=gdBest(x.y,x.b),b=gdBest(x.o,x.b),c=HE.cmp(a.s,b.s);
+      return {ask:`<div class="gd-lbl sm">Il tavolo</div>${gdRow(x.b,{sz:'s'})}<div class="gd-vs"><div><div class="gd-lbl sm">Tu</div>${gdRow(x.y)}</div><div><div class="gd-lbl sm">Marco</div>${gdRow(x.o)}</div></div>`,
+        opts:['Tu','Marco','Pareggio'],ok:c>0?0:c<0?1:2,why:`<b>Tu:</b> ${a.n} · <b>Marco:</b> ${b.n}.<br>${x.why}`}})});
+  L.push({t:'Le mosse',h:()=>`<p>Quando tocca a te, puoi fare una di queste cose:</p>
+<div class="gd-acts">
+<div><span class="gd-ab grey">Passa</span><p>Non metti niente e la parola va avanti. Si può solo se in quel giro <b>nessuno ha ancora puntato</b>.</p></div>
+<div><span class="gd-ab">Punta</span><p>Sei il primo a mettere fiches in questo giro. Gli altri, per restare, dovranno metterne altrettante.</p></div>
+<div><span class="gd-ab green">Chiama</span><p>Metti quanto la puntata più alta del giro: <b>la pareggi</b> e resti nella mano.</p></div>
+<div><span class="gd-ab gold">Rilancia</span><p>Alzi la puntata. Il rilancio deve essere almeno grande quanto la puntata o il rilancio precedente.</p></div>
+<div><span class="gd-ab red">Lascia</span><p>Butti le carte e sei fuori da questa mano. Perdi quello che avevi già messo, niente di più.</p></div>
+<div><span class="gd-ab gold">All-in</span><p>Punti tutte le fiches che hai davanti.</p></div></div>
+${gdKey('Un giro di puntate finisce quando tutti quelli rimasti hanno messo <b>la stessa cifra</b> (o sono all-in). Se restano tutti tranne uno, la mano finisce subito e quello vince il piatto.')}`});
+  L.push({t:'Una mano giocata, passo per passo',h:()=>{const k=gdV('hs',0),s=GD_HOLDEM_HAND[k];
+    return `<div class="gd-scene"><div class="gd-hand-top"><span>Passo ${k+1} di ${GD_HOLDEM_HAND.length}</span><span class="gd-pot">Piatto <b>${s.pot}</b></span></div>
+<div class="gd-lbl sm">Tavolo</div><div class="gd-cards">${[0,1,2,3,4].map(i=>s.b[i]?gdC(s.b[i],'','s'):gdC(null,'','s')).join('')}</div>
+<div class="gd-vs"><div><div class="gd-lbl sm">Tu</div>${gdRow(['Ah','Qh'])}</div><div><div class="gd-lbl sm">Bruno</div>${s.show?gdRow(['Ks','Jd']):gdRow([null,null])}</div></div></div>
+<p>${s.t}</p><div class="gd-note">${s.who}</div>
+<div class="gd-nav2">${gdBtn('‹','gdset',`data-k="hs" data-v="${Math.max(0,k-1)}"`,'ghost sq')}${k<GD_HOLDEM_HAND.length-1?gdBtn('Avanti nella mano ›','gdset',`data-k="hs" data-v="${k+1}"`):gdBtn('Rigioca dall\'inizio','gdset','data-k="hs" data-v="0"','ghost')}</div>`}});
+  L.push({t:'All-in e piatto laterale',h:()=>`<p>Se non hai abbastanza fiches per chiamare, puoi andare <b>all-in</b> con quelle che hai. Resti nella mano fino alla fine, ma puoi vincere solo quello che hai «coperto».</p>
+<div class="gd-scene"><div class="gd-lbl">Esempio: Anna ha solo 100 fiches e va all-in. Bruno e Carla ne mettono 300 ciascuno.</div>
+<div class="gd-pots"><div class="gd-potbox"><b>Piatto principale: 300</b><span>100 di Anna + 100 di Bruno + 100 di Carla</span><i>Lo possono vincere tutti e tre</i></div>
+<div class="gd-potbox side"><b>Piatto laterale: 400</b><span>i 200 in più di Bruno + i 200 in più di Carla</span><i>Lo vince solo Bruno o Carla</i></div></div></div>
+<p>Se Anna ha il punto migliore vince 300; il piatto laterale va al migliore tra Bruno e Carla. L'app fa questi conti da sola.</p>
+${gdKey('Se uno solo resta senza fiches non è un problema: con l\'all-in non puoi mai essere costretto a lasciare per mancanza di fiches.')}`});
+  L.push({t:'Consigli per chi inizia',h:()=>`<ol class="gd-ol tips">
+<li><b>Gioca poche mani, ma buone.</b> Coppie, assi con una carta alta, carte alte dello stesso seme. Con le altre lascia subito.</li>
+<li><b>Guarda il tavolo.</b> Se ci sono 3 carte dello stesso seme qualcuno potrebbe avere colore; se sono in fila, una scala.</li>
+<li><b>Non chiamare tutto «per vedere».</b> Ogni chiamata costa: se la tua mano non migliora, lascia.</li>
+<li><b>La posizione conta.</b> Parlare per ultimo è un vantaggio: vedi prima cosa fanno gli altri.</li>
+<li><b>Bluffa poco</b> e contro pochi avversari: più persone ci sono, più è probabile che qualcuno abbia una buona mano.</li>
+<li><b>Le fiches qui sono finte:</b> è il posto giusto per provare e sbagliare.</li></ol>`});
+  L.push({t:'Nell\'app e parole utili',h:()=>`<ul class="gd-ul">
+<li><b>Senza limite</b> (no-limit): puoi puntare in qualsiasi momento tutte le fiches che hai.</li>
+<li>Per puntare o rilanciare usa la <b>barra</b>: trascinala fino alla cifra che vuoi e conferma.</li>
+<li>Hai un <b>tempo</b> per decidere: se scade, l'app passa per te se si può, altrimenti lascia.</li>
+<li>Sotto le tue carte l'app ti scrive il <b>punto che stai facendo</b>.</li></ul>
+<div class="gd-gl">${[['Piatto','Le fiches puntate da tutti nella mano.'],['Bottone (D)','Chi fa le carte; gira di un posto a ogni mano.'],['Bui','Le puntate obbligatorie dei due a sinistra del bottone.'],['Flop, turn, river','Le carte comuni: 3, poi 1, poi 1.'],['Showdown','Quando si scoprono le carte alla fine.'],['Kicker','La carta che decide a parità di punto.'],['Stack','Le fiches che hai davanti.'],['Check','Passare. Call = chiamare, raise = rilanciare, fold = lasciare.']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`});
+  return L;
+}
+
+/* ---------------- OMAHA ---------------- */
+const GD_OQ=[
+  {b:['Qs','8s','4s','9h','2c'],y:['As','Kd','Jc','7h'],opts:['Colore','Coppia','Carta alta']},
+  {b:['Jh','Td','9c','4s','4h'],y:['Qc','8d','3s','2h'],opts:['Scala','Tris','Coppia']},
+  {b:['7c','7d','Kh','5s','2c'],y:['7h','Ks','Qd','3c'],opts:['Full','Tris','Doppia coppia']}
+];
+function gdOmaha(){
+  const L=[];
+  L.push({t:'Cos\'è l\'Omaha',h:()=>`<p>L'Omaha si gioca <b>come il Texas Hold'em</b>: stessi bui, stesso bottone, stesse 5 carte comuni (flop, turn, river) e stessi 4 giri di puntate. Se non conosci l'Hold'em, comincia da lì: qui ci sono solo le differenze.</p>
+<div class="gd-diff"><div><b>1</b><span>Ricevi <b>4 carte</b> invece di 2.</span></div><div><b>2</b><span>Devi usare <b>esattamente 2</b> delle tue carte e <b>esattamente 3</b> del tavolo.</span></div><div><b>3</b><span>Si gioca <b>pot limit</b>: puoi rilanciare al massimo quanto c'è nel piatto.</span></div></div>
+<div class="gd-scene"><div class="gd-lbl">Le tue 4 carte</div>${gdRow(['Ah','Kh','7c','2d'])}</div>`});
+  L.push({t:'La regola d\'oro: 2 tue + 3 del tavolo',h:()=>{const y=['Ah','Kh','7c','2d'],b=['Qh','Jh','Th','3s','8c'],be=gdBest(y,b,true);
+    return `<p>Il punto in Omaha si fa <b>sempre</b> con 2 carte tue e 3 del tavolo. Non 1, non 3, non 4: <b>2 e 3</b>.</p>
+<div class="gd-scene"><div class="gd-lbl sm">Le tue carte</div>${gdRow(y,{hi:be.cards})}<div class="gd-lbl sm">Il tavolo</div>${gdRow(b,{hi:be.cards,sz:'s'})}<div class="gd-res">${be.n}</div></div>
+<p>Qui usi A♥ K♥ e le tre carte di cuori Q-J-10 del tavolo: è la <b>scala reale</b>, il punto più alto che esista.</p>
+${gdKey('Nell\'app, sotto le tue carte, c\'è sempre scritto il punto migliore che fai con la regola 2+3.')}`}});
+  L.push({t:'Le trappole',h:()=>{
+    const T=[
+      {t:'«Ho colore!»… no',y:['Qh','Js','9d','3c'],b:['Ah','Kh','8h','4h','2c'],d:'Sul tavolo ci sono 4 cuori e tu ne hai 1. Ma dal tavolo ne puoi usare solo 3: con il tuo Q♥ sono 4 cuori, non 5. <b>Niente colore.</b>'},
+      {t:'«Ho tris d\'assi!»… no',y:['Ac','Ad','As','7h'],b:['Kc','9d','4s','2h','7c'],d:'Puoi usare solo 2 delle tue carte: due assi, non tre. Il punto è una <b>coppia d\'assi</b>.'},
+      {t:'«Ho scala!»… no',y:['Ks','3d','4h','5c'],b:['9s','Tc','Jd','Qh','2c'],d:'Nell\'Hold\'em il tuo K con 9-10-J-Q farebbe scala. Qui servono 2 carte tue e 3 del tavolo: con K e una carta bassa la scala non si chiude.'}];
+    const i=gdV('tr',0),x=T[i],o=gdV('tro',false),be=gdBest(x.y,x.b,true);
+    return `<p>Chi viene dall'Hold'em sbaglia spesso queste tre situazioni:</p>
+<div class="gd-tabs">${T.map((z,k)=>`<button class="${k===i?'on':''}" data-act="gdset" data-k="tr" data-v="${k}">${k+1}</button>`).join('')}</div>
+<div class="gd-scene"><div class="gd-lbl">${x.t}</div><div class="gd-lbl sm">Le tue carte</div>${gdRow(x.y,o?{hi:be.cards}:{})}<div class="gd-lbl sm">Il tavolo</div>${gdRow(x.b,o?{hi:be.cards,sz:'s'}:{sz:'s'})}
+${o?`<div class="gd-res">Il vero punto: ${be.n}</div>`:gdBtn('Scopri il vero punto','gdset','data-k="tro" data-v="1"')}</div>${o?`<p>${x.d}</p>`:''}`}});
+  L.push({t:'Quiz: che punto hai?',h:()=>gdQuiz('oq',GD_OQ.length,q=>{const x=GD_OQ[q],be=gdBest(x.y,x.b,true),c=gdCat(be);
+      return {ask:`<div class="gd-lbl sm">Le tue carte</div>${gdRow(x.y)}<div class="gd-lbl sm">Il tavolo</div>${gdRow(x.b,{sz:'s'})}`,opts:x.opts,ok:Math.max(0,x.opts.indexOf(c)),
+        why:`Il punto è <b>${be.n}</b>: ${gdRow(be.cards,{sz:'s',cls:'inl'})}Ricorda: 2 carte tue e 3 del tavolo.`}})});
+  L.push({t:'Pot limit: quanto puoi puntare',h:()=>{const pot=gdV('pp',100),bet=gdV('pb',50),tot=pot+bet;const max=bet+(tot+bet);
+    return `<p>In Omaha <b>non</b> puoi puntare tutto quando vuoi: il massimo è <b>quanto c'è nel piatto</b>. Se c'è una puntata da chiamare, prima la «chiami» (conta come se fosse già nel piatto) e poi puoi rilanciare di quanto è diventato il piatto.</p>
+<div class="gd-scene gd-calc"><div class="gd-cr"><span>Piatto prima della puntata</span><div>${[50,100,200].map(v=>`<button class="${v===pot?'on':''}" data-act="gdset" data-k="pp" data-v="${v}">${v}</button>`).join('')}</div></div>
+<div class="gd-cr"><span>L'avversario punta</span><div>${[0,25,50,100].map(v=>`<button class="${v===bet?'on':''}" data-act="gdset" data-k="pb" data-v="${v}">${v}</button>`).join('')}</div></div>
+<div class="gd-res">Puoi mettere al massimo <b>${max}</b></div>
+<div class="gd-note">${bet?`Chiami ${bet} → nel piatto ci sono ${tot}+${bet} = ${tot+bet}. Puoi rilanciare di altri ${tot+bet}: in tutto ${bet} + ${tot+bet} = <b>${max}</b>.`:`Nessuno ha puntato: puoi puntare fino a quanto c'è nel piatto, cioè <b>${pot}</b>.`}</div></div>
+${gdKey('Nell\'app non devi fare conti: se porti la barra della puntata fino in fondo, il pulsante dice «Rilancia a…» con il massimo consentito.')}`}});
+  L.push({t:'Consigli per l\'Omaha',h:()=>`<ol class="gd-ol tips">
+<li><b>Le mani valgono di più.</b> Con 4 carte a testa escono spesso scale, colori e full: una coppia o una doppia coppia di solito non bastano.</li>
+<li><b>Cerca carte che lavorano insieme:</b> in fila (come J-10-9-8) e di due semi (due cuori e due picche), così hai più modi per fare scala o colore.</li>
+<li><b>Evita 3 o 4 carte uguali:</b> ne puoi usare solo 2, le altre sono sprecate.</li>
+<li><b>Chiediti sempre</b> «qual è il punto più alto possibile con queste carte in tavola?». Spesso qualcuno ce l'ha.</li></ol>`});
+  return L;
+}
+
+/* ---------------- BLACKJACK ---------------- */
+const GD_BQ=[
+  {y:['Tc','6d'],d:'Th',opts:['Carta','Stai','Raddoppia'],ok:0,why:'Con 16 è brutto chiedere carta, ma il banco mostra un 10: è molto probabile che arrivi a 17-20. Stando perderesti quasi sempre, quindi <b>chiedi carta</b>.'},
+  {y:['9s','3h'],d:'5c',opts:['Carta','Stai','Raddoppia'],ok:1,why:'Con 12 contro un 5 del banco <b>stai</b>: il banco con 4, 5 o 6 scoperto sballa spesso. Lascia che rischi lui.'},
+  {y:['6c','5d'],d:'6h',opts:['Carta','Stai','Raddoppia'],ok:2,why:'Con 11 una carta da 10 ti porta a 21, e il banco con 6 è debole: <b>raddoppia</b> la puntata.'},
+  {y:['8s','8d'],d:'9c',opts:['Dividi','Stai','Carta'],ok:0,why:'Una coppia di 8 fa 16, il punto peggiore. <b>Dividi</b>: giochi due mani che partono da 8, molto meglio.'},
+  {y:['Ah','5c'],d:'Tc',opts:['Carta','Stai','Raddoppia'],ok:0,why:'A+5 fa 16 «morbido»: se arriva una carta alta l\'asso torna a valere 1 e non sballi. <b>Chiedi carta</b> senza paura.'}
+];
+const gdBJ=cs=>{let t=0,a=0;cs.forEach(c=>{const r=c[0];if(r==='A'){a++;t+=11}else t+='TJQK'.includes(r)?10:+r});while(t>21&&a){t-=10;a--}return {t,soft:a>0&&t<=21}};
+function gdBlackjack(){
+  const L=[];
+  L.push({t:'Lo scopo',h:()=>`<p>Nel blackjack giochi <b>contro il banco</b>, non contro gli altri giocatori. Vinci se alla fine hai un punteggio <b>più alto del banco</b> senza superare <b>21</b>.</p>
+<div class="gd-vs"><div><div class="gd-lbl sm">Tu: 20</div>${gdRow(['Kh','Qd'])}</div><div><div class="gd-lbl sm">Banco: 18</div>${gdRow(['9c','9s'])}</div></div>
+<div class="gd-res">Vinci tu: 20 batte 18</div>
+${gdKey('Se superi 21 hai <b>sballato</b> e perdi subito, qualunque cosa faccia il banco.')}`});
+  L.push({t:'Quanto vale ogni carta',h:()=>{const H=(gdV('bh','')||'').split(',').filter(Boolean),v=gdBJ(H);
+    return `<div class="gd-vals"><div>${gdRow(['2c','5d','9h'],{sz:'s'})}<span>dal 2 al 9: <b>il loro numero</b></span></div><div>${gdRow(['Ts','Jd','Qc','Kh'],{sz:'s'})}<span>10 e figure: <b>10</b></span></div><div>${gdRow(['As'],{sz:'s'})}<span>asso: <b>11 oppure 1</b>, come ti conviene</span></div></div>
+<p>Prova tu: tocca le carte per costruire una mano.</p>
+<div class="gd-pal">${['As','2c','3d','4h','5s','6c','7d','8h','9s','Tc','Jd','Qh','Ks'].map(c=>`<button data-act="gdbj" data-c="${c}" aria-label="Aggiungi ${c}">${gdC(c,'','s')}</button>`).join('')}</div>
+<div class="gd-scene">${H.length?gdRow(H):'<div class="gd-lbl sm">La tua mano è vuota</div>'}
+<div class="gd-res ${v.t>21?'bad':''}">${!H.length?'—':v.t>21?`${v.t}: hai sballato!`:H.length===2&&v.t===21?'21 con due carte: BLACKJACK!':`${v.soft&&v.t<21?`${v.t-10} o ${v.t} (morbido)`:v.t}`}</div>
+${H.length?gdBtn('Svuota','gdset','data-k="bh" data-v=""','ghost'):''}</div>
+${gdKey('Una mano con un asso che vale ancora 11 si chiama <b>morbida</b>: se chiedi carta non puoi sballare, perché l\'asso può tornare a valere 1.')}`}});
+  L.push({t:'Come va una mano',h:()=>`<ol class="gd-ol">
+<li><b>Punti</b> le fiches e tocchi <i>Distribuisci</i>.</li>
+<li>Ricevi <b>2 carte scoperte</b>. Il banco ne prende 2: <b>una scoperta e una coperta</b>.</li>
+<li><b>Decidi</b> cosa fare: chiedere carta, stare, raddoppiare o dividere.</li>
+<li>Quando hai finito, il banco <b>scopre</b> la sua carta e gioca con regole fisse.</li>
+<li>Si confrontano i punteggi e si paga.</li></ol>
+<div class="gd-vs"><div><div class="gd-lbl sm">Tu: 15</div>${gdRow(['8d','7c'])}</div><div><div class="gd-lbl sm">Banco: 10 + ?</div>${gdRow(['Ts',null])}</div></div>`});
+  L.push({t:'Le tue scelte',h:()=>`<div class="gd-acts">
+<div><span class="gd-ab green">Carta</span><p>Ne chiedi un'altra. Puoi chiederne quante vuoi, finché non superi 21.</p></div>
+<div><span class="gd-ab grey">Stai</span><p>Ti fermi con il punteggio che hai.</p></div>
+<div><span class="gd-ab gold">Raddoppia</span><p>Solo sulle prime 2 carte: raddoppi la puntata e ricevi <b>una sola</b> carta, poi ti fermi.</p></div>
+<div><span class="gd-ab">Dividi</span><p>Se le prime 2 carte hanno lo stesso valore (8-8, A-A) le separi in <b>due mani</b>, ognuna con la sua puntata. Due assi divisi ricevono una carta ciascuno.</p></div></div>`});
+  L.push({t:'Il banco ha regole fisse',h:()=>{const E=[['Tc','6d','3s'],['9h','7c','Kd'],['As','6h']],i=gdV('dx',0),k=gdV('dk',2),cs=E[i].slice(0,k),v=gdBJ(cs),must=v.t<17;
+    return `<p>Il banco non sceglie: <b>tira carta finché ha meno di 17</b> e si ferma appena arriva a <b>17 o più</b> (anche con un 17 morbido, come A+6).</p>
+<div class="gd-tabs">${E.map((z,j)=>`<button class="${j===i?'on':''}" data-act="gddx" data-v="${j}">Esempio ${j+1}</button>`).join('')}</div>
+<div class="gd-scene">${gdRow(cs)}<div class="gd-res ${v.t>21?'bad':''}">${v.t>21?`Banco: ${v.t}, sballa! Vincono tutti quelli ancora in gioco`:`Banco: ${v.t}${must?' → deve tirare':' → si ferma'}`}</div>
+${must&&k<E[i].length?gdBtn('Il banco tira una carta','gdset',`data-k="dk" data-v="${k+1}"`):''}</div>`}});
+  L.push({t:'Quanto si vince',h:()=>`<div class="gd-pay">
+<div><b>Vinci</b><span>Il banco ti paga quanto hai puntato (1 a 1)</span><i>punti 10 → ricevi 20</i></div>
+<div class="bj"><b>Blackjack</b><span>Asso + 10 o figura con le prime 2 carte: paga 3 a 2</span><i>punti 10 → ricevi 25</i></div>
+<div><b>Pareggio</b><span>Stesso punteggio del banco: ti riprendi la puntata</span><i>punti 10 → riprendi 10</i></div>
+<div class="lose"><b>Perdi</b><span>Il banco ha di più, oppure hai sballato</span><i>punti 10 → perdi 10</i></div></div>`});
+  L.push({t:'La strategia semplice',h:()=>`<p>Non serve imparare tabelle infinite: con queste regole giochi già bene.</p>
+<ol class="gd-ol tips"><li>Con <b>17 o più</b>: stai sempre.</li>
+<li>Con <b>12-16</b>: stai se il banco mostra <b>2-6</b> (è debole e rischia di sballare), altrimenti chiedi carta.</li>
+<li>Con <b>11 o meno</b>: chiedi sempre carta, non puoi sballare.</li>
+<li><b>Raddoppia</b> con 11, e con 10 se il banco mostra 2-9.</li>
+<li><b>Dividi sempre</b> assi e 8. <b>Mai</b> 10 e 5.</li>
+<li>Con una mano <b>morbida</b> fino a 17 (A+6) chiedi carta: non sballi.</li></ol>`});
+  L.push({t:'Quiz: cosa faresti?',h:()=>gdQuiz('bq',GD_BQ.length,q=>{const x=GD_BQ[q],v=gdBJ(x.y);
+      return {ask:`<div class="gd-vs"><div><div class="gd-lbl sm">Tu: ${v.soft?`${v.t-10} o ${v.t}`:v.t}</div>${gdRow(x.y)}</div><div><div class="gd-lbl sm">Il banco mostra</div>${gdRow([x.d,null])}</div></div>`,opts:x.opts,ok:x.ok,why:x.why}})});
+  L.push({t:'Nell\'app',h:()=>`<ul class="gd-ul"><li>Si gioca con <b>6 mazzi</b> mescolati insieme, rimescolati quando ne resta un quarto.</li><li>Non c'è l'<b>assicurazione</b>.</li><li>Le fiches sono finte e vengono dal tuo saldo del casinò: se finiscono puoi ricaricarle.</li></ul>`});
+  return L;
+}
+
+/* ---------------- quiz ---------------- */
+function gdQuiz(id,n,mk){
+  const q=gdV(id+'q',0),ans=gdV(id+'a',null),sc=gdV(id+'s',0);
+  if(q>=n)return `<div class="gd-scene"><div class="gd-res">Hai fatto ${sc} su ${n}${sc===n?' 🎉':''}</div><p class="mut sm" style="text-align:center">${sc===n?'Perfetto: sei pronto per giocare!':sc>=n-1?'Quasi perfetto, ottimo lavoro.':'Rileggi le lezioni prima e riprova: è normale all\'inizio.'}</p>${gdBtn('Rifai il quiz','gdquiz',`data-id="${id}" data-r="1"`,'ghost')}</div>`;
+  const Q=mk(q);
+  return `<div class="gd-hand-top"><span>Domanda ${q+1} di ${n}</span><span>Punti: ${sc}</span></div>
+<div class="gd-scene">${Q.ask}</div>
+<div class="gd-opts">${Q.opts.map((o,i)=>`<button class="${ans==null?'':i===Q.ok?'ok':i===ans?'ko':'off'}" data-act="gdquiz" data-id="${id}" data-i="${i}" data-ok="${Q.ok}" ${ans!=null?'disabled':''}>${o}</button>`).join('')}</div>
+${ans!=null?`<div class="gd-box ${ans===Q.ok?'good':'bad'}"><b>${ans===Q.ok?'Giusto!':'Non proprio.'}</b> ${Q.why}</div>${gdBtn(q<n-1?'Prossima domanda ›':'Vedi il risultato','gdquiz',`data-id="${id}" data-next="1"`)}`:''}`;
+}
+function gdRanks(){return `<div class="rl-ranks">${RANKS.map(([t,d,cs],i)=>`<div class="rl-rank"><span class="rl-n num">${i+1}</span><div class="grow"><b>${t}</b><span>${d}</span><div class="rl-cards">${cs.map(c=>cardHTML(c,'s')).join('')}</div></div></div>`).join('')}</div>`}
+
+/* ---------------- la finestra ---------------- */
+const GD_GAMES={holdem:["Texas Hold'em",gdHoldem],omaha:['Omaha',gdOmaha],blackjack:['Blackjack',gdBlackjack]};
 function rulesSheet(){
   const g=SH.g;
   const nav=`<div class="rl-tabs">${[['holdem','Hold\'em'],['omaha','Omaha'],['blackjack','Blackjack'],['ranks','Punti']].map(([k,l])=>`<button class="${g===k?'on':''}" data-act="rules" data-g="${k}">${l}</button>`).join('')}</div>`;
-  let body='';
-  if(g==='ranks')body=`<p class="mut sm" style="margin:0">Dal punto più forte al più debole. Valgono per Hold'em e Omaha.</p><div class="rl-ranks">${RANKS.map(([t,d,cs],i)=>`<div class="rl-rank"><span class="rl-n num">${i+1}</span><div class="grow"><b>${t}</b><span>${d}</span><div class="rl-cards">${cs.map(c=>cardHTML(c,'s')).join('')}</div></div></div>`).join('')}</div>`;
-  else{const R=RULES[g];body=`<div class="rl-list">${R.p.map(([h,t],i)=>`<section class="rl-sec"><span class="rl-n num">${i+1}</span><div><b>${esc(h)}</b><p>${esc(t)}</p></div></section>`).join('')}</div>`}
-  const title=g==='ranks'?'I punti del poker':RULES[g].t;
-  return `<div class="back" data-act="closesheet"><div class="sheet tall ${SH.anim?'anim':''}" role="dialog" aria-label="Regolamento: ${esc(title)}"><div class="grab"></div><div class="sheet-body">
-<div class="row sp"><div class="grow"><span class="vl-k">Regolamento</span><h2>${esc(title)}</h2></div><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+  let title,body;
+  if(g==='ranks'){title='I punti del poker';body=`<p class="mut sm" style="margin:0">Dal più forte al più debole. Valgono per Hold'em e Omaha.</p>${gdRanks()}${gdKey('A parità di punto vince la combinazione più alta; poi contano le altre carte (kicker). La scala più bassa è A-2-3-4-5: lì l\'asso vale 1.')}`}
+  else{
+    const [t,mk]=GD_GAMES[g],L=mk(),i=Math.min(L.length-1,Math.max(0,gdV('i:'+g,LS.get('gd:'+g,0)))),l=L[i];
+    title=t;
+    body=`<div class="gd-prog"><span>Lezione ${i+1} di ${L.length}</span><div class="gd-bar"><i style="width:${Math.round((i+1)/L.length*100)}%"></i></div></div>
+<div class="gd-chaps">${L.map((x,k)=>`<button class="${k===i?'on':k<i?'done':''}" data-act="gdgo" data-i="${k}" aria-label="Lezione ${k+1}: ${esc(x.t)}">${k+1}</button>`).join('')}</div>
+<h3 class="gd-h">${esc(l.t)}</h3><div class="gd-body">${l.h()}</div>
+<div class="gd-nav">${i>0?gdBtn('‹ Indietro','gdgo',`data-i="${i-1}"`,'ghost'):'<span></span>'}${i<L.length-1?gdBtn('Avanti ›','gdgo',`data-i="${i+1}"`):gdBtn('Ho finito ✓','closesheet','','green')}</div>`;
+  }
+  return `<div class="back" data-act="closesheet"><div class="sheet tall ${SH.anim?'anim':''}" role="dialog" aria-label="Come si gioca: ${esc(title)}"><div class="grab"></div><div class="sheet-body gd">
+<div class="row sp"><div class="grow"><span class="vl-k">Impara a giocare</span><h2>${esc(title)}</h2></div><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
 ${nav}${body}</div></div></div>`;
 }
+const gdTop=()=>{const b=document.querySelector('.sheet-body');if(b)b.scrollTop=0};
+Object.assign(H,{
+  gdgo(d){const g=SH&&SH.g;if(!g)return;gdSt()['i:'+g]=+d.i;LS.set('gd:'+g,+d.i);render();gdTop()},
+  gdset(d){const st=gdSt();if(['peek','tro'].includes(d.k))st[d.k]=d.v==='1';else st[d.k]=d.v===''||isNaN(+d.v)?d.v:+d.v;if(d.k==='tr')st.tro=false;render()},
+  gddx(d){gdSt().dx=+d.v;gdSt().dk=2;render()},
+  gdbj(d){const H0=(gdV('bh','')||'').split(',').filter(Boolean);if(gdBJ(H0).t>=21||H0.length>=8)return;H0.push(d.c);gdSt().bh=H0.join(',');render()},
+  gdquiz(d){const s=gdSt(),id=d.id;
+    if(d.r){s[id+'q']=0;s[id+'a']=null;s[id+'s']=0}
+    else if(d.next){s[id+'q']=(s[id+'q']||0)+1;s[id+'a']=null}
+    else if(s[id+'a']==null){s[id+'a']=+d.i;if(+d.i===+d.ok)s[id+'s']=(s[id+'s']||0)+1}
+    render()}
+});
+
 const _sheetG=sheetHtml;
 sheetHtml=function(){if(SH&&SH.type==='lnew'&&F.ln)return lnewSheet();if(SH&&SH.type==='rules')return rulesSheet();return _sheetG()};
 H.rules=function(d){const g=['holdem','omaha','blackjack','ranks'].includes(d.g)?d.g:'holdem';if(SH&&SH.type==='rules'){SH.g=g;render();const b=document.querySelector('.sheet-body');if(b)b.scrollTop=0;return}openSheet({type:'rules',g})};
@@ -9581,7 +9894,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1796568329243';
+const APP_VERSION='1796570614435';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
