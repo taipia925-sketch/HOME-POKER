@@ -3858,7 +3858,12 @@ function render(){
   // spazio sotto il contenuto = altezza vera della barra in basso (cambia con la dimensione del testo del telefono)
   {const nv=app.querySelector('nav.tabs');if(nv){const h=nv.offsetHeight;if(h&&h!==NAVH){NAVH=h;document.documentElement.style.setProperty('--navh',h+'px')}}}
   if(ENTER){const k=ENTER===true?'push':ENTER;ENTER=false;if(app.firstElementChild)app.firstElementChild.classList.add('enter-'+k)}
-  $('#sheet').innerHTML=(SH&&db&&unlocked())?sheetHtml():'';
+  // finestra già aperta: si aggiorna solo il contenuto (ricrearla rifaceva l'animazione dello sfondo e la pagina sotto lampeggiava)
+  {const box=$('#sheet'),nh=(SH&&db&&unlocked())?sheetHtml():'';let done=false;
+    const os=nh&&box.querySelector('.back>.sheet');
+    if(os){const t=document.createElement('div');t.innerHTML=nh;const ns=t.querySelector('.back>.sheet');
+      if(ns&&!ns.classList.contains('anim')){os.className=ns.className;os.setAttribute('aria-label',ns.getAttribute('aria-label')||'');os.innerHTML=ns.innerHTML;done=true}}
+    if(!done)box.innerHTML=nh}
   if(SH){const n=document.querySelector('.sheet-body');if(n)n.scrollTop=st;SH.anim=false}
   if(fid){const el=document.getElementById(fid);if(el){el.focus();try{if(ss!=null)el.setSelectionRange(ss,se)}catch(e){}}}
   document.body.classList.toggle('noscroll',!!SH);
@@ -9894,7 +9899,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1796570614435';
+const APP_VERSION='1796570855886';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
