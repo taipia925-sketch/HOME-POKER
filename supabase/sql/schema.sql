@@ -860,3 +860,49 @@ begin
 end $$;
 revoke all on function public.hpl_widget_act(text,text,text,text,text,text) from public, anon, authenticated;
 grant execute on function public.hpl_widget_act(text,text,text,text,text,text) to service_role;
+
+-- ---------------------------------------------------------------------
+-- Archivio delle mani dei tavoli virtuali: ogni mano finita resta salvata
+-- (anche dopo che il tavolo si chiude). Lo scrive e lo legge solo la
+-- funzione hpl-holdem; le carte coperte si restituiscono solo al proprietario.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.hpl_vt_hands(
+  id bigserial PRIMARY KEY,
+  table_id text NOT NULL,
+  room_id text NOT NULL,
+  session text NOT NULL,
+  room_name text,
+  mode text,
+  game text,
+  kind text NOT NULL DEFAULT 'hand',
+  no int NOT NULL,
+  at timestamptz NOT NULL DEFAULT now(),
+  hand jsonb NOT NULL,
+  holes jsonb,
+  UNIQUE(session, kind, no)
+);
+CREATE INDEX IF NOT EXISTS hpl_vt_hands_tid_at ON public.hpl_vt_hands(table_id, at DESC);
+ALTER TABLE public.hpl_vt_hands ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.hpl_vt_hands FROM anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.hpl_vt_sessions(p_tid text, p_acct text)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT coalesce(jsonb_agg(q.x ORDER BY q.last DESC), '[]'::jsonb) FROM (
+    SELECT max(h.at) AS last, jsonb_build_object(
+      'session', h.session, 'name', max(h.room_name), 'mode', max(h.mode), 'game', max(h.game),
+      'start', min(h.at), 'end', max(h.at),
+      'n', count(*) FILTER (WHERE h.kind = 'hand'),
+      'net', coalesce(sum(m.net), 0),
+      'endInfo', (array_agg(h.hand) FILTER (WHERE h.kind = 'end'))[1]) AS x
+    FROM public.hpl_vt_hands h
+    LEFT JOIN LATERAL (
+      SELECT (e->>'net')::int AS net
+      FROM jsonb_array_elements(CASE WHEN h.kind = 'hand' THEN coalesce(h.hand->'res', '[]'::jsonb) ELSE '[]'::jsonb END) e
+      WHERE e->>'acct' = p_acct LIMIT 1) m ON true
+    WHERE h.table_id = p_tid AND h.at > now() - interval '180 days'
+    GROUP BY h.session
+    HAVING bool_or(m.net IS NOT NULL)
+    ORDER BY max(h.at) DESC
+    LIMIT 40) q;
+$$;
+REVOKE ALL ON FUNCTION public.hpl_vt_sessions(text, text) FROM PUBLIC, anon, authenticated;
