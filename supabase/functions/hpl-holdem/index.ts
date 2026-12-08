@@ -7,7 +7,9 @@ import { createClient } from "npm:@supabase/supabase-js@2.58.0";
 import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
 
 const HE=(()=>{
-const RANKS='23456789TJQKA',SUITS='shdc',NS=9,NEXT_DELAY=7000,HIST=25;
+const RANKS='23456789TJQKA',SUITS='shdc',NS=9,NEXT_DELAY=7000,HIST=25,RUN_MS=2600;
+/* quando un all-in fa girare le carte da sole, si aspetta che ogni strada si veda */
+const nextAt=h=>(h&&h.endedAt||0)+NEXT_DELAY+(h&&h.runout?RUN_MS*({0:3,3:2,4:1}[h.runFrom]||0):0);
 const LONELY_MS=150000,AWAY_MS=420000;
 const LV=[1,1.5,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,150,200];
 const rv=c=>RANKS.indexOf(c[0])+2;
@@ -146,7 +148,7 @@ function newHand(st,priv,now){
   st.hand={no:st.handNo,dealer:st.dealer,sb,bb,sbAmt:B.sb,bbAmt:B.bb,level:B.level,stage:'preflop',board:[],p,curBet:0,minRaise:B.bb,toAct:null,deadline:null,last:null,results:null,reveal:null,endedAt:null,startedAt:now};
   priv.hand=st.handNo;priv.deck=deck;priv.holes=holes;
   put(st,sb,B.sb);put(st,bb,B.bb);
-  const h=st.hand;h.curBet=Math.max(h.p[sb].bet,h.p[bb].bet);
+  const h=st.hand;h.log=[{s:'preflop',i:sb,t:'SB',a:h.p[sb].bet},{s:'preflop',i:bb,t:'BB',a:h.p[bb].bet}];h.curBet=Math.max(h.p[sb].bet,h.p[bb].bet);
   h.last='Nuova mano';
   progress(st,priv,now,bb);
   return true;
@@ -179,6 +181,7 @@ function apply(st,priv,i,a,now){
     h.last=nm+(P.allin?': all-in '+to:wasBet?': raise a '+to:': bet '+to);
   }else E('bad_action');
   P.acted=true;
+  (h.log=h.log||[]).push({s:h.stage,i,t:P.la,a:P.bet});
   progress(st,priv,now,i);
 }
 function progress(st,priv,now,from){
@@ -190,6 +193,7 @@ function progress(st,priv,now,from){
   if(nx>=0){h.toAct=nx;h.deadline=now+st.cfg.turnSec*1000;return}
   // fine del giro di puntate
   for(;;){
+    const b0=h.board.length;
     seats.forEach(k=>{const P=h.p[k];P.bet=0;P.acted=false;if(!P.folded&&!P.allin)P.la=null});h.curBet=0;h.minRaise=h.bbAmt||st.cfg.bb;
     if(h.stage==='river')return showdown(st,priv,now);
     if(h.stage==='preflop'){h.board.push(priv.deck.pop(),priv.deck.pop(),priv.deck.pop());h.stage='flop'}
@@ -198,7 +202,7 @@ function progress(st,priv,now,from){
     const movers=alive.filter(k=>canAct(h,k));
     if(movers.length>=2){h.toAct=nextIdx(h.dealer,k=>canAct(h,k));h.deadline=now+st.cfg.turnSec*1000;return}
     // uno solo (o nessuno) può ancora puntare: si scoprono le carte e si gira fino al river
-    if(!h.reveal){h.reveal={};alive.forEach(k=>{h.reveal[k]=priv.holes[h.p[k].acct]});h.runout=true}
+    if(!h.reveal){h.reveal={};alive.forEach(k=>{h.reveal[k]=priv.holes[h.p[k].acct]});h.runout=true;h.runFrom=b0}
     h.toAct=null;h.deadline=null;
   }
 }
@@ -237,7 +241,7 @@ function showdown(st,priv,now){
 function endHand(st,now){
   const h=st.hand;
   const shown={};Object.keys(h.reveal||{}).forEach(k=>{shown[k]={name:h.p[k].name,cards:h.reveal[k]}});
-  st.hist=(st.hist||[]).concat([{no:h.no,at:now,board:h.board.slice(),pot:h.pot,w:(h.results||[]).filter(r=>r.win>0).map(r=>({seat:r.seat,name:r.name,win:r.win,hand:r.hand})),shown,
+  st.hist=(st.hist||[]).concat([{no:h.no,at:now,board:h.board.slice(),pot:h.pot,dealer:h.dealer,blinds:[h.sbAmt,h.bbAmt],log:(h.log||[]).slice(),best:(h.results||[]).filter(r=>r.win>0&&r.best).map(r=>({seat:r.seat,cards:r.best})),w:(h.results||[]).filter(r=>r.win>0).map(r=>({seat:r.seat,name:r.name,win:r.win,hand:r.hand})),shown,
     res:Object.keys(h.p).map(k=>({seat:+k,name:h.p[k].name,acct:h.p[k].acct,net:((h.results||[]).find(r=>r.seat===+k)||{win:0}).win-h.p[k].contrib}))}]).slice(-HIST);
   if(!sngOn(st)){
     st.busted=st.busted||{};st.outNow=[];
@@ -310,15 +314,15 @@ function tick(st,priv,now){
     if(now-sx.awayAt>AWAY_MS&&!sngOn(st)){st.seats[k]=null;ch=true}
   });
   st.seats.forEach(sx=>{if(sx&&!sx.away&&sx.awayAt){delete sx.awayAt;ch=true}});
-  if(st.running&&(!h||now>=(h.endedAt||0)+NEXT_DELAY)){
+  if(st.running&&(!h||now>=nextAt(h))){
     if(newHand(st,priv,now))return true;
     // non si può ripartire: si sparecchia il tavolo
-    if(h&&now>=(h.endedAt||0)+NEXT_DELAY+2500){st.hand=null;ch=true}
+    if(h&&now>=nextAt(h)+2500){st.hand=null;ch=true}
   }
   if(roomCheck(st,now))ch=true;
   return ch;
 }
-return {roomCheck,maxSeats,rebuysLeft,rebuyMax,LONELY_MS,initState,sit,leave,rebuy,setAway,config,start,act,show,tick,newHand,evalHand,best5,bestOmaha,potCap,cmp,seatOf,eligible,blinds,sngOn,NEXT_DELAY,NS,LV};
+return {roomCheck,maxSeats,rebuysLeft,rebuyMax,LONELY_MS,initState,sit,leave,rebuy,setAway,config,start,act,show,tick,newHand,evalHand,best5,bestOmaha,potCap,cmp,seatOf,eligible,blinds,sngOn,NEXT_DELAY,RUN_MS,nextAt,NS,LV};
 })();
 
 const cors = {
@@ -343,6 +347,16 @@ async function authSub(jwt) {
     return data?.user?.id || null;
   }
 }
+/* archivio: ogni mano finita (e la classifica finale) resta salvata anche dopo la chiusura del tavolo */
+async function archive(tid, room, st, priv, prevNo, prevDone, prevClosed) {
+  const sess = room + ":" + (st.sng ? st.sng.startedAt : (st.room?.createdAt || 0));
+  const base = { table_id: tid, room_id: room, session: sess, room_name: st.room?.name || "", mode: st.room?.local ? "local" : st.cfg.mode, game: st.cfg.game || "holdem" };
+  const rows = (st.hist || []).filter((x) => x.no > prevNo).map((x) => ({ ...base, kind: "hand", no: x.no, at: new Date(x.at).toISOString(), hand: x, holes: priv.hand === x.no ? priv.holes || null : null }));
+  if (st.sng?.done && !prevDone) rows.push({ ...base, kind: "end", no: 0, at: new Date(st.sng.endedAt || Date.now()).toISOString(), hand: { ranking: st.sng.ranking || [], players: st.sng.players }, holes: null });
+  else if (st.closed && !prevClosed && st.cfg.mode !== "sng" && st.final) rows.push({ ...base, kind: "end", no: 0, at: new Date(st.closedAt || Date.now()).toISOString(), hand: { final: st.final }, holes: null });
+  if (!rows.length) return;
+  await db.from("hpl_vt_hands").upsert(rows, { onConflict: "session,kind,no", ignoreDuplicates: true });
+}
 const rid = () => "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 Deno.serve(async (req) => {
@@ -360,6 +374,27 @@ Deno.serve(async (req) => {
       if (!C?.member) return json({ error: "not_member" });
       const { data: rows } = await db.from("hpl_vr").select("room_id, state").eq("table_id", tid);
       return json({ ok: true, rooms: (rows ?? []).map((r) => r.state), now: Date.now() });
+    }
+    if (action === "hands") {
+      const { data: C } = await db.rpc("hpl_vr_ctx", { p_uid: sub, p_tid: tid, p_rid: "" });
+      if (!C?.member) return json({ error: "not_member" });
+      if (body.session) {
+        const { data: rows, error } = await db.from("hpl_vt_hands").select("kind,no,hand,holes").eq("table_id", tid).eq("session", String(body.session)).order("no").limit(2000);
+        if (error) return json({ error: error.message });
+        const hands = [];
+        let end = null;
+        for (const r of rows ?? []) {
+          if (r.kind === "end") { end = r.hand; continue; }
+          const x = r.hand || {};
+          const played = (x.res || []).some((q) => q.acct === C.acct);
+          x.my = played && r.holes ? r.holes[C.acct] || null : null;
+          hands.push(x);
+        }
+        return json({ ok: true, hands, end });
+      }
+      const { data: list, error } = await db.rpc("hpl_vt_sessions", { p_tid: tid, p_acct: String(C.acct ?? "") });
+      if (error) return json({ error: error.message });
+      return json({ ok: true, sessions: list ?? [] });
     }
     if (action === "create") {
       const { data: C } = await db.rpc("hpl_vr_ctx", { p_uid: sub, p_tid: tid, p_rid: "" });
@@ -400,6 +435,7 @@ Deno.serve(async (req) => {
       if (["config", "start", "stop"].includes(action) && HE.seatOf(st, C.acct) < 0 && !C.mgr) return json({ error: "not_seated", state: st, now: Date.now() });
       const now = Date.now();
       let changed = false;
+      const prevNo = (st.hist || []).reduce((a, x) => Math.max(a, x.no || 0), 0), prevDone = !!st.sng?.done, prevClosed = !!st.closed;
       try {
         if (st.closed && !["state", "leave"].includes(action)) throw Object.assign(new Error("room_closed"), { code: "room_closed" });
         if (action === "sit") changed = HE.sit(st, who, body.seat == null ? null : Number(body.seat));
@@ -418,6 +454,7 @@ Deno.serve(async (req) => {
       if (changed && HE.roomCheck(st, now)) changed = true;
       // tavolo vuoto: si elimina subito
       if (st.closed && !st.seats.some(Boolean)) {
+        try { await archive(tid, room, st, priv, prevNo, prevDone, prevClosed); } catch (e) { console.warn("archive", e); }
         await db.rpc("hpl_vr_del", { p_tid: tid, p_rid: room });
         return json({ ok: true, state: st, deleted: true, now });
       }
@@ -426,6 +463,7 @@ Deno.serve(async (req) => {
         const { data: saved, error: se } = await db.rpc("hpl_vr_save", { p_tid: tid, p_rid: room, p_v: v, p_state: st, p_priv: priv });
         if (se) return json({ error: se.message });
         if (!saved) { await sleep(30 + Math.random() * 90); continue; }
+        try { await archive(tid, room, st, priv, prevNo, prevDone, prevClosed); } catch (e) { console.warn("archive", e); }
       }
       const cards = st.hand && priv.hand === st.hand.no && priv.holes ? priv.holes[C.acct] || null : null;
       return json({ ok: true, state: st, cards, now });

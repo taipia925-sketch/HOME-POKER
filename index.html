@@ -711,6 +711,24 @@ span.chips i{position:absolute;left:0;bottom:calc(var(--j)*3px);width:18px;heigh
 .hh-board{display:flex;gap:4px}
 .hh-shown{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 .hh-shown span{display:inline-flex;align-items:center;gap:4px}
+.hh2{padding:0;gap:0}
+.hh2>summary{list-style:none;cursor:pointer;padding:11px 12px;align-items:center;min-height:44px}
+.hh2>summary::-webkit-details-marker{display:none}
+.hh2>:not(summary){margin:0 12px 10px}
+.hh-chev{color:var(--mut);transition:transform .2s;display:inline-flex}
+.hh2[open] .hh-chev{transform:rotate(90deg)}
+.hh-c{display:inline-flex;transition:opacity .2s}
+.hh-c.off{opacity:.38}
+.hh-c.on{border-radius:7px;box-shadow:0 0 0 2px var(--gold,#E8B931)}
+.hh-shown span.me{font-weight:600}
+.hh-log{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line,rgba(255,255,255,.08));padding-top:8px}
+.hh-sth{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.hh-sc{display:inline-flex;gap:3px;transform:scale(.8);transform-origin:right center}
+.hh-acts{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
+.hh-acts span{font-size:12.5px;background:var(--card,rgba(255,255,255,.05));border-radius:8px;padding:3px 7px;color:var(--mut)}
+.hh-acts span b{color:var(--txt,#fff);font-weight:600}
+.hh-acts span.f{opacity:.6}
+.hh-acts span.r{color:var(--gold,#E8B931)}
 @media (max-height:720px){.v2-mine{min-height:86px}
 .cd.l{width:58px;height:81px}
 .cd.l .cd-ix b{font-size:24px}
@@ -1142,6 +1160,11 @@ span.chips i{position:absolute;left:0;bottom:calc(var(--j)*3px);width:18px;heigh
 .t3-board{display:flex;gap:5px;perspective:600px}
 .t3-slot{width:46px;height:65px;border-radius:7px;display:block;flex:none;border:1.5px dashed rgba(255,255,255,.12)}
 .t3-slot.full{border-color:transparent}
+.t3-board .cd.flip{animation-duration:.95s}
+.t3-mine{position:relative;background:none;border:0;padding:0;color:inherit;display:flex;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.t3-mine:disabled,.t3-mine[tabindex="-1"]{cursor:default}
+.t3-covh{position:absolute;left:50%;top:-15px;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.02em;pointer-events:none}
+.t3-mine.cov .t3-covh{color:var(--gold,#E8B931)}
 .cd.b{width:46px;height:65px;border-radius:7px}
 .cd.b .cd-ix{left:5px;top:4px}
 .cd.b .cd-ix b{font-size:20px}
@@ -5007,7 +5030,9 @@ async function pushTest(){
    Modalità: cash (fiches ricaricabili) e sng (torneo Sit & Go, bui crescenti).
    ===================================================================== */
 const HE=(()=>{
-const RANKS='23456789TJQKA',SUITS='shdc',NS=9,NEXT_DELAY=7000,HIST=25;
+const RANKS='23456789TJQKA',SUITS='shdc',NS=9,NEXT_DELAY=7000,HIST=25,RUN_MS=2600;
+/* quando un all-in fa girare le carte da sole, si aspetta che ogni strada si veda */
+const nextAt=h=>(h&&h.endedAt||0)+NEXT_DELAY+(h&&h.runout?RUN_MS*({0:3,3:2,4:1}[h.runFrom]||0):0);
 const LONELY_MS=150000,AWAY_MS=420000;
 const LV=[1,1.5,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,150,200];
 const rv=c=>RANKS.indexOf(c[0])+2;
@@ -5146,7 +5171,7 @@ function newHand(st,priv,now){
   st.hand={no:st.handNo,dealer:st.dealer,sb,bb,sbAmt:B.sb,bbAmt:B.bb,level:B.level,stage:'preflop',board:[],p,curBet:0,minRaise:B.bb,toAct:null,deadline:null,last:null,results:null,reveal:null,endedAt:null,startedAt:now};
   priv.hand=st.handNo;priv.deck=deck;priv.holes=holes;
   put(st,sb,B.sb);put(st,bb,B.bb);
-  const h=st.hand;h.curBet=Math.max(h.p[sb].bet,h.p[bb].bet);
+  const h=st.hand;h.log=[{s:'preflop',i:sb,t:'SB',a:h.p[sb].bet},{s:'preflop',i:bb,t:'BB',a:h.p[bb].bet}];h.curBet=Math.max(h.p[sb].bet,h.p[bb].bet);
   h.last='Nuova mano';
   progress(st,priv,now,bb);
   return true;
@@ -5179,6 +5204,7 @@ function apply(st,priv,i,a,now){
     h.last=nm+(P.allin?': all-in '+to:wasBet?': raise a '+to:': bet '+to);
   }else E('bad_action');
   P.acted=true;
+  (h.log=h.log||[]).push({s:h.stage,i,t:P.la,a:P.bet});
   progress(st,priv,now,i);
 }
 function progress(st,priv,now,from){
@@ -5190,6 +5216,7 @@ function progress(st,priv,now,from){
   if(nx>=0){h.toAct=nx;h.deadline=now+st.cfg.turnSec*1000;return}
   // fine del giro di puntate
   for(;;){
+    const b0=h.board.length;
     seats.forEach(k=>{const P=h.p[k];P.bet=0;P.acted=false;if(!P.folded&&!P.allin)P.la=null});h.curBet=0;h.minRaise=h.bbAmt||st.cfg.bb;
     if(h.stage==='river')return showdown(st,priv,now);
     if(h.stage==='preflop'){h.board.push(priv.deck.pop(),priv.deck.pop(),priv.deck.pop());h.stage='flop'}
@@ -5198,7 +5225,7 @@ function progress(st,priv,now,from){
     const movers=alive.filter(k=>canAct(h,k));
     if(movers.length>=2){h.toAct=nextIdx(h.dealer,k=>canAct(h,k));h.deadline=now+st.cfg.turnSec*1000;return}
     // uno solo (o nessuno) può ancora puntare: si scoprono le carte e si gira fino al river
-    if(!h.reveal){h.reveal={};alive.forEach(k=>{h.reveal[k]=priv.holes[h.p[k].acct]});h.runout=true}
+    if(!h.reveal){h.reveal={};alive.forEach(k=>{h.reveal[k]=priv.holes[h.p[k].acct]});h.runout=true;h.runFrom=b0}
     h.toAct=null;h.deadline=null;
   }
 }
@@ -5237,7 +5264,7 @@ function showdown(st,priv,now){
 function endHand(st,now){
   const h=st.hand;
   const shown={};Object.keys(h.reveal||{}).forEach(k=>{shown[k]={name:h.p[k].name,cards:h.reveal[k]}});
-  st.hist=(st.hist||[]).concat([{no:h.no,at:now,board:h.board.slice(),pot:h.pot,w:(h.results||[]).filter(r=>r.win>0).map(r=>({seat:r.seat,name:r.name,win:r.win,hand:r.hand})),shown,
+  st.hist=(st.hist||[]).concat([{no:h.no,at:now,board:h.board.slice(),pot:h.pot,dealer:h.dealer,blinds:[h.sbAmt,h.bbAmt],log:(h.log||[]).slice(),best:(h.results||[]).filter(r=>r.win>0&&r.best).map(r=>({seat:r.seat,cards:r.best})),w:(h.results||[]).filter(r=>r.win>0).map(r=>({seat:r.seat,name:r.name,win:r.win,hand:r.hand})),shown,
     res:Object.keys(h.p).map(k=>({seat:+k,name:h.p[k].name,acct:h.p[k].acct,net:((h.results||[]).find(r=>r.seat===+k)||{win:0}).win-h.p[k].contrib}))}]).slice(-HIST);
   if(!sngOn(st)){
     st.busted=st.busted||{};st.outNow=[];
@@ -5310,15 +5337,15 @@ function tick(st,priv,now){
     if(now-sx.awayAt>AWAY_MS&&!sngOn(st)){st.seats[k]=null;ch=true}
   });
   st.seats.forEach(sx=>{if(sx&&!sx.away&&sx.awayAt){delete sx.awayAt;ch=true}});
-  if(st.running&&(!h||now>=(h.endedAt||0)+NEXT_DELAY)){
+  if(st.running&&(!h||now>=nextAt(h))){
     if(newHand(st,priv,now))return true;
     // non si può ripartire: si sparecchia il tavolo
-    if(h&&now>=(h.endedAt||0)+NEXT_DELAY+2500){st.hand=null;ch=true}
+    if(h&&now>=nextAt(h)+2500){st.hand=null;ch=true}
   }
   if(roomCheck(st,now))ch=true;
   return ch;
 }
-return {roomCheck,maxSeats,rebuysLeft,rebuyMax,LONELY_MS,initState,sit,leave,rebuy,setAway,config,start,act,show,tick,newHand,evalHand,best5,bestOmaha,potCap,cmp,seatOf,eligible,blinds,sngOn,NEXT_DELAY,NS,LV};
+return {roomCheck,maxSeats,rebuysLeft,rebuyMax,LONELY_MS,initState,sit,leave,rebuy,setAway,config,start,act,show,tick,newHand,evalHand,best5,bestOmaha,potCap,cmp,seatOf,eligible,blinds,sngOn,NEXT_DELAY,RUN_MS,nextAt,NS,LV};
 })();
 
 /* =====================================================================
@@ -5393,7 +5420,7 @@ setInterval(()=>{
   let need=false;
   if(h&&h.stage!=='done'&&h.toAct!=null&&sn>h.deadline+400)need=true;
   if(h&&h.stage!=='done'&&h.toAct!=null&&st.seats[h.toAct]&&st.seats[h.toAct].away)need=true;
-  if(st.running&&(!h||h.stage==='done')&&sn>((h&&h.endedAt)||0)+HE.NEXT_DELAY+300&&HE.eligible(st).length>=2)need=true;
+  if(st.running&&(!h||h.stage==='done')&&sn>HE.nextAt(h)+300&&HE.eligible(st).length>=2)need=true;
   /* a far andare avanti la partita è uno solo (il primo seduto che non è in pausa): gli altri aspettano
      un po' e intervengono solo se lui non lo fa, così i telefoni non si pestano i piedi */
   const needKey=need?[h&&h.no,h&&h.stage,h&&h.toAct,h&&h.deadline,h&&h.endedAt].join(':'):'';
@@ -5502,7 +5529,7 @@ function vtBar(st,me){
 ${canRaise?`<button class="va up" data-act="vtraise" ${S.vt.busy?'disabled':''}>${h.curBet?'Rilancia':'Punta'}</button>`:''}</div>`);
   }
   if(live){const t=h.toAct!=null&&st.seats[h.toAct];return wrap(`<div class="vwait">${t?`${ava(t.name,'xs')}<span>Tocca a <b>${esc(t.bot?t.name:firstName(t.name))}</b></span><span class="tpill" data-dl="${h.deadline}"><span class="tsec"></span></span>`:'<span class="mut">…</span>'}</div>`)}
-  if(h&&h.stage==='done'&&st.running&&HE.eligible(st).length>=2&&s.stack>0)return wrap(`<div class="vwait"><span class="mut sm">Prossima mano tra</span><span class="tpill" data-dl="${(h.endedAt||0)+HE.NEXT_DELAY}"><span class="tsec"></span></span></div>`);
+  if(h&&h.stage==='done'&&st.running&&HE.eligible(st).length>=2&&s.stack>0)return wrap(`<div class="vwait"><span class="mut sm">Prossima mano tra</span><span class="tpill" data-dl="${HE.nextAt(h)}"><span class="tsec"></span></span></div>`);
   if(s.stack===0)return wrap(`<button class="btn" data-act="vtrebuy">Ricarica ${fchip(st.cfg.stack)} fiches</button>`);
   if(!st.running){const n=HE.eligible(st).length;return wrap(n>=2?`<button class="btn" data-act="vtstart">Inizia la partita · ${n} giocatori</button>`:`<div class="vwait"><span class="mut sm">Aspetta che si sieda almeno un altro giocatore.</span></div><button class="btn" data-act="vtinvite">${ico('user',18)} Invita giocatori</button>`)}
   return wrap(`<div class="vwait"><span class="mut sm">${esc(vtMsg(st))}</span></div>`);
@@ -5841,10 +5868,10 @@ ${canRaise?`<button class="v2-go raise" data-act="vtraise" ${S.vt.busy?'disabled
   }
   if(live){const t=h.toAct!=null&&st.seats[h.toAct];return `<div class="v2-turn wide">${t?`<span>Tocca a <b>${esc(t.bot?t.name:firstName(t.name))}</b></span><span class="tsec-w" data-dl="${h.deadline}"><span class="tsec"></span></span>`:'<span>Si girano le carte…</span>'}</div>`}
   if(h&&h.stage==='done'&&P&&!(h.reveal&&h.reveal[me])&&S.vt.cardsHand===h.no&&S.vt.cards){
-    return `<div class="v2-acts two"><button class="v2-go call" data-act="vtshow">${ico('eye',18)} Mostra le carte</button>${st.running&&HE.eligible(st).length>=2?`<div class="v2-next">Prossima mano<span class="tsec-w" data-dl="${(h.endedAt||0)+HE.NEXT_DELAY}"><span class="tsec"></span></span></div>`:''}</div>`;
+    return `<div class="v2-acts two"><button class="v2-go call" data-act="vtshow">${ico('eye',18)} Mostra le carte</button>${st.running&&HE.eligible(st).length>=2?`<div class="v2-next">Prossima mano<span class="tsec-w" data-dl="${HE.nextAt(h)}"><span class="tsec"></span></span></div>`:''}</div>`;
   }
   if(st.sng&&st.sng.done&&!HE.sngOn(st)&&F.vt.hideRes!==st.sng.endedAt)return '';
-  if(h&&h.stage==='done'&&st.running&&HE.eligible(st).length>=2)return `<div class="v2-turn wide"><span>Prossima mano</span><span class="tsec-w" data-dl="${(h.endedAt||0)+HE.NEXT_DELAY}"><span class="tsec"></span></span></div>`;
+  if(h&&h.stage==='done'&&st.running&&HE.eligible(st).length>=2)return `<div class="v2-turn wide"><span>Prossima mano</span><span class="tsec-w" data-dl="${HE.nextAt(h)}"><span class="tsec"></span></span></div>`;
   if(s.out)return `<div class="v2-wait">Sei fuori dal torneo: guarda come finisce</div>`;
   if(s.stack===0&&!HE.sngOn(st))return `<button class="btn" data-act="vtrebuy">Ricarica ${fchip(st.cfg.stack)} fiches</button>`;
   if(!st.running){const n=st.cfg.mode==='sng'?st.seats.filter(Boolean).length:HE.eligible(st).length;
@@ -6165,7 +6192,7 @@ Object.assign(H,{
   vtmove(d){F.vt.raise=null;vtMove({type:d.m})},
   vtfoldq(){if(!arm('vtfold')){vtPaint();return}F.vt.raise=null;vtMove({type:'fold'})},
   vtrs(d){F.vt.raise=+d.v;vtPaint()},
-  vtnextnow(){const st=S.vt.st,rid=st&&st.room&&st.room.id;if(!rid||!isLocal(rid)||!LR[rid])return;const h=LR[rid].st.hand;if(h&&h.stage==='done'){h.endedAt=Date.now()-HE.NEXT_DELAY-1;vtCall('tick',{room_id:rid},true)}},
+  vtnextnow(){const st=S.vt.st,rid=st&&st.room&&st.room.id;if(!rid||!isLocal(rid)||!LR[rid])return;const h=LR[rid].st.hand;if(h&&h.stage==='done'){h.endedAt-=HE.nextAt(h)-Date.now()+1;vtCall('tick',{room_id:rid},true)}},
   vtraiseok(){const v=vtRaiseVal();F.vt.raise=null;vtMove({type:'raise',amount:v})},
   vtleave(){if(!arm('vtleave'))return;SH=null;vtDo('leave').then(r=>{if(r){toast('Ti sei alzato dal tavolo','ok');go('vlobby');vtLoad()}})},
   vtreshide(){const st=S.vt.st;if(st)F.vt.hideRes=st.sng&&st.sng.endedAt&&!st.closed?st.sng.endedAt:(st.closedAt||1);vtPaint()},
@@ -6274,10 +6301,10 @@ ${canRaise?`<button class="v2-go raise" data-act="vtraise" ${S.vt.busy?'disabled
   if(live){const t=h.toAct!=null&&st.seats[h.toAct];return `<div class="v2-turn wide">${t?`<span>Tocca a <b>${esc(t.bot?t.name:firstName(t.name))}</b></span><span class="tsec-w" data-dl="${h.deadline}"><span class="tsec"></span></span>`:'<span>Si girano le carte…</span>'}</div>`}
   /* mano finita */
   if(h&&h.stage==='done'&&P&&!(h.reveal&&h.reveal[me])&&S.vt.cardsHand===h.no&&S.vt.cards)
-    return `<div class="v2-acts two"><button class="v2-go call" data-act="vtshow">${ico('eye',18)} Mostra le carte</button>${st.running&&HE.eligible(st).length>=2?`<div class="v2-next">Prossima mano<span class="tsec-w" data-dl="${(h.endedAt||0)+HE.NEXT_DELAY}"><span class="tsec"></span></span></div>`:''}</div>`;
+    return `<div class="v2-acts two"><button class="v2-go call" data-act="vtshow">${ico('eye',18)} Mostra le carte</button>${st.running&&HE.eligible(st).length>=2?`<div class="v2-next">Prossima mano<span class="tsec-w" data-dl="${HE.nextAt(h)}"><span class="tsec"></span></span></div>`:''}</div>`;
   if(st.sng&&st.sng.done&&!HE.sngOn(st)&&F.vt.hideRes!==st.sng.endedAt)return '';
   if(h&&h.stage==='done'&&st.running&&HE.eligible(st).length>=2)
-    return `<div class="v2-turn wide"><span>Prossima mano</span><span class="tsec-w" data-dl="${(h.endedAt||0)+HE.NEXT_DELAY}"><span class="tsec"></span></span></div>`;
+    return `<div class="v2-turn wide"><span>Prossima mano</span><span class="tsec-w" data-dl="${HE.nextAt(h)}"><span class="tsec"></span></span></div>`;
   if(s.out)return `<div class="v2-wait">Sei fuori dal torneo: guarda come finisce</div>`;
   if(st.lonelyAt&&st.cfg.mode!=='sng')
     return `<div class="v2-away"><span>Sei rimasto solo. Il tavolo si chiude tra <b class="tsec-w" data-dl="${st.lonelyAt+HE.LONELY_MS}"><span class="tsec"></span></b> se non si siede nessuno.</span><button class="btn ghost" data-act="vtinvite">${ico('uplus',18)} Invita giocatori</button></div>`;
@@ -6315,7 +6342,7 @@ setInterval(()=>{
   const st=S.vt.st,sn=vtNow();let need=false;
   if(st.closed)return;
   if(st.lonelyAt&&sn>st.lonelyAt+HE.LONELY_MS+500)need=true;
-  if(st.running&&st.hand&&st.hand.stage==='done'&&HE.eligible(st).length<2&&sn>(st.hand.endedAt||0)+HE.NEXT_DELAY+2800)need=true;
+  if(st.running&&st.hand&&st.hand.stage==='done'&&HE.eligible(st).length<2&&sn>HE.nextAt(st.hand)+2800)need=true;
   if(!vtLive()&&st.seats.some(s=>s&&s.away&&s.awayAt&&sn>s.awayAt+420000+500))need=true;
   if(need&&Date.now()-(S.vt.lastTick||0)>2000&&vtSeat()>=0){S.vt.lastTick=Date.now();vtCall('tick',{},true)}
 },1000);
@@ -7326,7 +7353,7 @@ ${canRaise?`<button class="t3-go raise" data-act="vtraiseok" data-all="${allIn}"
   if(h&&h.stage==='done'&&!disp.showRes)return `<div class="t3-wait wide"><span>Si scoprono le carte…</span></div>`;
   if(st.sng&&st.sng.done&&!HE.sngOn(st)&&F.vt.hideRes!==st.sng.endedAt)return '';
   const next=st.running&&HE.eligible(st).length>=2&&h&&h.stage==='done';
-  const nextW=next?`<div class="t3-next">Prossima mano<span class="t3-sec" data-dl="${Math.max((h.endedAt||0)+HE.NEXT_DELAY,T3.resAt?vtNow()+Math.max(0,T3.resAt+2600-Date.now()):0)}"><span class="tsec"></span></span></div>`:'';
+  const nextW=next?`<div class="t3-next">Prossima mano<span class="t3-sec" data-dl="${Math.max(HE.nextAt(h),T3.resAt?vtNow()+Math.max(0,T3.resAt+2600-Date.now()):0)}"><span class="tsec"></span></span></div>`:'';
   if(h&&h.stage==='done'&&P&&!(h.reveal&&h.reveal[me])&&S.vt.cardsHand===h.no&&S.vt.cards)
     return `<div class="t3-acts two"><button class="t3-go call" data-act="vtshow">${ico('eye',18)} Mostra le carte</button>${nextW||'<span></span>'}</div>`;
   if(next&&st.room&&st.room.local)return `<div class="t3-acts two"><span class="t3-wait">${nextW}</span><button class="t3-go raise" data-act="vtnextnow">Prossima mano ›</button></div>`;
@@ -7359,8 +7386,10 @@ vtPaint=function(){
       if(h.stage==='done'&&prevNo==null)T3.resAt=now-3000;
     }
     if(T3.board>h.board.length)T3.board=h.board.length;
-    if(T3.board<h.board.length)t3Sched(T3.board===0?(T3.lastFlip?250:480):Math.max(120,(h.runout||h.stage==='done'?820:420)-(now-T3.lastFlip)),()=>{const H=S.vt.st&&S.vt.st.hand;if(!H||H.no!==T3.no)return;T3.board=T3.board===0?Math.min(3,H.board.length):Math.min(H.board.length,T3.board+1);T3.lastFlip=Date.now()});
-    else if(h.stage==='done'&&!T3.resAt)t3Sched(h.reveal?Math.max(450,650-(now-T3.lastFlip)):250,()=>{const H=S.vt.st&&S.vt.st.hand;if(H&&H.no===T3.no)T3.resAt=Date.now()});
+    /* all-in: prima si guardano le carte scoperte, poi si gira una strada alla volta */
+    if(h.runout&&T3.runNo!==h.no){T3.runNo=h.no;if(T3.board>0)T3.lastFlip=now}
+    if(T3.board<h.board.length)t3Sched(h.runout?(T3.board===0?(T3.lastFlip?HE.RUN_MS:1400):Math.max(120,HE.RUN_MS-(now-T3.lastFlip))):T3.board===0?(T3.lastFlip?400:900):Math.max(120,(h.stage==='done'?1300:1000)-(now-T3.lastFlip)),()=>{const H=S.vt.st&&S.vt.st.hand;if(!H||H.no!==T3.no)return;T3.board=T3.board===0?Math.min(3,H.board.length):Math.min(H.board.length,T3.board+1);T3.lastFlip=Date.now()});
+    else if(h.stage==='done'&&!T3.resAt)t3Sched(h.reveal?Math.max(450,(h.runout?1400:1300)-(now-T3.lastFlip)):250,()=>{const H=S.vt.st&&S.vt.st.hand;if(H&&H.no===T3.no)T3.resAt=Date.now()});
   }
   const showRes=!!(h&&h.stage==='done'&&T3.resAt);
   const disp={showRes};
@@ -7441,7 +7470,7 @@ vtPaint=function(){
     const sl=$$id('t3-c'+k),c=k<T3.board?board[k]:null,cls=c&&top&&top.best?(best.has(c)?'hi':'dim'):'',key=(c||'')+'|'+cls+'|'+(h?h.no:'');
     if(sl.__k!==key){
       const fresh=c&&!(sl.__k&&sl.__k.split('|')[0]===c);
-      const delay=fresh&&k<3&&T3.board>=3&&!(prev&&prev.no===h.no&&prev.board>=3)?k*130:0;
+      const delay=fresh&&k<3&&T3.board>=3&&!(prev&&prev.no===h.no&&prev.board>=3)?k*420:0;
       sl.innerHTML=c?cardHTML(c,'b',(fresh?'flip ':'')+cls,fresh?`animation-delay:${delay}ms`:''):'';sl.__k=key;sl.classList.toggle('full',!!c);
       if(fresh)SND.card(delay/1000);
     }
@@ -7464,8 +7493,12 @@ vtPaint=function(){
     else if(P&&P.folded){label='Hai lasciato';lc='mut'}
     const s=st.seats[me],myStack=Math.max(0,s.stack-(h&&h.stage==='done'&&!showRes&&h.results?((h.results.find(r=>r.seat===me)||{}).win||0):0)),note=!P?(s.out?'Sei fuori dal torneo':s.stack===0?'Hai finito le fiches':s.away?'Sei in pausa':live?'Entri dalla prossima mano':''):'';
     const fresh=cards&&T3.heroFlip!==h.no;if(fresh)T3.heroFlip=h.no;
-    const cc=P?(cards?cards.map((c,k)=>cardHTML(c,'h',(top?(best.has(c)&&won[me]?'hi ':'dim '):'')+(fresh?'deal3':''),fresh?`animation-delay:${180+k*150}ms`:'')).join(''):(st.cfg.game==='omaha'?[0,1,2,3]:[0,1]).map(()=>cardHTML(null,'h')).join('')):'';
-    hero=`<div class="t3-meL"><div class="t3-mine ${P&&P.folded?'gone':''}">${cc||''}</div><span class="t3-mystk"><span class="t3-mynm ell">${esc(s.name)}</span><b class="num" id="t3-mystk">${s.out?'Eliminato':fchip(T3.myStk!=null?T3.myStk:myStack)}</b></span></div>
+    const cov=!!(cards&&vtCover()&&h.stage!=='done'&&!(P&&P.folded));
+    if(cov&&label&&lc!=='win')label='';
+    const ccOpen=P?(cards?cards.map((c,k)=>cardHTML(c,'h',(top?(best.has(c)&&won[me]?'hi ':'dim '):'')+(fresh?'deal3':''),fresh?`animation-delay:${180+k*150}ms`:'')).join(''):(st.cfg.game==='omaha'?[0,1,2,3]:[0,1]).map(()=>cardHTML(null,'h')).join('')):'';
+    const flipNow=T3.covAt&&Date.now()-T3.covAt<700;
+    const cc=cov?cards.map((c,k)=>cardHTML(null,'h',flipNow?'flip':'',flipNow?`animation-delay:${k*70}ms`:'')).join(''):flipNow&&cards?cards.map((c,k)=>cardHTML(c,'h','flip',`animation-delay:${k*70}ms`)).join(''):ccOpen;
+    hero=`<div class="t3-meL"><button class="t3-mine ${P&&P.folded?'gone':''} ${cov?'cov':''}" ${cards?`data-act="vtcover" aria-label="${cov?'Scopri le tue carte':'Copri le tue carte'}"`:'tabindex="-1"'}>${cc||''}${cards&&h.stage!=='done'?`<span class="t3-covh">${cov?'Tocca per vedere':'Tocca per coprire'}</span>`:''}</button><span class="t3-mystk"><span class="t3-mynm ell">${esc(s.name)}</span><b class="num" id="t3-mystk">${s.out?'Eliminato':fchip(T3.myStk!=null?T3.myStk:myStack)}</b></span></div>
 <div class="t3-meR">${label?`<span class="t3-hand ${lc}">${esc(label)}</span>`:note?`<span class="t3-note sm">${esc(note)}</span>`:''}<button class="t3-ib emo ${F.vt.emo?'on':''}" data-act="vtemo" aria-label="Reazioni">${ico('smile',21)}</button></div>
 ${F.vt.emo?`<div class="v2-emos t3-emos">${EMO.map(e=>`<button data-act="vtreact" data-e="${e}" aria-label="Reazione ${e}">${e}</button>`).join('')}</div>`:''}`;
   }
@@ -8245,6 +8278,7 @@ ${my.length?`<div class="sg-h">Stai giocando</div><div class="stack" style="gap:
 <div class="sg-h">Come si gioca</div>${how(t)}
 <div class="sg-h">Tavoli degli amici${others.length?' · '+others.length:''}</div>
 ${!S.vt.roomsLoaded&&!all.length?'<div class="stack" aria-hidden="true"><div class="sk"></div></div>':others.length?`<div class="stack" style="gap:10px">${others.map(card).join('')}</div>`:`<p class="sg-empty">Nessun tavolo di ${t==='omaha'?'Omaha':"Hold'em"} aperto in questo momento. Creane uno con <b>Con gli amici</b>: gli altri ricevono l'invito sul telefono.</p>`}
+<button class="sg-rules" data-act="archopen">${ico('hist',17)} Partite giocate: rivedi tutte le mani</button>
 ${rules(t)}`;
   }
   return `<div class="app sg"><main class="pg vl">${top}${body}</main>${nav}</div>`;
@@ -9960,7 +9994,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1796589806872';
+const APP_VERSION='1796731523938';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -10290,6 +10324,136 @@ function hpBack(){
 window.hpBack=hpBack;
 /* nel browser e nella app installata da Chrome: un passo di cronologia «di guardia» intercetta il tasto indietro */
 (function(){try{if(window.HPAndroid)return;history.pushState({hp:1},'');addEventListener('popstate',()=>{if(hpBack())history.pushState({hp:1},'');else history.back()})}catch(e){}})();
+
+
+/* =====================================================================
+   ARCHIVIO DELLE MANI: ogni mano resta salvata e si può rivedere,
+   anche a partita finita e tavolo chiuso.
+   ===================================================================== */
+/* le mie carte coperte di ogni mano, ricordate su questo telefono */
+let MYC={};try{MYC=LS.get('myc',null)||{}}catch(e){MYC={}}
+setInterval(()=>{try{
+  const v=S.vt;if(!v||!v.cards||!v.cardsHand||!v.rid)return;
+  const k=v.rid+':'+v.cardsHand;if(MYC[k])return;
+  MYC[k]=v.cards.slice();const ks=Object.keys(MYC);if(ks.length>400)ks.slice(0,ks.length-400).forEach(x=>delete MYC[x]);
+  LS.set('myc',MYC);
+}catch(e){}},1000);
+/* partite contro il computer: archivio solo su questo telefono */
+function lhLoad(){try{return LS.get('lhands',null)||{}}catch(e){return {}}}
+setInterval(()=>{try{
+  if(typeof LR==='undefined')return;const acct=myAcct();const A=lhLoad();let ch=false;
+  Object.keys(LR).forEach(rid=>{
+    const r=LR[rid],st=r&&r.st;if(!st||!st.hist||!st.room)return;
+    const key=rid+':'+(st.sng?st.sng.startedAt:(st.room.createdAt||0));
+    let s=A[key];const fresh=st.hist.filter(x=>!s||x.no>s.last);
+    if(!fresh.length&&!(s&&st.sng&&st.sng.done&&!s.endInfo))return;
+    if(!s)s=A[key]={session:key,name:st.room.name,mode:'local',game:st.cfg.game||'holdem',start:new Date((fresh[0]||{}).at||Date.now()).toISOString(),last:0,hands:[]};
+    fresh.forEach(x=>{const y=JSON.parse(JSON.stringify(x));const my=r.priv&&r.priv.hand===x.no&&r.priv.holes?r.priv.holes[acct]:MYC[rid+':'+x.no];if(my)y.my=my;s.hands.push(y);s.last=x.no;s.end=new Date(x.at).toISOString()});
+    if(st.sng&&st.sng.done&&!s.endInfo)s.endInfo={ranking:st.sng.ranking||[]};
+    s.hands=s.hands.slice(-200);s.n=s.hands.length;s.net=s.hands.reduce((a,x)=>a+(((x.res||[]).find(q=>q.acct===acct)||{}).net||0),0);ch=true;
+  });
+  if(ch){const ks=Object.keys(A).sort((a,b)=>String(A[b].end).localeCompare(String(A[a].end)));ks.slice(15).forEach(k=>delete A[k]);LS.set('lhands',A)}
+}catch(e){console.warn('lhands',e)}},2000);
+
+const hhNm=r=>String(r.acct||'').startsWith('bot')?r.name:firstName(r.name);
+const HH_ST={preflop:'Preflop',flop:'Flop',turn:'Turn',river:'River'};
+function hhVerb(e){const a=fchip(e.a||0);return {SB:'piccolo buio '+a,BB:'grande buio '+a,Fold:'lascia',Check:'passa',Call:'chiama '+a,Bet:'punta '+a,Raise:'rilancia a '+a,'All-in':'all-in '+a}[e.t]||String(e.t||'').toLowerCase()}
+function hhCard(x,acct,open,label){
+  const res=x.res||[],mine=res.find(r=>r.acct===acct),W=x.w||[],tot=W.reduce((a,w)=>a+w.win,0);
+  const nm=i=>{const r=res.find(q=>q.seat===i);return r?(r.acct===acct?'Tu':hhNm(r)):'?'};
+  const best=new Set();(x.best||[]).forEach(b=>(b.cards||[]).forEach(c=>best.add(c)));
+  const cd=c=>`<span class="hh-c ${best.size?(best.has(c)?'on':'off'):''}">${cardHTML(c,'s')}</span>`;
+  const bd=x.board||[],L=x.log||[];
+  const streets=['preflop','flop','turn','river'].filter(s=>L.some(e=>e.s===s)||(s==='flop'&&bd.length>=3)||(s==='turn'&&bd.length>=4)||(s==='river'&&bd.length>=5));
+  const sb={flop:bd.slice(0,3),turn:bd.slice(3,4),river:bd.slice(4,5)};
+  const shown=Object.entries(x.shown||{}).filter(([k,v])=>v&&v.cards&&!(mine&&+k===mine.seat));
+  const net=mine?mine.net:null;
+  const head=`<span class="hh-no">${label||'#'+x.no}</span><span class="grow"><b>${W.length?W.map(w=>esc(w.seat===(mine&&mine.seat)?'Tu':hhNm(res.find(q=>q.seat===w.seat)||w))).join(' e ')+(W.length===1&&W[0].seat===(mine&&mine.seat)?' vinci ':W.length>1?' vincono ':' vince ')+fchip(tot):'Mano'}</b>${W[0]&&W[0].hand?` <span class="mut">· ${esc(W[0].hand)}</span>`:W.length?' <span class="mut">· gli altri hanno lasciato</span>':''}</span>${net!=null?`<b class="num ${net>0?'green':net<0?'red':'mut'}">${net>0?'+':net<0?'−':''}${fchip(Math.abs(net))}</b>`:''}`;
+  return `<details class="hh hh2" ${open?'open':''}><summary class="hh-top">${head}<span class="hh-chev">${ico('chevr',14)}</span></summary>
+${bd.length?`<div class="hh-board">${bd.map(cd).join('')}</div>`:'<div class="mut xs">Nessuna carta in tavola: gli altri hanno lasciato prima del flop</div>'}
+${x.my||shown.length?`<div class="hh-shown">${x.my?`<span class="me">Le tue carte ${x.my.map(cd).join('')}</span>`:''}${shown.map(([k,v])=>`<span>${esc(hhNm(res.find(q=>q.seat===+k)||v))} ${v.cards.map(cd).join('')}</span>`).join('')}</div>`:''}
+${L.length?`<div class="hh-log">${streets.map(s=>`<div class="hh-st"><div class="hh-sth"><b>${HH_ST[s]}</b>${sb[s]&&sb[s].length?`<span class="hh-sc">${sb[s].map(c=>cardHTML(c,'s')).join('')}</span>`:''}</div><div class="hh-acts">${L.filter(e=>e.s===s).map(e=>`<span class="${e.t==='Fold'?'f':e.t==='All-in'||e.t==='Raise'||e.t==='Bet'?'r':''}"><b>${esc(nm(e.i))}</b> ${esc(hhVerb(e))}</span>`).join('')||'<span class="mut">tutti all-in: le carte girano da sole</span>'}</div></div>`).join('')}
+<div class="hh-sth"><b>Piatto</b><span class="num">${fchip(x.pot||tot)}</span></div></div>`:''}
+</details>`;
+}
+function hhList(H0,acct,finalTop){
+  if(!H0.length)return '<p class="mut sm">Le mani giocate compariranno qui.</p>';
+  return H0.map((x,i)=>hhCard(x,acct,i===0,i===0&&finalTop?'Ultima mano':null)).join('');
+}
+
+/* il pannello «Mani giocate» del tavolo aperto */
+vtHistSheet=function(){
+  const st=S.vt.st,rid=S.vt.rid,acct=myAcct();
+  const H0=(st&&st.hist||[]).slice().reverse().map(x=>Object.assign({},x,{my:x.my||MYC[rid+':'+x.no]||null}));
+  const over=st&&((st.sng&&st.sng.done)||st.closed);
+  return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Mani giocate"><div class="grab"></div><div class="sheet-body"><div class="row sp"><h2 style="font-size:22px">Mani giocate</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+<p class="mut xs" style="margin:-4px 0 0">Tocca una mano per vedere chi ha fatto cosa, strada per strada. Restano salvate anche quando la partita finisce.</p>
+${hhList(H0,acct,over)}
+<button class="btn ghost" style="margin-top:6px" data-act="archopen">${ico('hist',18)} Tutte le partite giocate</button>
+</div></div></div>`;
+};
+
+/* la pagina «Partite giocate» */
+F.arch=F.arch||{list:null,sel:null,hands:null,end:null,err:null};
+async function archLoad(){
+  const A=F.arch;A.err=null;
+  const loc=Object.values(lhLoad()).map(s=>Object.assign({},s,{local:true}));
+  let srv=[];
+  if(!S.vt.missing){try{const r=await BASE.fn('hpl-holdem',{table_id:S.table.id,action:'hands'});if(r&&r.sessions)srv=r.sessions;else if(r&&r.error)A.err=r.error}catch(e){A.err=String(e.message||e)}}
+  A.list=srv.concat(loc).sort((a,b)=>String(b.end).localeCompare(String(a.end)));
+  if(V.name==='vtarch')render();
+}
+async function archOpenSess(key){
+  const A=F.arch;A.sel=key;A.hands=null;A.end=null;render();scrollTo(0,0);
+  const s=(A.list||[]).find(x=>x.session===key);
+  if(s&&s.local){A.hands=(s.hands||[]).slice();A.end=s.endInfo||null}
+  else{try{const r=await BASE.fn('hpl-holdem',{table_id:S.table.id,action:'hands',session:key});A.hands=r&&r.hands||[];A.end=r&&r.end||null}catch(e){A.hands=[];toast('Non riesco a caricare le mani','err')}}
+  if(V.name==='vtarch'&&A.sel===key)render();
+}
+const archMode=s=>s.mode==='local'?'Contro il computer':s.mode==='sng'?'Torneo':'Cash';
+const archDate=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})+' · '+x.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})};
+function archPos(s,acct){const R=s.endInfo&&s.endInfo.ranking;const r=R&&R.find(q=>q.acct===acct);return r?r.pos:null}
+function vArch(){
+  const A=F.arch,acct=myAcct();
+  const top=`<button class="back-p" data-act="archback" aria-label="Indietro">${ico('back',20)}</button>`;
+  if(A.sel){
+    const s=(A.list||[]).find(x=>x.session===A.sel)||{};
+    const R=A.end&&A.end.ranking,Fn=A.end&&A.end.final,medal=['🥇','🥈','🥉'];
+    const H0=(A.hands||[]).slice().reverse();
+    const fin=R&&R.length?`<div class="card"><div class="mut xs" style="margin-bottom:6px">Classifica finale</div>${R.map(r=>`<div class="row sp" style="padding:4px 0"><span>${r.pos<=3?medal[r.pos-1]:r.pos+'°'} <b>${esc(r.acct===acct?'Tu':hhNm(r))}</b></span></div>`).join('')}</div>`
+      :Fn&&Fn.length?`<div class="card"><div class="mut xs" style="margin-bottom:6px">Fiches a fine partita</div>${Fn.map(r=>`<div class="row sp" style="padding:4px 0"><b>${esc(r.acct===acct?'Tu':hhNm(r))}</b><b class="num ${r.net>0?'green':r.net<0?'red':''}">${r.net>0?'+':r.net<0?'−':''}${fchip(Math.abs(r.net))}</b></div>`).join('')}</div>`:'';
+    return `<div class="wrap prof-page arch-page">${top}<h1 style="margin-top:4px">${esc(s.name||'Partita')}</h1><p class="mut sm" style="margin:2px 0 12px">${archMode(s)} · ${archDate(s.start)} · ${s.n||0} man${s.n===1?'o':'i'}</p>
+<div class="stack" style="gap:10px">${fin}${A.hands==null?'<div class="sk"></div><div class="sk"></div>':hhList(H0,acct,true)}</div></div>`;
+  }
+  const L=A.list;
+  return `<div class="wrap prof-page arch-page">${top}<h1 style="margin-top:4px">Partite giocate</h1><p class="mut sm" style="margin:2px 0 12px">Le partite ai tavoli virtuali degli ultimi 6 mesi, con tutte le mani. Tocca una partita per rivederla.</p>
+${L==null?'<div class="stack"><div class="sk"></div><div class="sk"></div></div>':L.length?`<div class="list">${L.map(s=>{const p=archPos(s,acct);return `<button class="li tall" data-act="archsess" data-k="${esc(s.session)}"><span class="grow" style="min-width:0"><b class="ell" style="display:block">${esc(s.name||'Tavolo')}</b><span class="mut xs">${archMode(s)} · ${archDate(s.end)} · ${s.n||0} man${s.n===1?'o':'i'}</span></span>${p?`<b>${p<=3?['🥇','🥈','🥉'][p-1]:p+'°'}</b>`:`<b class="num ${s.net>0?'green':s.net<0?'red':'mut'}">${s.net>0?'+':s.net<0?'−':''}${fchip(Math.abs(s.net||0))}</b>`}${ico('chevr',16)}</button>`}).join('')}</div>`:`<div class="card"><p class="mut sm" style="margin:0">${A.err?'Non riesco a caricare l\'archivio adesso.':'Ancora nessuna partita salvata. Da adesso ogni mano dei tavoli virtuali resta qui.'}</p></div>`}
+</div>`;
+}
+const _viewArch=view;
+view=function(){if(V&&V.name==='vtarch'&&S.table)return vArch();return _viewArch()};
+Object.assign(H,{
+  archopen(){SH=null;F.arch.prev=Object.assign({},V);F.arch.sel=null;go('vtarch');archLoad()},
+  archsess(d){archOpenSess(d.k)},
+  archback(){const A=F.arch;if(A.sel){A.sel=null;A.hands=null;ENTER='back';render();scrollTo(0,0);return}const p=A.prev;if(p&&p.name){V=p;ENTER='back';render();if(p.name==='vt'&&typeof vtPaint==='function')setTimeout(vtPaint,30);scrollTo(0,0)}else go('vlobby')}
+});
+
+/* carte in mano coperte: chi è seduto accanto non le sbircia */
+function vtCover(){if(F.vt.cover==null){try{F.vt.cover=!!LS.get('vtcover',false)}catch(e){F.vt.cover=false}}return F.vt.cover}
+H.vtcover=function(){F.vt.cover=!vtCover();try{LS.set('vtcover',F.vt.cover)}catch(e){}T3.covAt=Date.now();T3.heroFlip=S.vt.st&&S.vt.st.hand&&S.vt.st.hand.no;if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}vtPaint();setTimeout(()=>{if(V&&V.name==='vt')vtPaint()},750)};
+
+/* fine torneo: prima si vede l'ultima mano, poi la classifica, con il tasto per rivedere tutto */
+const _sngResA=sngResultsHtml;
+sngResultsHtml=function(st){
+  const h=st&&st.hand;
+  if(h&&h.stage==='done'&&((st.sng&&st.sng.done)||st.closed)){
+    const seen=T3.no===h.no&&T3.resAt&&Date.now()-T3.resAt>5000;
+    if(!seen){clearTimeout(T3.ovT);T3.ovT=setTimeout(()=>{if(V&&V.name==='vt')vtPaint()},600);return ''}
+  }
+  let o=_sngResA(st);
+  if(o)o=o.replace('<div class="row" style="gap:8px;width:100%">',`<button class="btn ghost" style="width:100%" data-act="vthist">${ico('hist',18)} Rivedi le mani della partita</button><div class="row" style="gap:8px;width:100%">`);
+  return o;
+};
 </script>
 
 
