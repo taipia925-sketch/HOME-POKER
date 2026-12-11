@@ -2646,7 +2646,7 @@ function calcClose(g,cl){
   const L=plist(g);
   const dealer=String(cl.dealer||'').trim()===''?0:parseEur(cl.dealer);
   const rows=L.map(p=>{
-    const v=cl.vals[p.playerId]||{mode:'chips',v:''};
+    const v=cl.vals[p.playerId]||{mode:'eur',v:''};
     let counted=NaN;
     if(String(v.v||'')!==''){counted=v.mode==='chips'?toEuro(parseCh(v.v),g):parseEur(v.v)}
     const s=safeOf(p);
@@ -3324,7 +3324,7 @@ function tutorialOpen(){
 function startClose(){
   const g=S.games[V.gid];const d=g.dealerChips||0;
   F.cl={step:1,dealer:d?(d/100).toFixed(2).replace('.',','):'',dealerPid:g.dealerPid&&g.dealerPid!=='dealer'?g.dealerPid:'',vals:{},holeMode:'split_all'};
-  plist(g).forEach(p=>{F.cl.vals[p.playerId]={mode:'chips',v:''}});
+  plist(g).forEach(p=>{F.cl.vals[p.playerId]={mode:'eur',v:''}});
   go('close',V.gid);
 }
 function vClose(){
@@ -3334,13 +3334,13 @@ function vClose(){
   const titles=['1. Conteggio fiches','2. Verifica cassa','3. Saldi'],short=['Conteggio','Verifica','Saldi'];
   const head=`${backBtn('live','Cassa live',gid)}<h1>${titles[cl.step-1]}</h1><div class="steps">${[1,2,3].map(i=>`<div class="st ${i<=cl.step?'on':''}"><i></i>${short[i-1]}</div>`).join('')}</div>`;
   if(cl.step===1){
-    return `<div class="wrap">${head}<p class="mut sm num" style="margin:0 0 12px">Per ogni giocatore inserisci quante fiches ha davanti (esclusi i cash out già messi al sicuro). Cambio: ${eur(g.buyInCents)} = ${fch(g.chipsPerBuyIn)} fiches</p>
+    return `<div class="wrap">${head}<p class="mut sm num" style="margin:0 0 12px">Per ogni giocatore inserisci quanto ha davanti in euro (esclusi i cash out già messi al sicuro). Se preferisci contare le fiches, tocca «Fiches». Cambio: ${eur(g.buyInCents)} = ${fch(g.chipsPerBuyIn)} fiches</p>
 <div class="stack">
 <div class="card"><label class="field"><span>Fiches / Mance Dealer (opzionale)</span><input class="in" id="cl-dealer" inputmode="decimal" data-bind="cl.dealer" value="${esc(cl.dealer)}" placeholder="Importo in euro"><span class="xs">L'importo viene sottratto dal montepremi: la somma algebrica di tutti i saldi torna a 0,00 €.</span></label>${dealerPicker(cl.dealerPid,'cldealer')}</div>
-${L.map(p=>{const v=cl.vals[p.playerId]||{mode:'chips',v:''},s=safeOf(p);return `<div class="card stack" style="gap:12px"><div class="row">${ava(p.playerName)}<div class="grow"><div class="pl-name">${esc(p.playerName)}</div><div class="mut sm num">ha investito ${eur(inv(p))}</div></div></div>
-${s>0?`<div class="box o sm num">💰 Ha già incassato ${eur(s)} durante la partita: inserisci solo le fiches rimaste sul tavolo.</div>`:''}
+${L.map(p=>{const v=cl.vals[p.playerId]||{mode:'eur',v:''},s=safeOf(p);return `<div class="card stack" style="gap:12px"><div class="row">${ava(p.playerName)}<div class="grow"><div class="pl-name">${esc(p.playerName)}</div><div class="mut sm num">ha investito ${eur(inv(p))}</div></div></div>
+${s>0?`<div class="box o sm num">💰 Ha già incassato ${eur(s)} durante la partita: inserisci solo quello che ha ancora sul tavolo.</div>`:''}
 <div class="row"><input class="in big-n" id="cv-${p.playerId}" inputmode="decimal" data-bind="cl.vals.${p.playerId}.v" value="${esc(v.v)}" placeholder="${v.mode==='chips'?'Fiches':'Euro'}">
-<div class="seg"><button class="${v.mode==='chips'?'on':''}" data-act="clmode" data-pid="${p.playerId}" data-m="chips">Fiches</button><button class="${v.mode==='eur'?'on':''}" data-act="clmode" data-pid="${p.playerId}" data-m="eur">€</button></div></div>
+<div class="seg"><button class="${v.mode==='eur'?'on':''}" data-act="clmode" data-pid="${p.playerId}" data-m="eur">€</button><button class="${v.mode==='chips'?'on':''}" data-act="clmode" data-pid="${p.playerId}" data-m="chips">Fiches</button></div></div>
 <button class="link" data-act="lost" data-pid="${p.playerId}" style="align-self:flex-start;min-height:40px">Ha perso tutto (0)</button></div>`}).join('')}
 </div>${(()=>{const R=c.rows,done=R.filter(r=>!isNaN(r.counted)),tIn=sum(R.map(r=>r.inv))-(isNaN(c.dealer)?0:c.dealer),tF=sum(done.map(r=>r.fin)),diff=tIn-tF,all=done.length===R.length;
   return `<div class="bar"><div class="bar-in"><div class="cl-meter ${all?(diff===0?'ok':'ko'):''}"><span><b class="num">${done.length}</b> di ${R.length} contati</span><span class="num">${eur(tF)} su ${eur(tIn)}</span>${all?`<em>${diff===0?'✓ Torna':diff>0?'Mancano '+eur(diff):'Avanzano '+eur(-diff)}</em>`:''}</div>
@@ -7267,7 +7267,10 @@ const t3Layout=st=>{const ms=Math.max(2,Math.min(9,st?HE.maxSeats(st):9)),T=T3_L
 /* scala del tavolo: riempie lo spazio libero senza deformarsi */
 function t3Fit(){
   const tb=$$id('v2-tbl'),stg=tb&&tb.parentElement;if(!stg)return;
-  const k=Math.max(.5,Math.min((stg.clientWidth-6)/T3D.w,(stg.clientHeight-22)/T3D.h,1.2));
+  /* lo spazio si calcola come se i comandi più alti fossero sempre aperti: il tavolo non si ingrandisce e rimpicciolisce a ogni turno */
+  const ctl=$$id('t3-ctl'),ch=ctl?ctl.offsetHeight:0;T3.ctlMax=Math.max(T3.ctlMax||0,ch,200);
+  const avail=stg.clientHeight+ch-T3.ctlMax;
+  const k=Math.round(Math.max(.5,Math.min((stg.clientWidth-6)/T3D.w,(avail-22)/T3D.h,1.2))*100)/100;
   if(tb.__k!==k){tb.__k=k;tb.style.transform=`translate(-50%,-50%) scale(${k.toFixed(4)})`}
 }
 addEventListener('resize',()=>{if(V&&V.name==='vt')t3Fit()});
@@ -9994,7 +9997,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1796731523938';
+const APP_VERSION='1797026333500';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
