@@ -1954,6 +1954,71 @@ body::after{opacity:1!important;background-image:url("data:image/svg+xml,%3Csvg 
 .pkb-bj{--glow:rgba(255,170,0,.45);background:radial-gradient(circle at 80% 45%,#FFE29A 0%,#E0A100 24%,#6E3B00 58%,#1E0E00 100%)}
 .pkb .pkt-cards{right:16px;top:22px}
 .sg-tabs .tab{position:relative}
+
+/* ---------- Scala 40 ---------- */
+.sg-tabs{grid-template-columns:repeat(4,1fr)}
+.sg-tabs .tab-ind{width:calc((100% - 24px)/4)}
+.sgi-scala{color:#FF6B6B}.tab.on .sgi-scala{color:#B0101C}
+.s40-resume{display:flex;align-items:center;gap:12px}
+.s40-go{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--on-acc);background:var(--gold-grad);border-radius:12px;padding:8px 12px;flex:none}
+.s40{background:radial-gradient(90% 55% at 50% 42%,#3A3B3E,#1C1D1F 70%,#141516)}
+.s40 .t3-ib{font-size:13px;font-weight:800}
+.s40-ops{display:flex;gap:6px;padding:4px 10px 0;flex:none}
+.s40-op{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:6px;align-items:center;padding:6px 8px;border-radius:14px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:12px;transition:box-shadow .25s,background .25s}
+.s40-op.act{background:rgba(228,182,86,.14);box-shadow:inset 0 0 0 1.5px var(--gold,#E4B656)}
+.s40-op.out{opacity:.4}
+.s40-av{grid-row:1/4;font-size:22px;line-height:1}
+.s40-op b{font-size:12.5px}
+.s40-oc{display:flex;align-items:center;gap:4px;font-weight:800;font-variant-numeric:tabular-nums}
+.s40-fan{display:inline-flex}.s40-fan i{width:8px;height:12px;border-radius:2px;background:linear-gradient(135deg,#C8283E,#7A1020);box-shadow:0 0 0 1px rgba(255,255,255,.5);margin-left:-3px}
+.s40-os{color:var(--mut);font-size:11px;white-space:nowrap}.s40-os.on{color:#7BE0A0}
+.s40-tbl{position:relative;flex:1;min-height:0;margin:8px 10px 0;border-radius:26px;background:radial-gradient(70% 55% at 50% 40%,#2FB25A,#1A8C3F 55%,#0F6A2E 100%);box-shadow:0 0 0 8px #2B2C30,0 0 0 10px #0E0E10,inset 0 0 40px rgba(0,0,0,.45);overflow-y:auto;overscroll-behavior:contain;padding:10px}
+.s40-piles{display:flex;align-items:center;gap:12px}
+.s40-stock,.s40-pit{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;color:#fff;font-size:11px;font-weight:700}
+.s40-stock .num{position:absolute;top:22px;left:0;right:0;text-align:center;font-size:14px;text-shadow:0 1px 2px #000}
+.s40-stock:not(:disabled) .cd,.s40-pit:not(:disabled) .cd{box-shadow:0 0 0 2px var(--gold,#E4B656),0 0 18px rgba(228,182,86,.6);animation:s40pulse 1.6s ease-in-out infinite}
+@keyframes s40pulse{50%{transform:translateY(-3px)}}
+.s40-empty{display:block;width:46px;height:65px;border-radius:7px;border:1.5px dashed rgba(255,255,255,.3)}
+.s40-log{flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.s40-melds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.s40-none{margin:16px 6px;color:rgba(255,255,255,.7);font-size:13px;text-align:center;width:100%}
+.s40-meld{position:relative;display:flex;align-items:flex-end;gap:3px;padding:5px 6px;border-radius:10px;background:rgba(0,0,0,.18);border:0;transition:transform .2s,box-shadow .2s}
+.s40-meld small{font-size:11px;color:rgba(255,255,255,.7);align-self:flex-start;line-height:1}
+.s40-meld.can{background:rgba(228,182,86,.25);box-shadow:0 0 0 2px var(--gold,#E4B656),0 0 16px rgba(228,182,86,.55)}
+.s40-meld.new{animation:s40in .6s var(--snap,ease) both}
+@keyframes s40in{from{transform:scale(.7);opacity:0}}
+.s40-mc{display:flex}
+.s40-mc .cd+.cd{margin-left:-11px}
+.s40-melds .s40-mc .cd+.cd{margin-left:-24px}
+.s40-melds{gap:10px 8px}
+.s40-stage{flex:none;margin:8px 10px 0;padding:8px 10px;border-radius:14px;background:rgba(228,182,86,.1);box-shadow:inset 0 0 0 1px rgba(228,182,86,.45)}
+.s40-sth{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.s40-stm{display:flex;flex-wrap:wrap;gap:8px}
+.s40-hint{flex:none;min-height:34px;padding:6px 14px 0;font-size:13px;line-height:1.3;color:rgba(255,255,255,.8);text-align:center}
+.s40-hint b{color:var(--gold-l,#F6D88E)}
+.s40-hand{flex:none;display:flex;justify-content:flex-start;padding:18px 10px 2px;overflow-x:auto;scrollbar-width:none}
+.s40-hand .cd{cursor:pointer;transition:transform .18s var(--snap,ease),box-shadow .18s;flex:none}
+.s40-hand .cd:first-child{margin-left:auto}.s40-hand .cd:last-child{margin-right:auto}
+.s40-hand .cd+.cd{margin-left:-22px}
+.s40-hand.tight .cd+.cd{margin-left:-26px}
+.s40-hand .cd.on{transform:translateY(-16px);box-shadow:0 0 0 2.5px var(--gold,#E4B656),0 8px 16px rgba(0,0,0,.5)}
+.s40-hand .cd.nw:not(.on){box-shadow:0 0 0 2px #7BE0A0,0 3px 8px rgba(0,0,0,.4)}
+.s40-me{flex:none;display:flex;justify-content:space-between;padding:4px 16px 0;font-size:12px;color:var(--mut)}
+.s40-me b.on{color:#7BE0A0}
+.s40-acts{grid-template-columns:repeat(3,1fr)!important}
+.s40-acts .t3-go,.s40 .bj-acts .t3-go{min-height:54px;font-size:16px}
+.s40 .t3-go:disabled{opacity:.38;filter:grayscale(.6)}
+.cd.s40jk{background:linear-gradient(160deg,#FFF6D8,#F3D27A);color:#7A1EA0}
+.cd.s40jk .cd-pip{filter:saturate(1.2)}
+.cd.s.s40jk .cd-ix i{font-size:10px}
+.s40-res{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.s40-rt{font-family:var(--serif);font-size:20px;font-weight:800}
+.s40-tab{width:100%;display:flex;flex-direction:column;gap:2px}
+.s40-tab div{display:grid;grid-template-columns:1fr 50px 90px;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:14px;text-align:left}
+.s40-tab div.me{background:rgba(228,182,86,.12)}
+.s40-tab div.out{opacity:.5}
+.s40-tab div span.num{color:var(--mut);text-align:right}.s40-tab div b{text-align:right}
+@media (max-height:720px){.s40-hand{padding-top:14px}.s40-hand .cd.m{width:40px;height:57px}.s40-hand .cd+.cd{margin-left:-17px}}
 .sg-ic{font-style:normal;font-size:22px;line-height:24px;height:24px;font-weight:800}
 .sgi-omaha{color:#FF6B6B}
 .tab.on .sgi-omaha{color:#B0101C}
@@ -8226,7 +8291,7 @@ vLobby=function(){
    SALA GIOCHI A SCHEDE: barra in basso HOLD'EM · OMAHA · BLACKJACK,
    come Serata/Storico/Classifica. Ogni scheda mostra solo il suo gioco.
    ===================================================================== */
-const SG_TABS=[['holdem','♠',"Hold'em"],['omaha','♦','Omaha'],['bj','♣','Blackjack']];
+const SG_TABS=[['holdem','♠',"Hold'em"],['omaha','♦','Omaha'],['bj','♣','Blackjack'],['scala','♥','Scala 40']];
 vLobby=function(){
   const acct=myAcct(),u=S.vt.unread;
   const all=Object.values(S.vt.rooms).filter(st=>st.room&&(!st.closed||st.seats.some(x=>x&&x.acct===acct)));
@@ -8242,14 +8307,26 @@ vLobby=function(){
   const banner=(k)=>{
     const B={holdem:["Texas Hold'em",'2 carte a testa, 5 in tavola: vince la mano migliore',`<span class="pk-cards pkt-cards"><span class="c1">${cardHTML('As','b')}</span><span class="c2">${cardHTML('Kh','b')}</span></span>`],
       omaha:['Omaha','4 carte a testa, ne usi esattamente 2 · pot limit',`<span class="pk-cards pkt-cards o"><span class="c1">${cardHTML('Ad','b')}</span><span class="c2">${cardHTML('Kd','b')}</span><span class="c3">${cardHTML('Qs','b')}</span></span>`],
+      scala:['Scala 40','13 carte a testa: apri con 40 punti e chiudi per primo',`<span class="pk-cards pkt-cards o"><span class="c1">${cardHTML('7h','b')}</span><span class="c2">${cardHTML('8h','b')}</span><span class="c3">${cardHTML('9h','b')}</span></span>`],
       bj:['Blackjack','Batti il banco: arriva a 21 senza sballare · paga 3 a 2',`<span class="pk-cards pkt-cards"><span class="c1">${cardHTML('Ac','b')}</span><span class="c2">${cardHTML('Jh','b')}</span></span>`]}[k];
     return `<section class="pkb pkb-${k}"><span class="pk-rays"></span><span class="pkb-art">${B[2]}</span><span class="pkb-tx"><span class="pk-k">Sala giochi · fiches finte</span><b>${B[0]}</b><span class="pkb-sub">${B[1]}</span></span></section>`};
   /* il saldo delle fiches del casinò, sempre in vista, con cosa vale e dove */
   const bankBar=`<div class="sg-bank"><span class="sg-bank-ic">${ico('coins',20)}</span><div class="grow"><b class="num">${fchip(bank())} fiches</b><span>Il tuo saldo per il blackjack e le partite contro il computer: quando ti siedi porti al tavolo una parte del saldo, quando ti alzi torna qui. I tavoli con gli amici hanno fiches proprie.</span></div>${bank()<1000?`<button class="btn-s go" data-act="bjrefill">Ricarica</button>`:''}</div>`;
-  const how=k=>`<div class="sg-how">${(k==='bj'?[['Punta le fiches e distribuisci'],['Chiedi carta o stai: non superare 21'],['Batti il banco: blackjack paga 3 a 2']]:[['Scegli: con gli amici o contro il computer'],['Siediti con le fiches'],['Vinci il piatto con la mano migliore']]).map(([t],i)=>`<div><b>${i+1}</b><span>${t}</span></div>`).join('')}</div>`;
+  const how=k=>`<div class="sg-how">${(k==='scala'?[['Pesca dal mazzo o prendi lo scarto'],['Cala combinazioni: la prima volta almeno 40 punti'],['Scarta una carta: vince chi finisce le carte']]:k==='bj'?[['Punta le fiches e distribuisci'],['Chiedi carta o stai: non superare 21'],['Batti il banco: blackjack paga 3 a 2']]:[['Scegli: con gli amici o contro il computer'],['Siediti con le fiches'],['Vinci il piatto con la mano migliore']]).map(([t],i)=>`<div><b>${i+1}</b><span>${t}</span></div>`).join('')}</div>`;
   const rules=k=>`<button class="sg-rules" data-act="rules" data-g="${k==='bj'?'blackjack':k}">${ico('list',17)} Impara a giocare ${k==='bj'?'a blackjack':k==='omaha'?"a Omaha":"a Texas Hold'em"}</button>`;
   let body='';
-  if(t==='bj'){
+  if(t==='scala'){
+    const g4=G4&&['draw','play','roundEnd'].includes(G4.phase)?G4:null;
+    body=`${banner('scala')}${bankBar}
+${g4?`<div class="sg-h">Stai giocando</div><button class="card tap s40-resume" data-act="s40resume"><span class="grow"><b>Partita contro il computer</b><span class="mut sm" style="display:block">Smazzata ${g4.round} · hai ${g4.players[0].score} punti · ${g4.players.length-1} avversar${g4.players.length===2?'io':'i'}</span></span><span class="s40-go">${ico('play',16)} Riprendi</span></button>`:''}
+<div class="sg-h">${g4?'Nuova partita':'Inizia a giocare'}</div>
+<div class="sg-acts">
+<button class="sg-act bots" data-act="s40open0"><span class="sg-act-ic">🤖</span><b>Contro il computer</b><span>Da 1 a 3 avversari</span></button>
+<button class="sg-act friends" data-act="rules" data-g="scala40"><span class="sg-act-ic">${ico('list',24)}</span><b>Impara a giocare</b><span>Le regole in 6 passi</span></button>
+</div>
+<div class="sg-h">Come si gioca</div>${how('scala')}
+<button class="sg-rules" data-act="rules" data-g="scala40">${ico('list',17)} Impara a giocare a Scala 40</button>`;
+  }else if(t==='bj'){
     body=`${banner('bj')}${bankBar}
 <div class="sg-h">Inizia a giocare</div>
 <div class="sg-acts">
@@ -8557,7 +8634,7 @@ function gdRanks(){return `<div class="rl-ranks">${RANKS.map(([t,d,cs],i)=>`<div
 const GD_GAMES={holdem:["Texas Hold'em",gdHoldem],omaha:['Omaha',gdOmaha],blackjack:['Blackjack',gdBlackjack]};
 function rulesSheet(){
   const g=SH.g;
-  const nav=`<div class="rl-tabs">${[['holdem','Hold\'em'],['omaha','Omaha'],['blackjack','Blackjack'],['ranks','Punti']].map(([k,l])=>`<button class="${g===k?'on':''}" data-act="rules" data-g="${k}">${l}</button>`).join('')}</div>`;
+  const nav=`<div class="rl-tabs">${[['holdem','Hold\'em'],['omaha','Omaha'],['blackjack','Blackjack'],['scala40','Scala 40'],['ranks','Punti']].map(([k,l])=>`<button class="${g===k?'on':''}" data-act="rules" data-g="${k}">${l}</button>`).join('')}</div>`;
   let title,body;
   if(g==='ranks'){title='I punti del poker';body=`<p class="mut sm" style="margin:0">Dal più forte al più debole. Valgono per Hold'em e Omaha.</p>${gdRanks()}${gdKey('A parità di punto vince la combinazione più alta; poi contano le altre carte (kicker). La scala più bassa è A-2-3-4-5: lì l\'asso vale 1.')}`}
   else{
@@ -9997,7 +10074,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1797026333500';
+const APP_VERSION='1797876165916';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -10457,6 +10534,385 @@ sngResultsHtml=function(st){
   if(o)o=o.replace('<div class="row" style="gap:8px;width:100%">',`<button class="btn ghost" style="width:100%" data-act="vthist">${ico('hist',18)} Rivedi le mani della partita</button><div class="row" style="gap:8px;width:100%">`);
   return o;
 };
+
+
+/* =====================================================================
+   SCALA 40 contro il computer. Due mazzi da 52 più 4 jolly, 13 carte a
+   testa. Combinazioni: tris/poker (stesso valore, semi diversi) e scale
+   (stesso seme, in fila; l'asso va prima del 2 o dopo il K). Un solo jolly
+   per combinazione. Per aprire servono 40 punti calati nello stesso turno;
+   dopo si attacca e si prende il jolly dal tavolo sostituendolo con la
+   carta vera. Si chiude scartando l'ultima carta. Chi resta in mano paga
+   i punti (100 se non ha aperto): a 101 si è fuori.
+   ===================================================================== */
+const S40R='A23456789TJQK',S40BOTS=[['Nonna Pina','🦀'],['Il Mago','🐉'],['Lady Fortuna','🍀'],['Zio Tony','🦈'],['Il Conte','🎩'],['La Volpe','🦊']];
+const s40Rn=r=>S40R.indexOf(r)+1;                    /* A=1 … K=13 */
+const s40Val=c=>c.r==='X'?25:c.r==='A'?11:'TJQK'.includes(c.r)?10:+c.r; /* punti in mano */
+const s40RunV=n=>n===1?1:n===14?11:n>=11?10:n;       /* punti in scala: A basso 1, alto 11 */
+const s40Code=c=>c.r==='X'?'JK':c.r+c.s;
+const s40Name=c=>c.r==='X'?'Jolly':({A:'Asso',J:'Fante',Q:'Donna',K:'Re',T:'10'}[c.r]||c.r)+' '+SUITCH[c.s];
+let G4=null;try{G4=LS.get('s40',null)}catch(e){G4=null}
+const s40Save=()=>{try{LS.set('s40',G4)}catch(e){}};
+
+/* --- una combinazione è valida? restituisce tipo, punti e cosa fa il jolly --- */
+function s40An(cards){
+  if(!cards||cards.length<3)return null;
+  const J=cards.filter(c=>c.r==='X'),N=cards.filter(c=>c.r!=='X');
+  if(J.length>1||!N.length)return null;
+  /* tris / poker */
+  if(N.every(c=>c.r===N[0].r)){
+    const su=new Set(N.map(c=>c.s));
+    if(su.size===N.length&&cards.length<=4){
+      const miss='shdc'.split('').filter(s=>!su.has(s));
+      return {type:'set',pts:(N[0].r==='A'?11:s40Val(N[0]))*cards.length,rep:J.length?miss.map(s=>({r:N[0].r,s})):[],seq:null};
+    }
+  }
+  /* scala */
+  if(!N.every(c=>c.s===N[0].s))return null;
+  const suit=N[0].s,aces=N.filter(c=>c.r==='A').length;if(aces>1)return null;
+  for(const hi of aces?[false,true]:[false]){
+    const rk=N.map(c=>c.r==='A'?(hi?14:1):s40Rn(c.r)).sort((a,b)=>a-b);
+    if(new Set(rk).size!==rk.length)continue;
+    let lo=rk[0],top=rk[rk.length-1];const gaps=top-lo+1-rk.length;
+    if(gaps>J.length)continue;
+    let extra=J.length-gaps;
+    if(extra){if(top<14)top++;else if(lo>1)lo--;else continue}
+    if(top-lo+1>13)continue;
+    const seq=[],have=new Set(rk);let pts=0,rep=[];
+    for(let n=lo;n<=top;n++){pts+=s40RunV(n);if(have.has(n))seq.push(n);else{seq.push(0);rep.push({r:S40R[(n-1)%13],s:suit})}}
+    return {type:'run',pts,rep,seq,lo,top,suit};
+  }
+  return null;
+}
+/* le carte in ordine per mostrarle sul tavolo (il jolly al suo posto) */
+function s40Order(cards){
+  const a=s40An(cards);if(!a)return cards;
+  if(a.type==='set')return cards.slice().sort((x,y)=>x.r==='X'?1:y.r==='X'?-1:'shdc'.indexOf(x.s)-'shdc'.indexOf(y.s));
+  const J=cards.find(c=>c.r==='X'),N=cards.filter(c=>c.r!=='X');
+  return a.seq.map((n,i)=>{const r=n===0?null:S40R[(n-1)%13];return r?N.find(c=>c.r===r):J}).filter(Boolean);
+}
+
+/* --- tutte le combinazioni possibili con certe carte (per il computer) --- */
+function s40Cands(cards){
+  const J=cards.filter(c=>c.r==='X').length,N=cards.filter(c=>c.r!=='X'),out=[];
+  const has=new Set(N.map(c=>c.r+c.s));
+  for(const r of S40R){
+    const su='shdc'.split('').filter(s=>has.has(r+s));
+    const subs=[];for(let m=1;m<16;m++){const x=su.filter((_,i)=>m>>i&1);if(x.length)subs.push(x)}
+    subs.forEach(x=>{
+      if(x.length>=3)out.push({need:x.map(s=>r+s),j:0});
+      if(J&&x.length>=2&&x.length<=3)out.push({need:x.map(s=>r+s),j:1});
+    });
+  }
+  for(const s of 'shdc'){
+    const okR=n=>has.has(S40R[(n-1)%13]+s);
+    for(let lo=1;lo<=12;lo++)for(let hi=lo+2;hi<=Math.min(14,lo+12);hi++){
+      const miss=[];for(let n=lo;n<=hi;n++)if(!okR(n))miss.push(n);
+      if(miss.length>1)break;
+      const need=[];for(let n=lo;n<=hi;n++)if(okR(n))need.push(S40R[(n-1)%13]+s);
+      if(!miss.length)out.push({need,j:0});else if(J)out.push({need,j:1});
+    }
+  }
+  return out;
+}
+/* sceglie le combinazioni che non si sovrappongono: per aprire i punti, dopo il numero di carte */
+function s40Best(cards,opts){
+  opts=opts||{};const C=s40Cands(cards),pool={},jk=cards.filter(c=>c.r==='X').map(c=>c.id);
+  cards.filter(c=>c.r!=='X').forEach(c=>{const k=c.r+c.s;(pool[k]=pool[k]||[]).push(c.id)});
+  if(opts.must){const mc=cards.find(c=>c.id===opts.must);if(mc&&mc.r!=='X'){const k=mc.r+mc.s;pool[k]=[opts.must].concat(pool[k].filter(x=>x!==opts.must))}else if(mc)jk.splice(jk.indexOf(opts.must),1),jk.unshift(opts.must)}
+  const byId={};cards.forEach(c=>byId[c.id]=c);
+  const ev=C.map(c=>{const cs=c.need.map(k=>({r:k[0],s:k[1]}));if(c.j)cs.push({r:'X'});const a=s40An(cs);return a?Object.assign(c,{pts:a.pts,n:cs.length}):null}).filter(Boolean)
+    .sort((a,b)=>b.pts-a.pts);
+  let best={score:-1,melds:[]},nodes=0;const used=new Set(),cur=[];
+  const keep=opts.keep==null?1:opts.keep;
+  const score=()=>{const pts=cur.reduce((a,m)=>a+m.pts,0),n=cur.reduce((a,m)=>a+m.ids.length,0);
+    if(cards.length-n<keep)return -1;
+    if(opts.must&&!cur.some(m=>m.ids.includes(opts.must)))return -1;
+    return opts.mode==='open'?pts*100+n:n*1000+pts};
+  const take=c=>{const ids=[];for(const k of c.need){const id=(pool[k]||[]).find(x=>!used.has(x)&&!ids.includes(x));if(id==null)return null;ids.push(id)}
+    if(c.j){const id=jk.find(x=>!used.has(x));if(id==null)return null;ids.push(id)}return ids};
+  (function dfs(i){
+    if(++nodes>40000)return;
+    const sc=score();if(sc>best.score)best={score:sc,melds:cur.map(m=>m.ids.slice()),pts:cur.reduce((a,m)=>a+m.pts,0)};
+    for(let k=i;k<ev.length;k++){const ids=take(ev[k]);if(!ids)continue;ids.forEach(x=>used.add(x));cur.push({ids,pts:ev[k].pts});dfs(k+1);cur.pop();ids.forEach(x=>used.delete(x))}
+  })(0);
+  best.melds=best.melds.map(ids=>ids.map(id=>byId[id]));
+  return best;
+}
+
+/* --- partita --- */
+function s40Deck(){const d=[];let id=0;for(let k=0;k<2;k++){for(const s of 'shdc')for(const r of S40R)d.push({id:++id,r,s});d.push({id:++id,r:'X',s:''},{id:++id,r:'X',s:''})}
+  for(let i=d.length-1;i>0;i--){const a=new Uint32Array(1);crypto.getRandomValues(a);const j=a[0]%(i+1);[d[i],d[j]]=[d[j],d[i]]}return d}
+function s40NewMatch(o){
+  const bots=S40BOTS.slice().sort(()=>Math.random()-.5).slice(0,o.bots);
+  G4={v:1,mode:o.mode,stake:o.stake,round:0,dealer:Math.floor(Math.random()*(o.bots+1)),sort:LS.get('s40sort','suit'),uid:0,
+    players:[{name:S.me?S.me.name:'Tu',emo:'',bot:false,score:0,out:false}].concat(bots.map(([n,e])=>({name:n,emo:e,bot:true,score:0,out:false}))),log:[]};
+  if(o.stake)bankSet(bank()-o.stake);
+  s40Deal();
+}
+function s40Deal(){
+  const g=G4;g.round++;const d=s40Deck();
+  g.players.forEach(p=>{p.hand=[];p.opened=false;p.got=null;p.last=0});
+  const live=g.players.map((p,i)=>i).filter(i=>!g.players[i].out);
+  do{g.dealer=(g.dealer+1)%g.players.length}while(g.players[g.dealer].out);
+  for(let k=0;k<13;k++)live.forEach(i=>g.players[i].hand.push(d.pop()));
+  g.pit=[d.pop()];g.stock=d;g.melds=[];g.stage=[];g.sel=[];g.fromPit=null;g.mustJ=null;g.drawn=null;g.phase='draw';g.res=null;g.log=[];g.acts=0;
+  g.turn=s40NextI(g.dealer);s40Save();
+}
+const s40NextI=i=>{const g=G4;let k=i;do{k=(k+1)%g.players.length}while(g.players[k].out);return k};
+function s40Say(t){G4.log=(G4.log||[]).concat([{t,at:Date.now()}]).slice(-6)}
+function s40DrawStock(){const g=G4;if(!g.stock.length){const top=g.pit.pop();g.stock=g.pit.sort(()=>Math.random()-.5);g.pit=[top];s40Say('Mazzo finito: si rimescolano gli scarti')}return g.stock.pop()}
+function s40Draw(i,fromPit){
+  const g=G4,p=g.players[i];let c;
+  if(fromPit){c=g.pit.pop();g.fromPit=c.id;s40Say(`${i===0?'Prendi':p.name+' prende'} ${s40Name(c)} dagli scarti`)}
+  else{c=s40DrawStock();g.fromPit=null;if(i)s40Say(`${p.name} pesca dal mazzo`)}
+  p.hand.push(c);g.drawn=c.id;g.phase='play';g.acts=0;return c;
+}
+function s40Place(i,cards){
+  const g=G4,p=g.players[i],ids=new Set(cards.map(c=>c.id));
+  p.hand=p.hand.filter(c=>!ids.has(c.id));
+  g.melds.push({id:++g.uid,owner:i,cards:s40Order(cards),at:Date.now()});g.acts++;
+}
+function s40CanAttach(m,add){const a=s40An(m.cards.concat(add));if(!a)return false;
+  /* una carta che prende il posto del jolly è uno scambio, non un attacco */
+  const ma=s40An(m.cards);if(add.length===1&&add[0].r!=='X'&&ma&&ma.rep.some(x=>x.r===add[0].r&&x.s===add[0].s))return false;
+  return true}
+function s40SwapOk(m,c){if(c.r==='X')return false;const a=s40An(m.cards);return !!(a&&a.rep.length&&m.cards.some(x=>x.r==='X')&&a.rep.some(x=>x.r===c.r&&x.s===c.s))}
+function s40End(w){
+  const g=G4;g.phase='roundEnd';
+  const rows=g.players.map((p,i)=>{if(p.out)return null;const pts=i===w?0:p.opened?p.hand.reduce((a,c)=>a+s40Val(c),0):100;p.last=pts;p.score+=pts;return {i,pts}}).filter(Boolean);
+  if(g.mode==='101')g.players.forEach(p=>{if(!p.out&&p.score>=101){p.out=true;p.outAt=g.round}});
+  const alive=g.players.filter(p=>!p.out);
+  let winner=null;
+  if(g.mode==='one')winner=w;
+  else if(alive.length<=1)winner=alive.length?g.players.indexOf(alive[0]):w;
+  else if(g.players[0].out){const b=alive.slice().sort((a,b)=>a.score-b.score)[0];winner=g.players.indexOf(b)}
+  g.res={w,rows,winner};
+  if(winner!=null){g.phase='matchEnd';g.res.pot=g.stake*g.players.length;if(winner===0&&g.stake)bankSet(bank()+g.res.pot);
+    const st=LS.get('s40stats',{n:0,w:0});st.n++;if(winner===0)st.w++;LS.set('s40stats',st)}
+  s40Save();
+  if(V&&V.name==='s40'){if(w===0||winner===0){SND.win&&SND.win();FX.confetti&&FX.confetti({n:winner===0?140:70,y:.5})}else SND.fold&&SND.fold()}
+}
+function s40Discard(i,c){
+  const g=G4,p=g.players[i];p.hand=p.hand.filter(x=>x.id!==c.id);g.pit.push(c);g.fromPit=null;g.mustJ=null;g.drawn=null;g.sel=[];
+  if(i)s40Say(`${p.name} scarta ${s40Name(c)}`);
+  SND.card&&SND.card();
+  if(!p.hand.length){s40Say(`${i===0?'Hai chiuso!':p.name+' chiude!'}`);return s40End(i)}
+  g.turn=s40NextI(i);g.phase='draw';s40Save();
+}
+
+/* --- il computer --- */
+function s40Keep(p,c,g){ /* quanto è utile tenere una carta */
+  if(c.r==='X')return 99;let k=0;const n=s40Rn(c.r);
+  p.hand.forEach(x=>{if(x.id===c.id||x.r==='X')return;
+    if(x.r===c.r&&x.s!==c.s)k+=5;
+    if(x.s===c.s){let d=Math.abs(s40Rn(x.r)-n);if(c.r==='A'||x.r==='A')d=Math.min(d,Math.abs((x.r==='A'?14:s40Rn(x.r))-(c.r==='A'?14:n)));if(d===1)k+=4;else if(d===2)k+=2}});
+  if(g.melds.some(m=>s40CanAttach(m,[c])))k+=3;
+  return k;
+}
+function s40BotTurn(){
+  const g=G4,i=g.turn,p=g.players[i];
+  if(g.phase==='draw'){
+    const top=g.pit[g.pit.length-1];let take=false;
+    if(top&&top.r!=='X'){
+      if(p.opened){const b=s40Best(p.hand.concat([top]),{must:top.id,keep:1});take=g.melds.some(m=>s40CanAttach(m,[top]))||(b.score>=0&&b.melds.length>0)}
+      else{const b=s40Best(p.hand.concat([top]),{mode:'open',must:top.id,keep:1});take=b.score>=0&&b.pts>=40}
+    }
+    s40Draw(i,take);return 'drew';
+  }
+  /* calare */
+  if(!p.opened){
+    const b=s40Best(p.hand,{mode:'open',must:g.fromPit,keep:1});
+    if(b.score>=0&&b.pts>=40){b.melds.forEach(m=>s40Place(i,m));p.opened=true;g.fromPit=null;s40Say(`${p.name} apre con ${b.pts} punti`);return 'opened'}
+    if(g.fromPit){/* non riesce: non dovrebbe succedere, rimette la carta */const c=p.hand.find(x=>x.id===g.fromPit);p.hand=p.hand.filter(x=>x!==c);g.pit.push(c);g.fromPit=null;s40DrawStockFor(i);return 'drew'}
+  }else{
+    const b=s40Best(p.hand,{keep:1});
+    if(b.melds.length){b.melds.forEach(m=>s40Place(i,m));s40Say(`${p.name} cala ${b.melds.length===1?'una combinazione':b.melds.length+' combinazioni'}`);return 'melded'}
+    /* prende il jolly dal tavolo se poi riesce a usarlo */
+    for(const c of p.hand)for(const m of g.melds){if(p.hand.length<3)break;if(s40SwapOk(m,c)){
+      const J=m.cards.find(x=>x.r==='X'),save={h:p.hand.slice(),mc:m.cards.slice()};
+      m.cards=s40Order(m.cards.filter(x=>x!==J).concat([c]));p.hand=p.hand.filter(x=>x!==c).concat([J]);
+      const ok=g.melds.find(mm=>mm!==m&&s40CanAttach(mm,[J]))||s40Best(p.hand,{keep:1}).melds.some(x=>x.includes(J));
+      if(ok){g.mustJ=J.id;s40Say(`${p.name} prende il jolly dal tavolo`);return 'swap'}
+      p.hand=save.h;m.cards=save.mc;
+    }}
+    if(g.mustJ){const J=p.hand.find(x=>x.id===g.mustJ);if(J){const m=g.melds.find(mm=>s40CanAttach(mm,[J]));if(m&&p.hand.length>1){m.cards=s40Order(m.cards.concat([J]));p.hand=p.hand.filter(x=>x!==J);g.mustJ=null;return 'att'}}}
+    for(const c of p.hand.slice().sort((a,b)=>s40Val(b)-s40Val(a))){if(p.hand.length<=1)break;
+      const m=g.melds.find(mm=>s40CanAttach(mm,[c]));if(m){m.cards=s40Order(m.cards.concat([c]));p.hand=p.hand.filter(x=>x!==c);m.at=Date.now();s40Say(`${p.name} attacca ${s40Name(c)}`);return 'att'}}
+  }
+  /* scartare */
+  const pool=p.hand.filter(c=>c.id!==g.fromPit&&(c.r!=='X'||p.hand.every(x=>x.r==='X')));
+  const nx=g.players[s40NextI(i)];
+  const c=pool.slice().sort((a,b)=>(s40Keep(p,a,g)*10-s40Val(a)+(nx.opened&&g.melds.some(m=>s40CanAttach(m,[a]))?30:0))-(s40Keep(p,b,g)*10-s40Val(b)+(nx.opened&&g.melds.some(m=>s40CanAttach(m,[b]))?30:0)))[0]||p.hand[0];
+  s40Discard(i,c);return 'disc';
+}
+function s40DrawStockFor(i){const g=G4;const c=s40DrawStock();g.players[i].hand.push(c);g.drawn=c.id}
+let s40T=null;
+function s40Run(){
+  clearTimeout(s40T);const g=G4;if(!g||!(V&&V.name==='s40'))return;
+  if(!['draw','play'].includes(g.phase)||!g.players[g.turn].bot)return;
+  s40T=setTimeout(()=>{if(!G4||!(V&&V.name==='s40'))return;if(!['draw','play'].includes(G4.phase)||!G4.players[G4.turn].bot)return;
+    try{const r=s40BotTurn();if(r!=='drew'&&r!=='disc')SND.chip&&SND.chip(1)}catch(e){console.warn('s40 bot',e);const p=G4.players[G4.turn];if(G4.phase==='draw')s40Draw(G4.turn,false);else s40Discard(G4.turn,p.hand[0])}
+    s40Save();render();s40Run()},g.phase==='draw'?750:900);
+}
+
+/* --- disegno --- */
+function s40Card(c,size,cls,attr){
+  if(!c)return cardHTML(null,size,cls);
+  if(c.r==='X')return `<span class="cd ${size} s40jk ${cls||''}" ${attr||''}><span class="cd-ix"><b>J</b><i>★</i></span><span class="cd-pip">🃏</span></span>`;
+  return cardHTML(c.r+c.s,size,cls).replace('<span class="cd ',`<span ${attr||''} class="cd `);
+}
+function s40Sorted(h){const g=G4,suitO='shdc';return h.slice().sort((a,b)=>{if(a.r==='X')return 1;if(b.r==='X')return -1;
+  if(g.sort==='rank')return s40Rn(a.r)-s40Rn(b.r)||suitO.indexOf(a.s)-suitO.indexOf(b.s);
+  return suitO.indexOf(a.s)-suitO.indexOf(b.s)||s40Rn(a.r)-s40Rn(b.r)})}
+function s40Hint(){
+  const g=G4,me=g.players[0],my=g.turn===0,sel=me.hand.filter(c=>g.sel.includes(c.id));
+  if(g.phase==='roundEnd'||g.phase==='matchEnd')return '';
+  if(!my)return `Tocca a <b>${esc(g.players[g.turn].name)}</b>…`;
+  if(g.phase==='draw')return me.opened?'Pesca dal mazzo o prendi l\'ultima carta scartata':'Pesca dal mazzo. Dagli scarti puoi prendere solo se la usi subito per aprire';
+  const st=g.stage.reduce((a,m)=>a+s40An(m).pts,0);
+  if(sel.length>=3){const a=s40An(sel);if(a)return `${a.type==='set'?(sel.length===4?'Poker':'Tris'):'Scala'} da <b>${a.pts} punti</b>: tocca «Cala»`;}
+  if(sel.length&&me.opened&&g.melds.some(m=>s40CanAttach(m,sel)||(sel.length===1&&s40SwapOk(m,sel[0]))))return 'Tocca una combinazione evidenziata sul tavolo per attaccare';
+  if(sel.length===1)return `Tocca «Scarta» per buttare ${esc(s40Name(sel[0]))} e finire il turno`;
+  if(sel.length>=1&&sel.length<3)return 'Una combinazione ha almeno 3 carte';
+  if(sel.length)return 'Queste carte non formano una combinazione';
+  if(!me.opened)return g.stage.length?`Apertura: <b>${st}</b> punti su 40${st>=40?' · tocca «Apri»':''}`:'Seleziona le carte di una combinazione. Per aprire servono 40 punti';
+  return 'Cala, attacca o scarta una carta per finire il turno';
+}
+function vS40(){
+  const g=G4;if(!g)return vS40Home();
+  const me=g.players[0],my=g.turn===0&&['draw','play'].includes(g.phase),now=Date.now();
+  const top=g.pit[g.pit.length-1],sel=me.hand.filter(c=>g.sel.includes(c.id));
+  const opp=g.players.map((p,i)=>i===0?'':`<div class="s40-op ${g.turn===i&&['draw','play'].includes(g.phase)?'act':''} ${p.out?'out':''}"><span class="s40-av">${p.emo}</span><b class="ell">${esc(p.name)}</b><span class="s40-oc">${p.out?'Fuori':`<i class="s40-fan">${'<i></i>'.repeat(Math.min(5,Math.ceil(p.hand.length/3)))}</i>${p.hand.length}`}</span><span class="s40-os ${p.opened?'on':''}">${p.opened?'Aperto':'Chiuso'} · ${p.score} pt</span></div>`).join('');
+  const canAtt=m=>my&&g.phase==='play'&&me.opened&&!g.stage.length&&sel.length&&(s40CanAttach(m,sel)||(sel.length===1&&s40SwapOk(m,sel[0])));
+  const melds=g.melds.map(m=>`<button class="s40-meld ${canAtt(m)?'can':''} ${now-(m.at||0)<1200?'new':''}" data-act="s40att" data-mid="${m.id}" aria-label="Combinazione di ${esc(g.players[m.owner].name)}"><span class="s40-mc">${m.cards.map(c=>s40Card(c,'m')).join('')}</span><small>${m.owner===0?'tua':esc(g.players[m.owner].emo)}</small></button>`).join('');
+  const stage=g.stage.length?`<div class="s40-stage"><div class="s40-sth"><b>Apertura</b><span class="num">${g.stage.reduce((a,m)=>a+s40An(m).pts,0)} / 40 punti</span></div><div class="s40-stm">${g.stage.map(m=>`<span class="s40-mc">${s40Order(m).map(c=>s40Card(c,'s')).join('')}</span>`).join('')}</div></div>`:'';
+  const hand=s40Sorted(me.hand).map(c=>s40Card(c,'m',(g.sel.includes(c.id)?'on ':'')+(c.id===g.drawn&&my?'nw ':''),`data-act="s40sel" data-id="${c.id}" role="button" aria-pressed="${g.sel.includes(c.id)}"`)).join('');
+  let ctl='';
+  if(g.phase==='roundEnd'||g.phase==='matchEnd'){
+    const R=g.res,W=g.players[R.w],fin=g.phase==='matchEnd',WM=fin?g.players[R.winner]:null;
+    ctl=`<div class="s40-res"><b class="s40-rt">${fin?(R.winner===0?'Hai vinto la partita!':esc(WM.name)+' vince la partita'):(R.w===0?'Hai chiuso la smazzata!':esc(W.name)+' chiude la smazzata')}</b>
+${fin&&g.stake?`<span class="mut sm">${R.winner===0?'+'+fchip(R.pot)+' fiches':'Posta persa: '+fchip(g.stake)+' fiches'}</span>`:''}
+<div class="s40-tab">${g.players.map((p,i)=>`<div class="${i===0?'me':''} ${p.out?'out':''}"><span>${p.emo||'🙂'} ${esc(i===0?'Tu':p.name)}</span><span class="num">${p.last?'+'+p.last:'0'}</span><b class="num">${p.score}${p.out?' · fuori':''}</b></div>`).join('')}</div>
+${g.mode==='101'&&!fin?'<span class="mut xs">A 101 punti si è fuori. Vince l\'ultimo che resta.</span>':''}
+<div class="bj-acts two"><button class="t3-go fold" data-act="s40quit">${fin?'Esci':'Abbandona'}</button><button class="t3-go raise" data-act="${fin?'s40again':'s40next'}">${fin?'Nuova partita':'Prossima smazzata'}</button></div></div>`;
+  }else if(my&&g.phase==='draw'){
+    ctl=`<div class="bj-acts two"><button class="t3-go call" data-act="s40stock">Pesca dal mazzo</button><button class="t3-go fold" data-act="s40pit" ${top?'':'disabled'}>Prendi lo scarto${top?`<small>${esc(s40Name(top))}</small>`:''}</button></div>`;
+  }else if(my){
+    const a=sel.length>=3?s40An(sel):null,st=g.stage.reduce((x,m)=>x+s40An(m).pts,0);
+    const left=me.hand.length-sel.length;
+    const b1=g.stage.length?`<button class="t3-go fold" data-act="s40unstage">Annulla</button>`:g.fromPit&&!me.opened&&g.acts===0?`<button class="t3-go fold" data-act="s40unpit">Rimetti lo scarto</button>`:'';
+    const b2=`<button class="t3-go call" data-act="s40meld" ${a&&left>=1?'':'disabled'}>Cala${a?`<small>${a.pts} punti</small>`:''}</button>`;
+    const b3=!me.opened&&g.stage.length?`<button class="t3-go raise" data-act="s40open" ${st>=40?'':'disabled'}>Apri<small>${st}/40</small></button>`:`<button class="t3-go raise" data-act="s40disc" ${sel.length===1?'':'disabled'}>Scarta${sel.length===1?`<small>${esc(s40Name(sel[0]))}</small>`:''}</button>`;
+    ctl=`<div class="bj-acts ${b1?'s40-acts':'two'}">${b1}${b2}${b3}</div>`;
+  }else ctl=`<div class="t3-wait wide"><span>Tocca a <b>${esc(g.players[g.turn].name)}</b>…</span></div>`;
+  const log=(g.log||[]).slice(-1)[0];
+  return `<div class="bj s40" id="s40root">
+<header class="t3-top"><button class="t3-ib" data-act="vtlobby" aria-label="Torna alla sala giochi">${ico('back',22)}</button>
+<div class="t3-tt"><b>Scala 40</b><span>Smazzata ${g.round} · ${g.mode==='101'?'a 101 punti':'una smazzata'}${g.stake?' · posta '+fchip(g.stake):''}</span></div>
+<button class="t3-ib" data-act="rules" data-g="scala40" aria-label="Regole della Scala 40">?</button><button class="t3-ib" data-act="s40sort" aria-label="Ordina le carte">${g.sort==='rank'?'7·7':'♠♥'}</button></header>
+<div class="s40-ops">${opp}</div>
+<div class="s40-tbl">
+<div class="s40-piles"><button class="s40-stock" data-act="s40stock" ${my&&g.phase==='draw'?'':'disabled'} aria-label="Mazzo, ${g.stock.length} carte">${cardHTML(null,'m')}<span class="num">${g.stock.length}</span></button>
+<button class="s40-pit" data-act="s40pit" ${my&&g.phase==='draw'&&top?'':'disabled'} aria-label="Scarti">${top?s40Card(top,'m'):'<span class="s40-empty"></span>'}<span>Scarti</span></button>
+<div class="s40-log">${log?esc(log.t):''}</div></div>
+<div class="s40-melds">${melds||'<p class="s40-none">Il tavolo è vuoto: la prima combinazione deve valere almeno 40 punti.</p>'}</div>
+</div>
+${stage}
+<div class="s40-hint">${s40Hint()}</div>
+<div class="s40-hand ${me.hand.length>13?'tight':''}">${hand}</div>
+<div class="s40-me"><span>${me.opened?'<b class="on">Hai aperto</b>':'Non hai ancora aperto'} · ${me.score} punti</span><span>${me.hand.length} carte</span></div>
+<div class="t3-ctl bj-ctl">${ctl}</div>
+</div>`;
+}
+function vS40Home(){V=Object.assign({},V,{name:'vlobby'});return view()}
+const _viewS40=view;
+view=function(){if(V&&V.name==='s40'&&S.me)return vS40();return _viewS40()};
+
+/* --- comandi --- */
+function s40Err(t){toast(t,'err');if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}
+function s40Me(){const g=G4;return g&&g.turn===0&&['draw','play'].includes(g.phase)}
+Object.assign(H,{
+  s40open0(){F.s40n=F.s40n||{bots:LS.get('s40bots',2),mode:LS.get('s40mode','101'),stake:LS.get('s40stake',100)};openSheet({type:'s40new'})},
+  s40set(d){F.s40n[d.k]=d.k==='mode'?d.v:+d.v;render()},
+  s40start(){const o=F.s40n;if(o.stake>bank()){s40Err('Fiches insufficienti per la posta');return}
+    LS.set('s40bots',o.bots);LS.set('s40mode',o.mode);LS.set('s40stake',o.stake);SH=null;s40NewMatch(o);go('s40');s40Run()},
+  s40resume(){go('s40');s40Run()},
+  s40sel(d){const g=G4;if(!g||!['draw','play'].includes(g.phase))return;const id=+d.id;g.sel=g.sel.includes(id)?g.sel.filter(x=>x!==id):g.sel.concat([id]);SND.check&&SND.check();render()},
+  s40sort(){const g=G4;g.sort=g.sort==='rank'?'suit':'rank';LS.set('s40sort',g.sort);s40Save();render()},
+  s40stock(){if(!s40Me()||G4.phase!=='draw')return;s40Draw(0,false);SND.card&&SND.card();s40Save();render()},
+  s40pit(){const g=G4;if(!s40Me()||g.phase!=='draw'||!g.pit.length)return;const top=g.pit[g.pit.length-1];
+    s40Draw(0,true);g.sel=[top.id];SND.card&&SND.card();if(!g.players[0].opened)toast('Usa questa carta per aprire in questo turno','ok');s40Save();render()},
+  s40unpit(){const g=G4,me=g.players[0];if(!s40Me()||!g.fromPit||g.acts)return;const c=me.hand.find(x=>x.id===g.fromPit);me.hand=me.hand.filter(x=>x!==c);g.pit.push(c);g.fromPit=null;g.phase='draw';g.sel=[];s40Save();render()},
+  s40meld(){const g=G4,me=g.players[0];if(!s40Me()||g.phase!=='play')return;const sel=me.hand.filter(c=>g.sel.includes(c.id));const a=s40An(sel);
+    if(!a){s40Err('Queste carte non formano una combinazione');return}
+    if(me.hand.length-sel.length<1){s40Err('Ti deve restare almeno una carta da scartare');return}
+    if(me.opened){s40Place(0,sel);if(g.mustJ&&sel.some(c=>c.id===g.mustJ))g.mustJ=null}
+    else{g.stage.push(sel);me.hand=me.hand.filter(c=>!g.sel.includes(c.id))}
+    g.sel=[];SND.chip&&SND.chip(1);s40Save();render()},
+  s40unstage(){const g=G4,me=g.players[0];g.stage.forEach(m=>me.hand.push(...m));g.stage=[];g.sel=[];s40Save();render()},
+  s40open(){const g=G4,me=g.players[0];if(!s40Me())return;const pts=g.stage.reduce((a,m)=>a+s40An(m).pts,0);
+    if(pts<40){s40Err('Servono almeno 40 punti per aprire');return}
+    if(g.fromPit&&!g.stage.some(m=>m.some(c=>c.id===g.fromPit))){s40Err('Lo scarto che hai preso va usato nell\'apertura');return}
+    if(me.hand.length<1){s40Err('Ti deve restare una carta da scartare');return}
+    g.stage.forEach(m=>{g.melds.push({id:++g.uid,owner:0,cards:s40Order(m),at:Date.now()})});g.stage=[];me.opened=true;g.fromPit=null;g.acts++;
+    s40Say(`Apri con ${pts} punti`);SND.win&&SND.win();s40Save();render()},
+  s40att(d){const g=G4,me=g.players[0];if(!s40Me()||g.phase!=='play')return;const m=g.melds.find(x=>x.id===+d.mid);if(!m)return;
+    const sel=me.hand.filter(c=>g.sel.includes(c.id));if(!sel.length){toast('Prima seleziona le carte da attaccare','ok');return}
+    if(!me.opened){s40Err('Puoi attaccare solo dopo aver aperto');return}
+    if(g.stage.length){s40Err('Prima conferma o annulla l\'apertura');return}
+    if(sel.length===1&&s40SwapOk(m,sel[0])){
+      const J=m.cards.find(x=>x.r==='X');m.cards=s40Order(m.cards.filter(x=>x!==J).concat(sel));me.hand=me.hand.filter(x=>x!==sel[0]).concat([J]);
+      g.mustJ=J.id;g.sel=[J.id];g.acts++;m.at=Date.now();toast('Hai preso il jolly: usalo in questo turno','ok');SND.chip&&SND.chip(2);s40Save();render();return}
+    if(!s40CanAttach(m,sel)){s40Err('Queste carte non si attaccano a questa combinazione');return}
+    if(me.hand.length-sel.length<1){s40Err('Ti deve restare almeno una carta da scartare');return}
+    m.cards=s40Order(m.cards.concat(sel));me.hand=me.hand.filter(c=>!g.sel.includes(c.id));if(g.mustJ&&sel.some(c=>c.id===g.mustJ))g.mustJ=null;
+    g.sel=[];g.acts++;m.at=Date.now();SND.chip&&SND.chip(1);s40Save();render()},
+  s40disc(){const g=G4,me=g.players[0];if(!s40Me()||g.phase!=='play')return;const sel=me.hand.filter(c=>g.sel.includes(c.id));
+    if(sel.length!==1){s40Err('Seleziona una sola carta da scartare');return}
+    if(g.stage.length){s40Err('Prima apri o annulla le combinazioni preparate');return}
+    if(g.fromPit&&!me.opened){s40Err('Lo scarto preso va usato per aprire: aprì o rimettilo');return}
+    if(sel[0].id===g.fromPit){s40Err('Non puoi scartare la carta appena presa dagli scarti');return}
+    if(g.mustJ&&me.hand.some(c=>c.id===g.mustJ)){s40Err('Il jolly preso dal tavolo va usato in questo turno');return}
+    s40Discard(0,sel[0]);render();s40Run()},
+  s40next(){if(!G4)return;s40Deal();render();s40Run()},
+  s40again(){const g=G4;F.s40n={bots:g.players.length-1,mode:g.mode,stake:g.stake};G4=null;s40Save();go('vlobby');H.s40open0()},
+  s40quit(){const g=G4;if(g&&g.phase!=='matchEnd'&&!armed.s40quit){armed.s40quit=1;toast(g.stake?'Tocca ancora: perdi la posta di '+fchip(g.stake)+' fiches':'Tocca ancora per abbandonare','ok');setTimeout(()=>{armed.s40quit=0},3000);return}
+    armed.s40quit=0;G4=null;s40Save();go('vlobby')}
+});
+/* il computer riparte quando si apre il tavolo */
+const _goS40=go;
+go=function(n){const r=_goS40.apply(this,arguments);if(n==='s40')setTimeout(s40Run,300);return r};
+
+/* --- finestra «Nuova partita» --- */
+function s40NewSheet(){
+  const o=F.s40n,b=bank(),opt=(k,v,l,dis)=>`<button class="${String(o[k])===String(v)?'on':''}" data-act="s40set" data-k="${k}" data-v="${v}" ${dis?'disabled':''}>${l}</button>`;
+  return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Scala 40 contro il computer"><div class="grab"></div><div class="sheet-body">
+<div class="row sp"><h2 style="font-size:22px">Scala 40</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+<div class="lbl in">Avversari</div><div class="seg">${opt('bots',1,'1')}${opt('bots',2,'2')}${opt('bots',3,'3')}</div>
+<div class="lbl in">Durata</div><div class="seg">${opt('mode','101','A 101 punti')}${opt('mode','one','Una smazzata')}</div>
+<p class="mut xs" style="margin:-2px 0 0">${o.mode==='101'?'Dopo ogni smazzata chi resta con carte in mano prende i loro punti (100 se non ha aperto). A 101 si è fuori: vince l\'ultimo che resta.':'Vince chi chiude per primo.'}</p>
+<div class="lbl in">Posta</div><div class="seg">${opt('stake',0,'Niente')}${opt('stake',100,'100',b<100)}${opt('stake',500,'500',b<500)}${opt('stake',1000,'1000',b<1000)}</div>
+<p class="mut xs" style="margin:-2px 0 0">${o.stake?`Ognuno mette ${fchip(o.stake)} fiches: chi vince la partita prende ${fchip(o.stake*(o.bots+1))}. Hai ${fchip(b)} fiches.`:'Si gioca solo per il gusto di vincere.'}</p>
+<button class="btn" data-act="s40start" ${o.stake>b?'disabled':''}>Distribuisci le carte</button>
+</div></div></div>`;
+}
+const _sheetS40=sheetHtml;
+sheetHtml=function(){if(SH&&SH.type==='s40new'&&F.s40n)return s40NewSheet();return _sheetS40()};
+
+/* --- le regole, nella guida «Impara a giocare» --- */
+const s40Ex=(codes)=>`<div class="gd-hand">${codes.map(k=>s40Card(k==='JK'?{r:'X'}:{r:k[0],s:k[1]},'m')).join('')}</div>`;
+function gdScala40(){return [
+  {t:'Lo scopo',h:()=>`<p>Si gioca con <b>due mazzi e quattro jolly</b>. Ognuno riceve <b>13 carte</b>.</p><p>Lo scopo è <b>liberarsi di tutte le carte</b> mettendole in tavola in combinazioni. Chi resta con carte in mano prende punti: a <b>101 punti</b> si è fuori.</p>${s40Ex(['7h','8h','9h','Ks','Kd','Kc'])}`},
+  {t:'Le combinazioni',h:()=>`<p><b>Tris o poker</b>: 3 o 4 carte dello stesso valore e di semi diversi.</p>${s40Ex(['9s','9h','9d'])}<p><b>Scala</b>: 3 o più carte dello stesso seme, in fila. L'asso va prima del 2 (A-2-3) o dopo il re (Q-K-A), mai in mezzo (K-A-2 non vale).</p>${s40Ex(['Ad','2d','3d','4d'])}`},
+  {t:'Il jolly',h:()=>`<p>Il jolly sostituisce una carta qualsiasi. Qui se ne usa <b>uno solo per combinazione</b>.</p>${s40Ex(['5c','JK','7c'])}<p>Dopo che hai aperto, se in tavola c'è un jolly e tu hai la carta che sostituisce, puoi <b>prenderlo</b>: metti la carta al suo posto e il jolly va in mano a te. Va usato <b>nello stesso turno</b>.</p>`},
+  {t:'Il turno',h:()=>`<p>1. <b>Peschi</b> una carta: dal mazzo, oppure l'ultima scartata.</p><p>2. Se vuoi, <b>cali</b> combinazioni o <b>attacchi</b> carte a quelle in tavola (tue o degli altri).</p><p>3. <b>Scarti</b> una carta: il turno passa.</p><p>Nell'app: tocca le carte per selezionarle, poi «Cala», «Scarta», oppure tocca una combinazione evidenziata sul tavolo per attaccare.</p>`},
+  {t:'L\'apertura a 40',h:()=>`<p>La prima volta che cali devi mettere giù combinazioni che valgono <b>almeno 40 punti</b>, tutte nello stesso turno. Prima di aprire non puoi attaccare.</p><p>Valori: asso 11 (1 nella scala A-2-3), figure 10, le altre quanto dicono. Il jolly vale la carta che sostituisce.</p>${s40Ex(['Js','Qs','Ks'])}<p class="mut sm">J-Q-K di picche = 30 punti: non basta. Aggiungi un tris di 4 (12 punti) e apri con 42.</p><p>Lo <b>scarto</b> si può prendere prima di aprire solo se lo usi subito per aprire.</p>`},
+  {t:'Chiudere e contare',h:()=>`<p>Chiudi quando <b>scarti l'ultima carta</b>: per questo devi tenerne sempre almeno una.</p><p>Gli altri contano le carte rimaste: asso 11, figure 10, jolly 25, le altre il loro valore. Chi <b>non ha aperto</b> prende <b>100 punti</b>.</p><p>A 101 punti si è fuori; vince l'ultimo che resta. Puoi anche giocare una sola smazzata: vince chi chiude.</p>`}
+]}
+GD_GAMES.scala40=['Scala 40',gdScala40];
+const _rulesS40=H.rules;
+H.rules=function(d){if(d&&d.g==='scala40'){if(SH&&SH.type==='rules'){SH.g='scala40';render();return}openSheet({type:'rules',g:'scala40'});return}return _rulesS40(d)};
 </script>
 
 
