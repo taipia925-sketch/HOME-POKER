@@ -1954,12 +1954,25 @@ body::after{opacity:1!important;background-image:url("data:image/svg+xml,%3Csvg 
 .pkb-bj{--glow:rgba(255,170,0,.45);background:radial-gradient(circle at 80% 45%,#FFE29A 0%,#E0A100 24%,#6E3B00 58%,#1E0E00 100%)}
 .pkb .pkt-cards{right:16px;top:22px}
 .sg-tabs .tab{position:relative}
+.s40-ops.many{flex-wrap:wrap}.s40-ops.many .s40-op{flex:1 1 30%}
+.s4-clk{font-style:normal;margin-left:auto;font-size:11px;padding:1px 6px;border-radius:8px;background:var(--gold,#E4B656);color:#1a1a1a}
+.s40 .s40-av .ava.s{width:24px;height:24px;font-size:10px}
+.s4-wait{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto}
+.s4-wt{display:flex;flex-direction:column;gap:2px;text-align:center}.s4-wt b{font-size:20px}.s4-wt span{color:var(--mut);font-size:13px}
+.s4-seats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;border-radius:26px;background:radial-gradient(70% 55% at 50% 40%,#2FB25A,#1A8C3F 55%,#0F6A2E 100%);box-shadow:0 0 0 6px #2B2C30,inset 0 0 30px rgba(0,0,0,.35)}
+.s4-seat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;background:rgba(0,0,0,.18);min-width:0;color:#fff}
+.s4-seat b{font-size:13px;max-width:100%}
+.s4-seat.free{opacity:.6;border:1.5px dashed rgba(255,255,255,.35);background:none}
+.s4-free{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.12)}
+.s4-sh{display:flex;flex-wrap:wrap;row-gap:3px;margin-top:3px;font-style:normal}.s4-sh .cd{flex:none;margin-right:-13px}
+.s40-tab .ell{display:flex;flex-direction:column;min-width:0}
+
 
 /* ---------- Scala 40 ---------- */
 .sg-tabs{grid-template-columns:repeat(4,1fr)}
 .sg-tabs .tab-ind{width:calc((100% - 24px)/4)}
 .sgi-scala{color:#FF6B6B}.tab.on .sgi-scala{color:#B0101C}
-.s40-resume{display:flex;align-items:center;gap:12px}
+.card.tap.s40-resume{display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left}
 .s40-go{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--on-acc);background:var(--gold-grad);border-radius:12px;padding:8px 12px;flex:none}
 .s40{background:radial-gradient(90% 55% at 50% 42%,#3A3B3E,#1C1D1F 70%,#141516)}
 .s40 .t3-ib{font-size:13px;font-weight:800}
@@ -8317,13 +8330,19 @@ vLobby=function(){
   let body='';
   if(t==='scala'){
     const g4=G4&&['draw','play','roundEnd'].includes(G4.phase)?G4:null;
+    const s4R=Object.values(S.s4.rooms).filter(x=>x.room&&!x.closed),s4My=s4R.filter(x=>s4Mine(x)>=0),s4Ot=s4R.filter(x=>s4Mine(x)<0);
     body=`${banner('scala')}${bankBar}
-${g4?`<div class="sg-h">Stai giocando</div><button class="card tap s40-resume" data-act="s40resume"><span class="grow"><b>Partita contro il computer</b><span class="mut sm" style="display:block">Smazzata ${g4.round} · hai ${g4.players[0].score} punti · ${g4.players.length-1} avversar${g4.players.length===2?'io':'i'}</span></span><span class="s40-go">${ico('play',16)} Riprendi</span></button>`:''}
-<div class="sg-h">${g4?'Nuova partita':'Inizia a giocare'}</div>
+${g4?`<div class="sg-h">Contro il computer</div><button class="card tap s40-resume" data-act="s40resume"><span class="grow"><b>Partita contro il computer</b><span class="mut sm" style="display:block">Smazzata ${g4.round} · hai ${g4.players[0].score} punti · ${g4.players.length-1} avversar${g4.players.length===2?'io':'i'}</span></span><span class="s40-go">${ico('play',16)} Riprendi</span></button>`:''}
+${s4My.length?`<div class="sg-h">Al tavolo con gli amici</div><div class="stack" style="gap:10px">${s4My.map(st=>{const [stt]=s4Status(st);return `<button class="card tap s40-resume" data-act="s4go" data-rid="${esc(st.room.id)}"><span class="grow"><b class="ell" style="display:block">${esc(st.room.name)}</b><span class="mut sm" style="display:block">${esc(stt)}</span>${stackAva(st.seats.filter(Boolean).map(x=>x.name),6)}</span><span class="s40-go">${ico('play',16)} ${st.phase==='wait'?'Entra':'Torna'}</span></button>`}).join('')}</div>`:''}
+<div class="sg-h">${g4||s4My.length?'Nuova partita':'Inizia a giocare'}</div>
 <div class="sg-acts">
+<button class="sg-act friends" data-act="s4new0"><span class="sg-act-ic">${ico('uplus',26)}</span><b>Con gli amici</b><span>Crea un tavolo e invitali</span></button>
 <button class="sg-act bots" data-act="s40open0"><span class="sg-act-ic">🤖</span><b>Contro il computer</b><span>Da 1 a 3 avversari</span></button>
-<button class="sg-act friends" data-act="rules" data-g="scala40"><span class="sg-act-ic">${ico('list',24)}</span><b>Impara a giocare</b><span>Le regole in 6 passi</span></button>
 </div>
+<div class="sg-h">Tavoli degli amici${s4Ot.length?' · '+s4Ot.length:''}</div>
+${s4Ot.length?`<div class="stack" style="gap:10px">${s4Ot.map(st=>{const [stt,cls]=s4Status(st),sat=st.seats.filter(Boolean),ms=st.room.maxSeats||4,can=(st.phase==='wait'||st.phase==='matchEnd')&&sat.length<ms,rid=esc(st.room.id);
+return `<div class="sg-room"><button class="sg-room-main" data-act="s4go" data-rid="${rid}"><span class="grow"><b class="ell">${esc(st.room.name)}</b><span class="sg-room-meta">Scala 40 · ${st.cfg.mode==='101'?'a 101 punti':'una smazzata'} · ${sat.length}/${ms} seduti</span>${sat.length?`<span class="sg-room-ppl">${stackAva(sat.map(x=>x.name),6)}</span>`:''}</span></button>
+<div class="sg-room-foot"><span class="vl-st ${cls}"><i></i>${esc(stt)}</span><button class="vl-go ${can?'gold':'ghost'}" data-act="${can?'s4sit':'s4go'}" data-rid="${rid}">${can?'Siediti':'Guarda'}</button></div></div>`}).join('')}</div>`:`<p class="sg-empty">${S.vt.roomsLoaded?'Nessun tavolo di Scala 40 aperto in questo momento. Creane uno con <b>Con gli amici</b>: gli altri ricevono l\'invito sul telefono.':'Carico i tavoli…'}</p>`}
 <div class="sg-h">Come si gioca</div>${how('scala')}
 <button class="sg-rules" data-act="rules" data-g="scala40">${ico('list',17)} Impara a giocare a Scala 40</button>`;
   }else if(t==='bj'){
@@ -10074,7 +10093,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1797876165916';
+const APP_VERSION='1797876935607';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -10913,6 +10932,276 @@ function gdScala40(){return [
 GD_GAMES.scala40=['Scala 40',gdScala40];
 const _rulesS40=H.rules;
 H.rules=function(d){if(d&&d.g==='scala40'){if(SH&&SH.type==='rules'){SH.g='scala40';render();return}openSheet({type:'rules',g:'scala40'});return}return _rulesS40(d)};
+
+/* =====================================================================
+   SCALA 40 ONLINE con gli amici. Il mazziere è la funzione hpl-scala:
+   le carte in mano restano sul server, ognuno riceve solo le sue.
+   I tavoli stanno insieme a quelli del poker (hpl_vr) con game:'scala40'.
+   ===================================================================== */
+S.s4={rooms:{},rid:null,st:null,cards:null,drawn:null,hv:-1,busy:false,want:null,off:0};
+F.s4={sel:[],stage:[]};
+const S4ERR={not_your_turn:'Non è il tuo turno',bad_phase:'Mossa non valida in questo momento',bad_cards:'Le carte non tornano: aggiorno il tavolo',bad_meld:'Queste carte non formano una combinazione',need_40:'Servono almeno 40 punti per aprire',keep_one:'Ti deve restare almeno una carta da scartare',pit_unused:'Lo scarto preso va usato per aprire: apri o rimettilo',pit_back:'Non puoi scartare la carta appena presa dagli scarti',must_joker:'Il jolly preso dal tavolo va usato in questo turno',no_joker_disc:'Il jolly non si scarta',no_attach:'Queste carte non si attaccano a questa combinazione',no_meld:'Quella combinazione non c\'è più',empty_pit:'Non ci sono scarti',need_players:'Servono almeno 2 giocatori seduti',table_full:'Il tavolo è pieno',started:'La partita è già iniziata: potrai sederti alla fine',room_closed:'Questo tavolo è chiuso',room_gone:'Questo tavolo non esiste più',too_many_rooms:'Ci sono già troppi tavoli aperti: chiudetene qualcuno',not_seated:'Prima siediti al tavolo',not_member:'Non fai parte di questo tavolo',no_player:'Il tuo profilo non è collegato a un giocatore del tavolo',busy:'Il tavolo è occupato, riprova',not_playing:'La smazzata è finita',not_manager:'Solo un gestore può chiudere il tavolo'};
+const s4Now=()=>Date.now()+(S.s4.off||0);
+const s4Play=st=>!!st&&(st.phase==='draw'||st.phase==='play');
+function s4Mine(st){const a=myAcct();return st&&a?st.seats.findIndex(x=>x&&x.acct===a):-1}
+const s4Left=st=>Math.max(0,Math.ceil((((st&&st.deadline)||0)-s4Now())/1000));
+function s4Status(st){const sat=st.seats.filter(Boolean),ms=st.room.maxSeats||4;
+  if(st.phase==='wait')return ['In attesa · '+sat.length+'/'+ms,'wait'];
+  if(s4Play(st)){const t=st.seats[st.turn];return ['Smazzata '+st.round+(t?' · tocca a '+t.name.split(' ')[0]:''),'live']}
+  if(st.phase==='roundEnd')return ['Fine smazzata '+st.round,'live'];
+  return ['Partita finita','wait']}
+function s4Sorted(h){const so='shdc',m=LS.get('s40sort','suit');return h.slice().sort((a,b)=>{if(a.r==='X')return 1;if(b.r==='X')return -1;
+  if(m==='rank')return s40Rn(a.r)-s40Rn(b.r)||so.indexOf(a.s)-so.indexOf(b.s);return so.indexOf(a.s)-so.indexOf(b.s)||s40Rn(a.r)-s40Rn(b.r)})}
+function s4Hand(){const st=new Set([].concat(...F.s4.stage));return (S.s4.cards||[]).filter(c=>!st.has(c.id))}
+function s4Ids(ids){const c=S.s4.cards||[];return ids.map(id=>c.find(x=>x.id===id)).filter(Boolean)}
+
+/* --- dati --- */
+function s4Apply(st){
+  if(!st||!st.room||!st.room.id)return;const rid=st.room.id,cur=S.s4.rooms[rid];
+  if(cur&&(st.v||0)<(cur.v||0))return;
+  S.s4.rooms[rid]=st;
+  if(S.s4.want===rid){S.s4.want=null;s4Open(rid);return}
+  if(rid===S.s4.rid){const prev=S.s4.st;S.s4.st=st;s4Changed(prev,st);if(V.name==='s4o')render()}
+  else if(V.name==='vlobby'&&!S.vt.batch)render();
+}
+function s4Changed(prev,st){
+  const i=s4Mine(st),me=i>=0?st.seats[i]:null;
+  if(me&&!me.out&&me.hv!==S.s4.hv)s4Fetch();
+  const myPlay=me&&st.phase==='play'&&st.turn===i;
+  if(!myPlay)F.s4.stage=[];
+  if(prev&&(prev.round!==st.round||prev.turn!==st.turn))F.s4.sel=[];
+  if(!prev)return;
+  if(me&&!me.out&&s4Play(st)&&st.turn===i&&!(s4Play(prev)&&prev.turn===i))vtPing();
+  if(st.phase==='roundEnd'&&prev.phase!=='roundEnd'||st.phase==='matchEnd'&&prev.phase!=='matchEnd'){
+    const R=st.res||{},won=st.phase==='matchEnd'?R.winner===i:R.w===i;
+    if(i>=0&&won){SND.win&&SND.win();FX.confetti&&FX.confetti({n:st.phase==='matchEnd'?140:70,y:.5})}else SND.fold&&SND.fold();
+  }
+}
+function s4Gone(rid){
+  delete S.s4.rooms[rid];
+  if(rid===S.s4.rid){S.s4.rid=null;S.s4.st=null;S.s4.cards=null;if(V.name==='s4o'){toast('Il tavolo di Scala 40 è stato chiuso','ok');F.sala='scala';go('vlobby')}}
+  else if(V.name==='vlobby')render();
+}
+async function s4Call(action,extra,quiet){
+  if(!S.table||!BASE)return null;
+  const rid=(extra&&extra.room_id)||S.s4.rid;
+  let r;
+  try{r=await BASE.fn('hpl-scala',Object.assign({table_id:S.table.id,room_id:rid,action},extra||{}))}
+  catch(e){r={error:/not found|404|Failed to send|FunctionsFetchError|FunctionsHttpError|non-2xx/i.test(String(e&&(e.name+' '+e.message)))?'Il mazziere della Scala 40 non risponde: controlla la connessione e riprova':String(e&&e.message||e)}}
+  if(!r)return null;
+  if(r.now)S.s4.off=r.now-Date.now();
+  if(r.deleted||r.gone){s4Gone(rid);return r.error?null:r}
+  if(r.state&&r.state.room){
+    if(r.state.room.id===S.s4.rid&&'cards' in r){S.s4.cards=r.cards;S.s4.drawn=r.drawn;const i=s4Mine(r.state);S.s4.hv=i>=0?r.state.seats[i].hv:-1;
+      const have=new Set((r.cards||[]).map(c=>c.id));F.s4.sel=F.s4.sel.filter(x=>have.has(x));F.s4.stage=F.s4.stage.filter(m=>m.every(x=>have.has(x)))}
+    s4Apply(r.state);
+  }
+  if(r.error){if(!quiet)s40Err(S4ERR[r.error]||r.error);if(r.error==='bad_cards')s4Fetch();if(V.name==='s4o')render();return null}
+  return r;
+}
+function s4Fetch(){if(S.s4.fetching)return;S.s4.fetching=true;s4Call('state',{},true).finally(()=>{S.s4.fetching=false})}
+function s4Open(rid){
+  S.s4.rid=rid;S.s4.st=S.s4.rooms[rid]||null;S.s4.cards=null;S.s4.drawn=null;S.s4.hv=-1;F.s4={sel:[],stage:[]};
+  go('s4o');vtSubscribe();s4Call('state',{},true);
+}
+async function s4Act(move){
+  if(S.s4.busy)return null;S.s4.busy=true;render();
+  const r=await s4Call('act',{move});S.s4.busy=false;render();return r;
+}
+/* i tavoli della Scala passano dagli stessi canali di quelli del poker */
+const _vtApplyS4=vtApply;
+vtApply=function(st){if(st&&st.game==='scala40'){s4Apply(st);return}return _vtApplyS4(st)};
+const _vtGoneS4=vtRoomGone;
+vtRoomGone=function(rid){if(S.s4.rooms[rid]||String(rid).slice(0,2)==='s4'){s4Gone(rid);return}return _vtGoneS4(rid)};
+/* il link dell'invito apre direttamente il tavolo */
+const _govtS4=H.govt;
+H.govt=function(d){if(d&&d.rid&&String(d.rid).slice(0,2)==='s4'){F.sala='scala';try{LS.set('salatab','scala')}catch(e){}if(S.s4.rooms[d.rid]){s4Open(d.rid);return}S.s4.want=d.rid;go('vlobby');vtSubscribe();vtLoad();return}return _govtS4.apply(this,arguments)};
+/* aggiornamenti: orologio, mosse scadute, controllo periodico */
+setInterval(()=>{
+  if(!V||V.name!=='s4o'||!S.s4.rid)return;
+  if(!S.vt.ch)vtSubscribe();
+  const st=S.s4.st,now=Date.now();
+  document.querySelectorAll('[data-s4clk]').forEach(e=>{e.textContent=st?s4Left(st):''});
+  document.querySelectorAll('[data-s4nx]').forEach(e=>{e.textContent=st?Math.max(0,Math.ceil(((st.nextAt||0)-s4Now())/1000)):''});
+  if(now-(S.s4.lpoll||0)>(S.vt.rtOk?12000:3000)){S.s4.lpoll=now;s4Call('state',{},true)}
+  if(!st||s4Mine(st)<0)return;
+  const due=(s4Play(st)&&st.deadline&&s4Now()>st.deadline+800)||(st.phase==='roundEnd'&&st.nextAt&&s4Now()>st.nextAt+500);
+  if(due&&now-(S.s4.lt||0)>2500){S.s4.lt=now;s4Call('tick',{},true)}
+},1000);
+
+/* --- disegno --- */
+function s4Hint(st,i){
+  const me=st.seats[i],my=st.turn===i,sel=s4Ids(F.s4.sel);
+  if(!my){const t=st.seats[st.turn];return t?`Tocca a <b>${esc(t.name)}</b>…`:''}
+  if(st.phase==='draw')return me.opened?'Pesca dal mazzo o prendi l\'ultima carta scartata':'Pesca dal mazzo. Dagli scarti puoi prendere solo se la usi subito per aprire';
+  const stp=F.s4.stage.reduce((a,m)=>a+((s40An(s4Ids(m))||{}).pts||0),0);
+  if(sel.length>=3){const a=s40An(sel);if(a)return `${a.type==='set'?(sel.length===4?'Poker':'Tris'):'Scala'} da <b>${a.pts} punti</b>: tocca «Cala»`}
+  if(sel.length&&me.opened&&st.melds.some(m=>s40CanAttach(m,sel)||(sel.length===1&&s40SwapOk(m,sel[0]))))return 'Tocca una combinazione evidenziata sul tavolo per attaccare';
+  if(sel.length===1)return `Tocca «Scarta» per buttare ${esc(s40Name(sel[0]))} e finire il turno`;
+  if(sel.length>=1&&sel.length<3)return 'Una combinazione ha almeno 3 carte';
+  if(sel.length)return 'Queste carte non formano una combinazione';
+  if(!me.opened)return F.s4.stage.length?`Apertura: <b>${stp}</b> punti su 40${stp>=40?' · tocca «Apri»':''}`:'Seleziona le carte di una combinazione. Per aprire servono 40 punti';
+  return 'Cala, attacca o scarta una carta per finire il turno';
+}
+function s4Head(st,sub){
+  return `<header class="t3-top"><button class="t3-ib" data-act="s4back" aria-label="Torna alla sala giochi">${ico('back',22)}</button>
+<div class="t3-tt"><b class="ell">${esc(st?st.room.name:'Scala 40')}</b><span>${sub}</span></div>
+<button class="t3-ib" data-act="rules" data-g="scala40" aria-label="Regole della Scala 40">?</button><button class="t3-ib" data-act="s4menu" aria-label="Altre opzioni">${ico('dots',20)}</button></header>`;
+}
+function vS4o(){
+  const st=S.s4.st,acct=myAcct();
+  if(!st)return `<div class="bj s40">${s4Head(null,'Carico il tavolo…')}<div class="s40-tbl"><p class="s40-none">Mi collego al tavolo…</p></div></div>`;
+  const i=s4Mine(st),me=i>=0?st.seats[i]:null,ms=st.room.maxSeats||4,cfgTx=(st.cfg.mode==='101'?'a 101 punti':'una smazzata')+' · '+(st.cfg.turnSec>=120?st.cfg.turnSec/60+' min':st.cfg.turnSec+' s')+' a turno';
+  if(st.phase==='wait'){
+    const sat=st.seats.filter(Boolean);
+    const slots=Array.from({length:ms},(_,k)=>st.seats[k]).map(s=>s?`<div class="s4-seat">${ava(s.name)}<b class="ell">${esc(s.acct===acct?'Tu':s.name)}</b></div>`:`<div class="s4-seat free"><span class="s4-free">+</span><b>Libero</b></div>`).join('');
+    return `<div class="bj s40">${s4Head(st,'Scala 40 con gli amici')}
+<div class="s4-wait"><div class="s4-wt"><b>${sat.length<2?'Aspettiamo gli altri':'Si può cominciare'}</b><span>${sat.length} sedut${sat.length===1?'o':'i'} su ${ms} · ${cfgTx}</span></div>
+<div class="s4-seats">${slots}</div>
+<button class="btn ghost" data-act="s4inv">${ico('uplus',18)} Invita gli amici</button>
+${me?`<button class="btn" data-act="s4start" ${sat.length>=2&&!S.s4.busy?'':'disabled'}>${sat.length>=2?'Distribuisci le carte':'Serve almeno un altro giocatore'}</button>
+<p class="mut xs" style="text-align:center;margin:0">Chi si siede riceve 13 carte. Può cominciare chiunque sia seduto.</p>`
+:`<button class="btn" data-act="s4sit" ${sat.length<ms?'':'disabled'}>${sat.length<ms?'Siediti al tavolo':'Il tavolo è pieno'}</button>`}
+</div></div>`;
+  }
+  const play=s4Play(st),my=!!(me&&!me.out&&play&&st.turn===i),now=s4Now();
+  const hand=me&&!me.out?s4Hand():[],sel=s4Ids(F.s4.sel),top=st.pitTop;
+  const order=[],n=st.seats.length;for(let k=1;k<=n;k++){const j=((i<0?n-1:i)+k)%n;if(j!==i&&st.seats[j])order.push(j)}
+  const opp=order.map(j=>{const p=st.seats[j],act=play&&st.turn===j;return `<div class="s40-op ${act?'act':''} ${p.out?'out':''}"><span class="s40-av">${ava(p.name,'s')}</span><b class="ell">${esc(p.name.split(' ')[0])}</b><span class="s40-oc">${p.out?(p.left?'Uscito':'Fuori'):`<i class="s40-fan">${'<i></i>'.repeat(Math.min(5,Math.ceil((p.n||0)/3)))}</i>${p.n||0}`}${act?`<em class="s4-clk" data-s4clk>${s4Left(st)}</em>`:''}</span><span class="s40-os ${p.opened?'on':''}">${p.away?'Assente':p.opened?'Aperto':'Chiuso'} · ${p.score} pt</span></div>`}).join('');
+  const canAtt=m=>my&&st.phase==='play'&&me.opened&&!F.s4.stage.length&&sel.length&&(s40CanAttach(m,sel)||(sel.length===1&&s40SwapOk(m,sel[0])));
+  const who=o=>o===i?'tua':esc((st.seats[o]?st.seats[o].name:'?').slice(0,1).toUpperCase());
+  const melds=st.melds.map(m=>`<button class="s40-meld ${canAtt(m)?'can':''} ${now-(m.at||0)<1500?'new':''}" data-act="s4att" data-mid="${m.id}" aria-label="Combinazione di ${esc(st.seats[m.owner]?st.seats[m.owner].name:'')}"><span class="s40-mc">${m.cards.map(c=>s40Card(c,'m')).join('')}</span><small>${who(m.owner)}</small></button>`).join('');
+  const stp=F.s4.stage.reduce((a,m)=>a+((s40An(s4Ids(m))||{}).pts||0),0);
+  const stage=F.s4.stage.length?`<div class="s40-stage"><div class="s40-sth"><b>Apertura</b><span class="num">${stp} / 40 punti</span></div><div class="s40-stm">${F.s4.stage.map(m=>`<span class="s40-mc">${s40Order(s4Ids(m)).map(c=>s40Card(c,'s')).join('')}</span>`).join('')}</div></div>`:'';
+  const handH=s4Sorted(hand).map(c=>s40Card(c,'m',(F.s4.sel.includes(c.id)?'on ':'')+(c.id===S.s4.drawn&&my?'nw ':''),`data-act="s4sel" data-id="${c.id}" role="button" aria-pressed="${F.s4.sel.includes(c.id)}"`)).join('');
+  let ctl='';
+  if(st.phase==='roundEnd'||st.phase==='matchEnd'){
+    const R=st.res||{},fin=st.phase==='matchEnd',W=st.seats[R.w],WM=fin&&R.winner!=null?st.seats[R.winner]:null;
+    const title=fin?(R.winner===i?'Hai vinto la partita!':(WM?esc(WM.name)+' vince la partita':'Partita finita')):(R.w===i?'Hai chiuso la smazzata!':esc(W?W.name:'')+' chiude la smazzata');
+    const rows=st.seats.map((p,k)=>p?`<div class="${k===i?'me':''} ${p.out?'out':''}"><span class="ell">${esc(k===i?'Tu':p.name)}${R.shown&&R.shown[k]&&!fin?`<i class="s4-sh">${R.shown[k].map(c=>s40Card(c,'s')).join('')}</i>`:''}</span><span class="num">${p.last?'+'+p.last:'0'}</span><b class="num">${p.score}${p.out?' · '+(p.left?'uscito':'fuori'):''}</b></div>`:'').join('');
+    const btns=fin?(me?`<div class="bj-acts two"><button class="t3-go fold" data-act="s4leave">${armed.s4leave?'Tocca ancora':'Alzati'}</button><button class="t3-go raise" data-act="s4start" ${st.seats.filter(Boolean).length>=2&&!S.s4.busy?'':'disabled'}>Rivincita</button></div>`:`<div class="bj-acts two"><button class="t3-go fold" data-act="s4back">Esci</button><button class="t3-go raise" data-act="s4sit">Siediti</button></div>`)
+      :(me&&!me.out?`<div class="bj-acts"><button class="t3-go raise" data-act="s4next" ${S.s4.busy?'disabled':''}>Prossima smazzata<small>parte da sola fra <span data-s4nx>${Math.max(0,Math.ceil(((st.nextAt||0)-now)/1000))}</span> s</small></button></div>`:`<span class="mut xs">La prossima smazzata parte fra <span data-s4nx>${Math.max(0,Math.ceil(((st.nextAt||0)-now)/1000))}</span> s</span>`);
+    ctl=`<div class="s40-res"><b class="s40-rt">${title}</b><div class="s40-tab">${rows}</div>${st.cfg.mode==='101'&&!fin?'<span class="mut xs">A 101 punti si è fuori. Vince l\'ultimo che resta.</span>':''}${btns}</div>`;
+  }else if(!me||me.out){
+    const t=st.seats[st.turn];ctl=`<div class="t3-wait wide"><span>${me?'Sei fuori: guardi la partita':'Stai guardando'} · tocca a <b>${esc(t?t.name:'')}</b></span></div>`;
+  }else if(my&&st.phase==='draw'){
+    ctl=`<div class="bj-acts two"><button class="t3-go call" data-act="s4draw" data-f="stock" ${S.s4.busy?'disabled':''}>Pesca dal mazzo</button><button class="t3-go fold" data-act="s4draw" data-f="pit" ${top&&!S.s4.busy?'':'disabled'}>Prendi lo scarto${top?`<small>${esc(s40Name(top))}</small>`:''}</button></div>`;
+  }else if(my){
+    const a=sel.length>=3?s40An(sel):null,left=hand.length-sel.length,bz=S.s4.busy?'disabled':'';
+    const b1=F.s4.stage.length?`<button class="t3-go fold" data-act="s4unstage">Annulla</button>`:st.fromPit&&!me.opened&&!st.acts?`<button class="t3-go fold" data-act="s4unpit" ${bz}>Rimetti lo scarto</button>`:'';
+    const b2=`<button class="t3-go call" data-act="s4meld" ${a&&left>=1&&!S.s4.busy?'':'disabled'}>Cala${a?`<small>${a.pts} punti</small>`:''}</button>`;
+    const b3=!me.opened&&F.s4.stage.length?`<button class="t3-go raise" data-act="s4open" ${stp>=40&&!S.s4.busy?'':'disabled'}>Apri<small>${stp}/40</small></button>`:`<button class="t3-go raise" data-act="s4disc" ${sel.length===1&&!S.s4.busy?'':'disabled'}>Scarta${sel.length===1?`<small>${esc(s40Name(sel[0]))}</small>`:''}</button>`;
+    ctl=`<div class="bj-acts ${b1?'s40-acts':'two'}">${b1}${b2}${b3}</div>`;
+  }else{const t=st.seats[st.turn];ctl=`<div class="t3-wait wide"><span>Tocca a <b>${esc(t?t.name:'')}</b>…</span></div>`}
+  const log=(st.log||[]).slice(-1)[0];
+  return `<div class="bj s40 s4o" id="s4root">
+${s4Head(st,'Smazzata '+st.round+' · '+(st.cfg.mode==='101'?'a 101 punti':'una smazzata'))}
+<div class="s40-ops ${order.length>3?'many':''}">${opp}</div>
+<div class="s40-tbl">
+<div class="s40-piles"><button class="s40-stock" data-act="s4draw" data-f="stock" ${my&&st.phase==='draw'?'':'disabled'} aria-label="Mazzo, ${st.stockN} carte">${cardHTML(null,'m')}<span class="num">${st.stockN}</span></button>
+<button class="s40-pit" data-act="s4draw" data-f="pit" ${my&&st.phase==='draw'&&top?'':'disabled'} aria-label="Scarti">${top?s40Card(top,'m'):'<span class="s40-empty"></span>'}<span>Scarti</span></button>
+<div class="s40-log">${log?esc(log.t):''}</div></div>
+<div class="s40-melds">${melds||'<p class="s40-none">Il tavolo è vuoto: la prima combinazione deve valere almeno 40 punti.</p>'}</div>
+</div>
+${stage}
+${me&&!me.out&&play?`<div class="s40-hint">${s4Hint(st,i)}</div>`:''}
+${me&&!me.out?`<div class="s40-hand ${hand.length>13?'tight':''}">${handH}</div>
+<div class="s40-me"><span>${me.opened?'<b class="on">Hai aperto</b>':'Non hai ancora aperto'} · ${me.score} punti</span><span>${my?`⏱ <b data-s4clk>${s4Left(st)}</b> s · `:''}${hand.length} carte</span></div>`:''}
+<div class="t3-ctl bj-ctl">${ctl}</div>
+</div>`;
+}
+const _viewS4=view;
+view=function(){if(V&&V.name==='s4o'&&S.me)return vS4o();return _viewS4()};
+
+/* --- comandi --- */
+function s4MyTurn(){const st=S.s4.st,i=s4Mine(st);return i>=0&&s4Play(st)&&st.turn===i&&!st.seats[i].out}
+Object.assign(H,{
+  s4back(){F.sala='scala';go('vlobby');vtSubscribe();vtLoad()},
+  async s4sit(d){const rid=(d&&d.rid)||S.s4.rid;if(!rid)return;if(rid!==S.s4.rid)s4Open(rid);S.s4.busy=true;render();const r=await s4Call('sit',{room_id:rid});S.s4.busy=false;if(r)toast('Sei seduto al tavolo','ok');render()},
+  async s4start(){S.s4.busy=true;render();const r=await s4Call('start');S.s4.busy=false;render();if(r)SND.card&&SND.card()},
+  s4next(){s4Call('next')},
+  s4leave(){if(!arm('s4leave'))return;SH=null;const st=S.s4.st,playing=st&&(s4Play(st)||st.phase==='roundEnd');
+    s4Call('leave').then(r=>{if(r){toast(playing?'Ti sei alzato: per questa partita sei fuori':'Ti sei alzato dal tavolo','ok');S.s4.rid=null;S.s4.st=null;F.sala='scala';go('vlobby');vtLoad()}})},
+  s4sel(d){if(!s4MyTurn())return;const id=+d.id;F.s4.sel=F.s4.sel.includes(id)?F.s4.sel.filter(x=>x!==id):F.s4.sel.concat([id]);SND.check&&SND.check();render()},
+  s4sort(){LS.set('s40sort',LS.get('s40sort','suit')==='rank'?'suit':'rank');SH=null;render()},
+  async s4draw(d){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='draw')return;const f=d.f==='pit'?'pit':'stock';if(f==='pit'&&!st.pitTop)return;
+    const r=await s4Act({t:'draw',from:f});if(!r)return;SND.card&&SND.card();
+    if(f==='pit'){const s=S.s4.st;if(s.fromPit)F.s4.sel=[s.fromPit];const me=s.seats[s4Mine(s)];if(me&&!me.opened)toast('Usa questa carta per aprire in questo turno','ok');render()}},
+  s4unpit(){if(!s4MyTurn())return;F.s4.sel=[];F.s4.stage=[];s4Act({t:'unpit'})},
+  async s4meld(){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='play')return;const sel=s4Ids(F.s4.sel),a=s40An(sel),me=st.seats[s4Mine(st)];
+    if(!a){s40Err('Queste carte non formano una combinazione');return}
+    if(s4Hand().length-sel.length<1){s40Err('Ti deve restare almeno una carta da scartare');return}
+    if(me.opened){const r=await s4Act({t:'meld',ids:F.s4.sel.slice()});if(r){F.s4.sel=[];SND.chip&&SND.chip(1);render()}}
+    else{F.s4.stage.push(F.s4.sel.slice());F.s4.sel=[];SND.chip&&SND.chip(1);render()}},
+  s4unstage(){F.s4.stage=[];F.s4.sel=[];render()},
+  async s4open(){const st=S.s4.st;if(!s4MyTurn())return;const pts=F.s4.stage.reduce((a,m)=>a+((s40An(s4Ids(m))||{}).pts||0),0);
+    if(pts<40){s40Err('Servono almeno 40 punti per aprire');return}
+    if(st.fromPit&&!F.s4.stage.some(m=>m.includes(st.fromPit))){s40Err('Lo scarto che hai preso va usato nell\'apertura');return}
+    const r=await s4Act({t:'open',melds:F.s4.stage.map(m=>m.slice())});if(r){F.s4.stage=[];F.s4.sel=[];SND.win&&SND.win();render()}},
+  async s4att(d){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='play')return;const m=st.melds.find(x=>x.id===+d.mid);if(!m)return;
+    const me=st.seats[s4Mine(st)],sel=s4Ids(F.s4.sel);if(!sel.length){toast('Prima seleziona le carte da attaccare','ok');return}
+    if(!me.opened){s40Err('Puoi attaccare solo dopo aver aperto');return}
+    if(F.s4.stage.length){s40Err('Prima conferma o annulla l\'apertura');return}
+    const swap=sel.length===1&&s40SwapOk(m,sel[0]);
+    if(!swap&&!s40CanAttach(m,sel)){s40Err('Queste carte non si attaccano a questa combinazione');return}
+    const r=await s4Act({t:'att',mid:m.id,ids:F.s4.sel.slice()});if(!r)return;
+    if(swap){const s=S.s4.st;F.s4.sel=s.mustJ?[s.mustJ]:[];toast('Hai preso il jolly: usalo in questo turno','ok');SND.chip&&SND.chip(2)}else{F.s4.sel=[];SND.chip&&SND.chip(1)}render()},
+  async s4disc(){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='play')return;if(F.s4.sel.length!==1){s40Err('Seleziona una sola carta da scartare');return}
+    if(F.s4.stage.length){s40Err('Prima apri o annulla le combinazioni preparate');return}
+    const r=await s4Act({t:'disc',id:F.s4.sel[0]});if(r){F.s4.sel=[];SND.card&&SND.card();render()}},
+  s4menu(){openSheet({type:'s4menu'})},
+  s4inv(){F.s4inv={};openSheet({type:'s4inv'})},
+  s4invsel(d){F.s4inv=F.s4inv||{};F.s4inv[d.id]=!F.s4inv[d.id];render()},
+  s4invsend(){const st=S.s4.st,ids=Object.keys(F.s4inv||{}).filter(k=>F.s4inv[k]);if(!ids.length||!st)return;const n=st.seats.filter(Boolean).length;
+    pushSend({to:ids,title:`♥️ ${S.me.name} ti invita a Scala 40`,body:`Tavolo «${st.room.name}»${n?` · ${n} già sedut${n===1?'o':'i'}`:''}. Tocca per sederti.`,url:deepUrl('vt',st.room.id),tag:'s4-'+S.table.id+'-'+st.room.id});
+    F.s4inv={};SH=null;render();toast(ids.length>1?'Invito inviato a '+ids.length+' giocatori':'Invito inviato','ok')},
+  async s4kill(){if(!arm('s4kill'))return;const rid=S.s4.rid;SH=null;const r=await s4Call('kill');if(r){s4Gone(rid);toast('Tavolo chiuso','ok')}},
+  s4new0(){F.s4n=F.s4n||{ms:LS.get('s4ms',4),mode:LS.get('s4mode','101'),turn:LS.get('s4turn',90)};openSheet({type:'s4new'})},
+  s4nset(d){F.s4n[d.k]=d.k==='mode'?d.v:+d.v;render()},
+  async s4create(){const o=F.s4n;if(S.s4.busy)return;LS.set('s4ms',o.ms);LS.set('s4mode',o.mode);LS.set('s4turn',o.turn);
+    S.s4.busy=true;render();const r=await s4Call('create',{room_id:'',name:'',maxSeats:o.ms,cfg:{mode:o.mode,turnSec:o.turn}});S.s4.busy=false;
+    if(r&&r.rid){S.s4.rooms[r.rid]=r.state;SH=null;s4Open(r.rid);setTimeout(()=>{F.s4inv={};openSheet({type:'s4inv'})},350)}else render()}
+});
+/* la lobby: «Con gli amici» e i tavoli aperti */
+H.s4go=function(d){const rid=d&&d.rid;if(!rid)return;if(S.s4.rooms[rid])s4Open(rid);else toast('Quel tavolo non esiste più','err')};
+
+/* --- finestre --- */
+function s4NewSheet(){
+  const o=F.s4n,opt=(k,v,l)=>`<button class="${String(o[k])===String(v)?'on':''}" data-act="s4nset" data-k="${k}" data-v="${v}">${l}</button>`;
+  return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Scala 40 con gli amici"><div class="grab"></div><div class="sheet-body">
+<div class="row sp"><h2 style="font-size:22px">Scala 40 con gli amici</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+<div class="lbl in">Giocatori al tavolo</div><div class="seg">${[2,3,4,5,6].map(n=>opt('ms',n,String(n))).join('')}</div>
+<div class="lbl in">Durata</div><div class="seg">${opt('mode','101','A 101 punti')}${opt('mode','one','Una smazzata')}</div>
+<p class="mut xs" style="margin:-2px 0 0">${o.mode==='101'?'Dopo ogni smazzata chi resta con carte in mano prende i loro punti (100 se non ha aperto). A 101 si è fuori: vince l\'ultimo che resta.':'Vince chi chiude per primo.'}</p>
+<div class="lbl in">Tempo per ogni turno</div><div class="seg">${opt('turn',60,'1 min')}${opt('turn',90,'1 min e ½')}${opt('turn',120,'2 min')}${opt('turn',180,'3 min')}</div>
+<p class="mut xs" style="margin:-2px 0 0">Se il tempo finisce l'app pesca e scarta da sola la carta più alta. Si gioca senza soldi: conta solo chi vince.</p>
+<button class="btn" data-act="s4create" ${S.s4.busy?'disabled':''}>${S.s4.busy?'Preparo il tavolo…':'Crea il tavolo e invita'}</button>
+</div></div></div>`;
+}
+function s4InvSheet(){
+  const st=S.s4.st,seated=new Set((st?st.seats:[]).filter(Boolean).map(x=>x.pid)),sel=F.s4inv||{};
+  const L=Object.entries(S.players).filter(([id,p])=>p.acct&&p.registered!==false&&id!==(S.me&&S.me.id)).map(([id,p])=>({id,name:p.name,at:seated.has(id)})).sort((a,b)=>a.at-b.at||a.name.localeCompare(b.name,'it'));
+  const free=L.filter(x=>!x.at),n=free.filter(x=>sel[x.id]).length;
+  return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Invita a Scala 40"><div class="grab"></div><div class="sheet-body"><div class="row sp"><h2 style="font-size:22px">Invita a Scala 40</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+<p class="mut sm" style="margin:0">Arriva una notifica sul telefono: toccandola si apre direttamente questo tavolo.</p>
+${L.length?`<div class="stack" style="gap:8px">${L.map(p=>p.at?`<div class="pick" style="opacity:.55">${ava(p.name,'s')}<span class="grow" style="font-weight:600">${esc(p.name)}<span class="mut xs" style="display:block;font-weight:500">È già seduto</span></span></div>`:`<button class="pick ${sel[p.id]?'on':''}" data-act="s4invsel" data-id="${esc(p.id)}">${ava(p.name,'s')}<span class="grow" style="font-weight:600">${esc(p.name)}</span><span class="tick">${ico('check',16)}</span></button>`).join('')}</div>`:'<div class="mut sm">Nel tavolo non ci sono altri giocatori registrati: invitali prima su WhatsApp.</div>'}
+<button class="btn" data-act="s4invsend" ${n?'':'disabled'}>${n?`Invia l'invito${n>1?' a '+n+' giocatori':''}`:'Scegli chi invitare'}</button>
+<a class="btn wa" href="${waHref('Vieni a giocare a Scala 40 nel tavolo '+S.table.name+' ♥️ '+location.origin+location.pathname)}" target="_blank" rel="noopener">Invita su WhatsApp</a>
+</div></div></div>`;
+}
+function s4MenuSheet(){
+  const st=S.s4.st,i=s4Mine(st),mgr=typeof isManager==='function'&&isManager(),srt=LS.get('s40sort','suit');
+  return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Opzioni del tavolo"><div class="grab"></div><div class="sheet-body">
+<div class="row sp"><h2 style="font-size:22px">${esc(st?st.room.name:'Scala 40')}</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+${st?`<p class="mut sm" style="margin:0">${st.cfg.mode==='101'?'A 101 punti':'Una smazzata'} · ${st.cfg.turnSec>=120?st.cfg.turnSec/60+' min':st.cfg.turnSec+' s'} a turno · creato da ${esc(st.room.createdBy||'')}</p>`:''}
+<button class="btn ghost" data-act="s4inv">${ico('uplus',18)} Invita gli amici</button>
+<button class="btn ghost" data-act="s4sort">Ordina le carte per ${srt==='rank'?'seme':'valore'}</button>
+${i>=0?`<button class="btn ghost" data-act="s4leave">${armed.s4leave?'Tocca ancora per alzarti':st&&(s4Play(st)||st.phase==='roundEnd')?'Alzati dal tavolo (sei fuori dalla partita)':'Alzati dal tavolo'}</button>`:''}
+${mgr?`<button class="btn redb" data-act="s4kill">${armed.s4kill?'Tocca ancora: chiudi per tutti':'Chiudi il tavolo per tutti'}</button>`:''}
+</div></div></div>`;
+}
+const _sheetS4=sheetHtml;
+sheetHtml=function(){if(SH&&SH.type==='s4new'&&F.s4n)return s4NewSheet();if(SH&&SH.type==='s4inv')return s4InvSheet();if(SH&&SH.type==='s4menu')return s4MenuSheet();return _sheetS4()};
 </script>
 
 
