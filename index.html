@@ -1954,18 +1954,236 @@ body::after{opacity:1!important;background-image:url("data:image/svg+xml,%3Csvg 
 .pkb-bj{--glow:rgba(255,170,0,.45);background:radial-gradient(circle at 80% 45%,#FFE29A 0%,#E0A100 24%,#6E3B00 58%,#1E0E00 100%)}
 .pkb .pkt-cards{right:16px;top:22px}
 .sg-tabs .tab{position:relative}
-.s40-ops.many{flex-wrap:wrap}.s40-ops.many .s40-op{flex:1 1 30%}
-.s4-clk{font-style:normal;margin-left:auto;font-size:11px;padding:1px 6px;border-radius:8px;background:var(--gold,#E4B656);color:#1a1a1a}
-.s40 .s40-av .ava.s{width:24px;height:24px;font-size:10px}
-.s4-wait{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px;overflow:auto}
-.s4-wt{display:flex;flex-direction:column;gap:2px;text-align:center}.s4-wt b{font-size:20px}.s4-wt span{color:var(--mut);font-size:13px}
-.s4-seats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;border-radius:26px;background:radial-gradient(70% 55% at 50% 40%,#2FB25A,#1A8C3F 55%,#0F6A2E 100%);box-shadow:0 0 0 6px #2B2C30,inset 0 0 30px rgba(0,0,0,.35)}
-.s4-seat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;background:rgba(0,0,0,.18);min-width:0;color:#fff}
-.s4-seat b{font-size:13px;max-width:100%}
-.s4-seat.free{opacity:.6;border:1.5px dashed rgba(255,255,255,.35);background:none}
-.s4-free{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.12)}
-.s4-sh{display:flex;flex-wrap:wrap;row-gap:3px;margin-top:3px;font-style:normal}.s4-sh .cd{flex:none;margin-right:-13px}
-.s40-tab .ell{display:flex;flex-direction:column;min-width:0}
+/* ===== Scala 40 online: carte, tavolo, mano ===== */
+.qc{position:relative;display:inline-block;flex:none;width:var(--cw,60px);height:calc(var(--cw,60px)*1.4);border-radius:calc(var(--cw,60px)*.1);font-size:calc(var(--cw,60px)*.25);line-height:1;color:#16181d;background:linear-gradient(158deg,#fffefb 0%,#faf6ec 55%,#efe8d6 100%);box-shadow:0 0 0 1px rgba(20,16,8,.22),0 1px 1px rgba(0,0,0,.2),0 calc(var(--cw,60px)*.06) calc(var(--cw,60px)*.16) -2px rgba(0,0,0,.5);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:Georgia,'Times New Roman',serif;vertical-align:top}
+.qc::before{content:'';position:absolute;inset:calc(var(--cw,60px)*.035);border-radius:calc(var(--cw,60px)*.075);box-shadow:inset 0 0 0 1px rgba(120,95,40,.12);pointer-events:none}
+.qc.red{color:#c3192f}
+.qi{position:absolute;left:calc(var(--cw,60px)*.05);top:calc(var(--cw,60px)*.06);width:calc(var(--cw,60px)*.26);display:flex;flex-direction:column;align-items:center;gap:.04em}
+.qi b{font-size:1.08em;font-weight:700;letter-spacing:-.03em}
+.qc.r10 .qi b{font-size:.94em;letter-spacing:-.1em;margin-left:-.08em}
+.qi i{font-style:normal;font-size:.86em;font-family:system-ui,sans-serif}
+.qi.br{left:auto;top:auto;right:calc(var(--cw,60px)*.05);bottom:calc(var(--cw,60px)*.06);transform:rotate(180deg)}
+.qpp{position:absolute;inset:0}
+.qpp i{position:absolute;font-style:normal;font-size:.8em;font-family:system-ui,sans-serif;transform:translate(-50%,-50%)}
+.qpp i.f{transform:translate(-50%,-50%) rotate(180deg)}
+.qa{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:2.5em;font-family:system-ui,sans-serif;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.qf{position:absolute;inset:17% 19% 17% 21%;border-radius:.32em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.06em;background:linear-gradient(160deg,rgba(231,196,110,.34),rgba(231,196,110,.08) 55%,rgba(231,196,110,.26));box-shadow:inset 0 0 0 1.5px rgba(170,128,44,.7),inset 0 0 0 3px rgba(255,255,255,.55)}
+.qf i{font-style:normal;font-size:2.05em;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',system-ui,sans-serif;line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.qf em{font-style:normal;font-size:.8em;font-family:system-ui,sans-serif}
+.qj{color:#ffd97a;background:radial-gradient(90% 70% at 50% 40%,#6b33a0,#3a1d63 70%,#24123f);box-shadow:0 0 0 1px rgba(255,215,122,.55),0 calc(var(--cw,60px)*.06) calc(var(--cw,60px)*.16) -2px rgba(0,0,0,.55)}
+.qj::before{box-shadow:inset 0 0 0 1px rgba(255,215,122,.45)}
+.qjc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.qjc i{font-style:normal;font-size:2.3em;line-height:1;text-shadow:0 0 .35em rgba(255,210,110,.8)}
+.qjc em{font-style:normal;font-family:system-ui,sans-serif;font-size:.46em;letter-spacing:.18em;text-transform:uppercase;font-weight:800;margin-top:.35em}
+.qb{background:repeating-linear-gradient(45deg,rgba(255,226,160,.09) 0 1.5px,transparent 1.5px 6px),repeating-linear-gradient(-45deg,rgba(255,226,160,.09) 0 1.5px,transparent 1.5px 6px),linear-gradient(160deg,#9a1f33,#5c0f1d)}
+.qb::before{inset:7%;border-radius:calc(var(--cw,60px)*.06);box-shadow:inset 0 0 0 1.5px rgba(233,196,106,.85)}
+.qb i{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);border:1.5px solid rgba(233,196,106,.85);background:radial-gradient(circle,rgba(233,196,106,.35),transparent 70%)}
+.qe{display:block;width:var(--cw,60px);height:calc(var(--cw,60px)*1.4);border-radius:calc(var(--cw,60px)*.1);border:1.5px dashed rgba(255,255,255,.28)}
+
+.sq{position:fixed;inset:0;display:flex;flex-direction:column;color:#f6f3ec;background:radial-gradient(130% 70% at 50% -10%,#24272e,#0d0e11 72%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.sq-top{flex:none;display:flex;align-items:center;gap:6px;padding:8px 10px 4px}
+.sqib{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:0;color:inherit;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:background .15s,transform .12s}
+.sqib:active{transform:scale(.92);background:rgba(255,255,255,.14)}
+.sqib b{font-size:15px}
+.sq-tt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sq-tt b{font-size:16px;max-width:100%}.sq-tt span{font-size:11.5px;color:rgba(255,255,255,.55);max-width:100%}
+.sq-net{flex:none;font-size:11px;font-weight:700;padding:5px 9px;border-radius:10px;background:rgba(245,158,11,.18);color:#fbbf24;animation:sqblink 1.4s infinite}
+.sq-net[hidden]{display:none}
+.sq-opps{flex:none;padding:2px 10px 6px}
+.sqo-row{display:flex;gap:6px}
+.sqo{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:16px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:background .25s,box-shadow .25s,opacity .25s}
+.sqo.act{background:linear-gradient(180deg,rgba(242,201,76,.2),rgba(242,201,76,.05));box-shadow:inset 0 0 0 1.5px rgba(242,201,76,.85),0 4px 16px -6px rgba(242,201,76,.5)}
+.sqo.out{opacity:.42}
+.sqo-row.n3 .sqo,.sqo-row.n4 .sqo,.sqo-row.n5 .sqo{flex-direction:column;gap:4px;padding:7px 4px 6px;text-align:center}
+.sqo-row.n3 .sqo-t,.sqo-row.n4 .sqo-t,.sqo-row.n5 .sqo-t{align-items:center;width:100%}
+.sqo-t{min-width:0;display:flex;flex-direction:column;gap:2px}
+.sqo-t>b{font-size:13px;max-width:100%}
+.sqo-m{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,.82)}
+.sqo-m em{font-style:normal;color:rgba(255,255,255,.6)}
+.sqo-m span{color:rgba(255,255,255,.55)}
+.sqo-cb{flex:none;width:9px;height:12px;border-radius:2px;background:linear-gradient(160deg,#9a1f33,#5c0f1d);box-shadow:0 0 0 1px rgba(233,196,106,.7)}
+.sqo-s{font-size:10.5px;color:rgba(255,255,255,.5);white-space:nowrap}
+.sqo-s.op{color:#5ee39a}.sqo-s.away{color:#fbbf24}
+.sqo.act .sqo-s{color:#f6d77a}
+.sqav{position:relative;flex:none;width:42px;height:42px;border-radius:50%;padding:3px;display:grid;place-items:center}
+.sqav .ava{width:36px!important;height:36px!important;font-size:13px}
+.sqav.on{background:conic-gradient(#f2c94c calc(var(--p)*360deg),rgba(255,255,255,.1) 0);transition:--p 1s linear}
+.sqav.sm{width:38px;height:38px}.sqav.sm .ava{width:32px!important;height:32px!important}
+.sqav-op{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#34d27b;box-shadow:0 0 0 2px #15161a}
+.sq-tab{flex:1;min-height:0;display:flex;padding:2px 10px 0}
+.sq-rail{flex:1;min-width:0;display:flex;padding:7px;border-radius:30px;background:linear-gradient(180deg,#46301e,#25170c 60%,#1b1109);box-shadow:inset 0 1px 0 rgba(255,220,170,.18),inset 0 -2px 6px rgba(0,0,0,.6),0 14px 30px -8px rgba(0,0,0,.7)}
+.sq-felt{position:relative;flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"),radial-gradient(120% 85% at 50% 28%,#23864f,#136238 52%,#0b4326 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),inset 0 0 60px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.05)}
+.sq-felt::before{content:'';position:absolute;inset:9px;border-radius:17px;border:1px solid rgba(255,232,170,.12);pointer-events:none}
+.sq-piles{flex:none;display:flex;align-items:center;gap:12px;padding:14px 14px 6px;--cw:clamp(48px,13.5vw,66px)}
+.sqpile{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.sqpile[aria-disabled]{cursor:default}
+.sqstk{position:relative;display:block;width:var(--cw);height:calc(var(--cw)*1.4)}
+.sqstk>.qc,.sqstk>.qe{position:absolute;left:0;top:0}
+.sqstk>.q3{translate:-4px 4px}.sqstk>.q2{translate:-2px 2px}
+.sqstk>.qunder{translate:3px 2px;rotate:6deg;opacity:.85}
+.sqpile.go .sqstk::after{content:'';position:absolute;inset:-5px;border-radius:calc(var(--cw)*.16);box-shadow:0 0 0 2px #f2c94c,0 0 20px rgba(242,201,76,.6);animation:sqpulse 1.5s ease-in-out infinite;pointer-events:none}
+.sqpile.go:active .sqstk{transform:scale(.95)}
+.sqpl{font-size:11px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:.02em;font-family:system-ui,sans-serif}
+.sqlog{flex:1;min-width:0;display:flex;justify-content:center}
+.sqlog-i{max-width:100%;padding:7px 11px;border-radius:12px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.92);animation:sqin .25s ease-out}
+.sq-melds{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 14px;display:flex;flex-direction:column;gap:10px;--cw:clamp(36px,10.4vw,48px);scrollbar-width:none}
+.sq-melds::-webkit-scrollbar{display:none}
+.sqempty{margin:auto;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:rgba(255,255,255,.7);padding:12px}
+.sqempty b{font-size:15px;color:rgba(255,255,255,.9)}.sqempty span{font-size:12.5px}
+.sqmg{display:flex;flex-direction:column;gap:5px}
+.sqmg-h{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);font-family:system-ui,sans-serif}
+.sqdot{width:8px;height:8px;border-radius:50%;background:hsl(var(--h),70%,60%);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.sqmg-l{display:flex;flex-wrap:wrap;gap:8px}
+.sqm{position:relative;padding:5px;border:0;border-radius:12px;background:rgba(0,0,0,.17);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:background .2s,box-shadow .2s,transform .15s}
+.sqm:active{transform:scale(.97)}
+.sqm.can{background:rgba(242,201,76,.16);box-shadow:inset 0 0 0 1.5px #f2c94c,0 0 18px rgba(242,201,76,.35);animation:sqpulse 1.5s ease-in-out infinite}
+.sqm-c{display:flex}
+.sqm-c>.qc+.qc{margin-left:calc(var(--cw)*-.6)}
+.sqm-plus{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#f2c94c;color:#2a1d00;font-style:normal;font-weight:900;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.dz-ok{outline:2.5px solid #4ade80;outline-offset:3px;border-radius:14px}
+.dz-no{outline:2px dashed rgba(255,110,110,.85);outline-offset:3px;border-radius:14px}
+.sq-dock{position:relative;flex:none;display:flex;flex-direction:column;padding:4px 0 8px}
+.sqme{display:flex;align-items:center;gap:10px;padding:6px 14px 0;min-height:44px}
+.sqme .grow{min-width:0;display:flex;flex-direction:column;gap:1px}
+.sqme b{font-size:14.5px}.sqme small{font-size:12px;color:rgba(255,255,255,.58)}.sqme small .op{color:#5ee39a}
+.sqme.turn>.grow>b{color:#f6d77a}
+.sqme.out{opacity:.7}
+.sqme.spect{padding-top:10px}
+.sqclk{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:12px;background:rgba(242,201,76,.14);color:#f6d77a;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.sqclk i{font-style:normal;font-size:12px}
+.sqclk.low{background:rgba(239,68,68,.2);color:#fca5a5;animation:sqblink 1s infinite}
+.sqsort{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 10px;border-radius:12px;border:0;color:inherit;background:rgba(255,255,255,.07);font-weight:800;font-size:14px;line-height:1.1}
+.sqsort>span{display:inline}.sqsort .r{color:#ff6b7d}
+.sqsort small{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.55)}
+.sqh{position:relative;padding:32px 10px 16px;min-height:140px;touch-action:pan-y}
+.sqh-in{display:flex;justify-content:center;align-items:flex-end}
+.sqh-in>.qc{margin-left:calc(var(--step) - var(--cw));transform-origin:50% 160%;transform:translateY(calc(var(--y) + var(--lift,0px))) rotate(var(--r));touch-action:none;cursor:grab;outline:none}
+.sqh-in>.qc:first-child{margin-left:0}
+.sqh-in>.qc.on{--lift:-22px;box-shadow:0 0 0 2px #f2c94c,0 0 0 5px rgba(242,201,76,.28),0 12px 20px -4px rgba(0,0,0,.6)}
+.sqh-in>.qc:focus-visible{box-shadow:0 0 0 3px #7cc4ff}
+.sqh-in>.qc.nw:not(.on)::after,.sqh-in>.qc.fp:not(.on)::after{content:'';position:absolute;top:calc(var(--cw)*.07);right:calc(var(--cw)*.07);width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 2px #fff,0 0 8px #4ade80}
+.sqh-in>.qc.drag{cursor:grabbing;transform:rotate(0deg) scale(1.06);box-shadow:0 0 0 2px #f2c94c,0 18px 30px rgba(0,0,0,.6)}
+body.sqdragging{cursor:grabbing}
+.sqstg{margin:0 12px 2px;padding:8px 10px;border-radius:14px;background:rgba(242,201,76,.08);box-shadow:inset 0 0 0 1px rgba(242,201,76,.35);--cw:34px;animation:sqin .2s ease-out}
+.sqstg-h{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:6px}
+.sqstg-h .num{font-weight:800;color:rgba(255,255,255,.8)}.sqstg-h .num.ok{color:#5ee39a}
+.sqbar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;display:block}
+.sqbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#e0ac38,#f7d774);transition:width .3s}
+.sqbar.hot i{background:linear-gradient(90deg,#f97316,#ef4444)}
+.sqstg-l{display:flex;flex-wrap:wrap;gap:8px}
+.sqsg{position:relative;padding:3px;border:0;border-radius:9px;background:rgba(0,0,0,.22)}
+.sqsg>i{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:#3a3d45;color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.3)}
+.sq-act{display:flex;flex-direction:column;gap:7px;padding:2px 12px 0;min-height:92px}
+.sqhint{min-height:19px;text-align:center;font-size:13px;line-height:1.35;color:rgba(255,255,255,.78);font-family:system-ui,sans-serif}
+.sqhint b{color:#f8dd8a}
+.sqhint.err{color:#fca5a5;font-weight:600}.sqhint.ok{color:#86efac;font-weight:600}
+.sqbtns{display:flex;gap:8px}
+.sqsp{flex:1}
+.sqbtn{flex:1;min-width:0;min-height:54px;padding:6px 10px;border:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:16px;color:#fff;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:transform .12s,filter .15s,opacity .15s;font-family:system-ui,sans-serif}
+.sqbtn>span{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sqbtn small{font-size:11px;font-weight:600;opacity:.78}
+.sqbtn.pri{color:#2a1c00;background:linear-gradient(180deg,#f8db7c,#e2ae3a);box-shadow:0 8px 18px -8px rgba(226,174,58,.8),inset 0 1px 0 rgba(255,255,255,.65)}
+.sqbtn.alt{background:linear-gradient(180deg,#2e9a60,#1b6c42);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 16px -10px rgba(46,154,96,.8)}
+.sqbtn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.sqbtn.lg{min-height:60px;font-size:17px}
+.sqbtn:active:not(:disabled){transform:scale(.97);filter:brightness(1.05)}
+.sqbtn:disabled{opacity:.4;filter:grayscale(.5)}
+.sqclr{flex:none;min-width:58px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:15px;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.sqclr i{font-style:normal;opacity:.7}
+.sqwait{display:inline-flex;gap:3px;vertical-align:middle;margin-right:4px}
+.sqwait i{width:5px;height:5px;border-radius:50%;background:#f6d77a;animation:sqdot 1.2s infinite}
+.sqwait i:nth-child(2){animation-delay:.15s}.sqwait i:nth-child(3){animation-delay:.3s}
+.sq-act.shake{animation:sqshake .32s}
+.sq.myturn .sq-dock::before{content:'';position:absolute;left:12px;right:12px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#f2c94c,transparent);animation:sqin .3s}
+#sq-over{position:absolute;inset:0;pointer-events:none}
+.sqov{pointer-events:auto;position:absolute;left:0;right:0;top:54px;bottom:0;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(8,9,11,.05),rgba(8,9,11,.78) 45%);animation:sqfade .25s ease-out}
+.sqov-c{position:relative;width:100%;max-width:520px;max-height:100%;overflow-y:auto;border-radius:26px;padding:20px 16px 16px;background:linear-gradient(180deg,#25272e,#17181d);box-shadow:0 -12px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.05);animation:squp .36s cubic-bezier(.2,.8,.2,1);text-align:center}
+.sqov.won .sqov-c{box-shadow:0 -12px 40px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(242,201,76,.5),inset 0 1px 0 rgba(255,255,255,.09)}
+.sqov-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08)}
+.sqov-k{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e9c46a;font-family:system-ui,sans-serif}
+.sqov-c h2{margin:4px 0 14px;font-family:var(--serif);font-size:23px;line-height:1.15}
+.sqrs{display:flex;flex-direction:column;gap:6px;text-align:left}
+.sqr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.045);animation:sqin .3s ease-out both}
+.sqr:nth-child(2){animation-delay:.05s}.sqr:nth-child(3){animation-delay:.1s}.sqr:nth-child(4){animation-delay:.15s}.sqr:nth-child(5){animation-delay:.2s}.sqr:nth-child(6){animation-delay:.25s}
+.sqr.me{background:rgba(242,201,76,.1)}
+.sqr.win{box-shadow:inset 0 0 0 1.5px rgba(242,201,76,.65)}
+.sqr.out{opacity:.55}
+.sqr-p{display:flex;align-items:center;gap:6px}
+.sqr-n{width:20px;font-style:normal;font-weight:900;font-size:14px;color:rgba(255,255,255,.6);text-align:center}
+.sqr.win .sqr-n{color:#f2c94c}
+.sqr-b{min-width:0;display:flex;flex-direction:column;gap:5px}
+.sqr-b>b{font-size:14.5px}
+.sqr-b em{font-style:normal;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(242,201,76,.2);color:#f6d77a;margin-left:4px}
+.sqr-b em.o{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.sqr-sh{display:flex;flex-wrap:wrap;gap:3px}
+.sqr-sh i{font-style:normal;font-size:11.5px;font-weight:800;padding:1px 5px;border-radius:5px;background:#f6f1e4;color:#16181d}
+.sqr-sh i.r{color:#c3192f}.sqr-sh i.j{background:#4a2477;color:#ffd97a}
+.sqr-s{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.sqr-s b{font-size:19px}.sqr-s small{font-size:12px;color:rgba(255,255,255,.55)}
+.sqov-n{margin:10px 0 0;font-size:12px;color:rgba(255,255,255,.5)}
+.sqov-f{display:flex;gap:8px;margin-top:14px}
+.sqov-wait{flex:1;padding:12px;font-size:13px;color:rgba(255,255,255,.7)}
+.sqov-mini{pointer-events:auto;position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:52px;border:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;color:#2a1c00;background:linear-gradient(180deg,#f8db7c,#e2ae3a);box-shadow:0 10px 24px -8px rgba(0,0,0,.6);animation:squp .3s}
+.sqov-mini span{font-weight:700;opacity:.7}
+.sq.ended .sq-act,.sq.ended .sq-stage{visibility:hidden}
+.sqtro{position:relative;display:flex;justify-content:center;margin:2px auto 8px;width:max-content}
+.sqtro .ava{width:68px!important;height:68px!important;font-size:22px;box-shadow:0 0 0 3px #f2c94c,0 0 30px rgba(242,201,76,.5)}
+.sqtro>i{position:absolute;right:-8px;bottom:-4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f8db7c,#e2ae3a);color:#2a1c00;font-style:normal}
+.sqhist{margin-top:10px;text-align:left;font-size:13px}
+.sqhist summary{cursor:pointer;color:rgba(255,255,255,.7);font-weight:700;padding:6px 2px}
+.sqhist-t{display:grid;grid-template-columns:36px repeat(var(--c),1fr);gap:3px 6px;padding:6px 4px;font-size:12.5px}
+.sqhist-t b{font-size:11.5px;color:rgba(255,255,255,.7)}
+.sqhist-t span{color:rgba(255,255,255,.8)}.sqhist-t span.w{color:#5ee39a;font-weight:800}
+.sqghost{position:fixed;z-index:60;pointer-events:none}
+.sqghost>.qc{width:100%;height:100%}
+.sq-bodyw{flex:1;min-height:0;display:flex;flex-direction:column}
+.sqload{margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px;color:rgba(255,255,255,.65);font-size:14px}
+.sqspin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#f2c94c;animation:sqspin .8s linear infinite}
+.sqw{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding:10px 14px 18px}
+.sqw-t{padding:22px 14px 26px}
+.sqw-felt{position:relative;aspect-ratio:1.35;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"),radial-gradient(100% 90% at 50% 35%,#23864f,#136238 55%,#0b4326);box-shadow:0 0 0 9px #3a2716,0 0 0 11px #150d06,0 20px 40px rgba(0,0,0,.6),inset 0 0 50px rgba(0,0,0,.45)}
+.sqw-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58%;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.sqw-k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e9c46a}
+.sqw-c b{font-family:var(--serif);font-size:20px;line-height:1.15}.sqw-c>span:last-child{font-size:12.5px;color:rgba(255,255,255,.7)}
+.sqw-s{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;width:76px;padding:0;border:0;background:none;color:#fff;animation:sqin .3s ease-out}
+.sqw-s .ava{width:48px!important;height:48px!important;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.45)}
+.sqw-s b{font-size:12px;max-width:100%;padding:2px 7px;border-radius:8px;background:rgba(0,0,0,.45)}
+.sqw-plus{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:rgba(255,255,255,.85);border:2px dashed rgba(255,255,255,.4);background:rgba(0,0,0,.18)}
+.sqw-s.free b{background:rgba(0,0,0,.25);color:rgba(255,255,255,.8)}
+.sqw-p{display:flex;flex-direction:column;gap:12px}
+.sqw-o{display:flex;flex-direction:column;gap:6px}
+.sqw-l{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.sqw-a{display:flex;gap:8px}
+.sqw-a .sqbtn{flex-direction:row;font-size:15px;min-height:50px}
+@keyframes sqpulse{50%{opacity:.55}}
+@keyframes sqin{from{opacity:0;transform:translateY(6px)}}
+@keyframes squp{from{opacity:0;transform:translateY(40px) scale(.98)}}
+@keyframes sqfade{from{opacity:0}}
+@keyframes sqblink{50%{opacity:.55}}
+@keyframes sqdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes sqshake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes sqspin{to{transform:rotate(360deg)}}
+@media (min-width:700px){
+  .sq-piles{--cw:70px;gap:18px;padding:16px 18px 8px}
+  .sq-melds{--cw:50px;padding:8px 18px 16px}
+  .sqo-row.n3 .sqo,.sqo-row.n4 .sqo{flex-direction:row;text-align:left;padding:6px 10px}
+  .sqo-row.n3 .sqo-t,.sqo-row.n4 .sqo-t{align-items:flex-start}
+  .sqlog-i{font-size:13.5px}
+}
+@media (min-width:900px){
+  .sq{padding-left:max(16px,calc((100vw - 1180px)/2));padding-right:max(16px,calc((100vw - 1180px)/2))}
+  .sq-piles{--cw:80px}
+  .sq-melds{--cw:56px;gap:14px}
+  .sqmg-l{gap:12px}
+  .sqh{min-height:170px;padding-top:34px}
+  .sq-act{flex-direction:row;align-items:center;justify-content:center;gap:16px;min-height:70px}
+  .sqhint{flex:1;text-align:left;font-size:14px}
+  .sqbtns{flex:0 0 auto;min-width:420px}
+  .sqbtn{min-width:180px}
+  .sqov{align-items:center}
+}
+@media (max-height:640px){.sqh{padding-top:26px;padding-bottom:12px;min-height:120px}.sq-piles{padding-top:10px}.sq-act{min-height:84px}.sqbtn{min-height:48px}}
+@media (prefers-reduced-motion:reduce){.sq *,.sq *::before,.sq *::after,.sqghost{animation:none!important;transition:none!important}}
 
 
 /* ---------- Scala 40 ---------- */
@@ -10093,7 +10311,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1797876935607';
+const APP_VERSION='1797960093970';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -10934,13 +11152,19 @@ const _rulesS40=H.rules;
 H.rules=function(d){if(d&&d.g==='scala40'){if(SH&&SH.type==='rules'){SH.g='scala40';render();return}openSheet({type:'rules',g:'scala40'});return}return _rulesS40(d)};
 
 /* =====================================================================
-   SCALA 40 ONLINE con gli amici. Il mazziere è la funzione hpl-scala:
-   le carte in mano restano sul server, ognuno riceve solo le sue.
-   I tavoli stanno insieme a quelli del poker (hpl_vr) con game:'scala40'.
+   SCALA 40 ONLINE — il tavolo condiviso con gli amici.
+   Il mazziere è la funzione hpl-scala: le mani restano sul server e
+   ognuno riceve solo le sue. I tavoli stanno insieme a quelli del poker
+   (hpl_vr) con game:'scala40'. Questo blocco ha tre parti separate:
+   1) dati e rete (s4*): solo stato, nessuna regola;
+   2) disegno (sq*): HTML per zone, aggiornate senza ricaricare la pagina;
+   3) movimento (sqFlip, trascinamento): le carte volano da dove erano a
+      dove sono. Un'animazione non decide mai se una mossa è valida: lo
+      decide il server; qui s40An serve solo a suggerire.
    ===================================================================== */
-S.s4={rooms:{},rid:null,st:null,cards:null,drawn:null,hv:-1,busy:false,want:null,off:0};
-F.s4={sel:[],stage:[]};
-const S4ERR={not_your_turn:'Non è il tuo turno',bad_phase:'Mossa non valida in questo momento',bad_cards:'Le carte non tornano: aggiorno il tavolo',bad_meld:'Queste carte non formano una combinazione',need_40:'Servono almeno 40 punti per aprire',keep_one:'Ti deve restare almeno una carta da scartare',pit_unused:'Lo scarto preso va usato per aprire: apri o rimettilo',pit_back:'Non puoi scartare la carta appena presa dagli scarti',must_joker:'Il jolly preso dal tavolo va usato in questo turno',no_joker_disc:'Il jolly non si scarta',no_attach:'Queste carte non si attaccano a questa combinazione',no_meld:'Quella combinazione non c\'è più',empty_pit:'Non ci sono scarti',need_players:'Servono almeno 2 giocatori seduti',table_full:'Il tavolo è pieno',started:'La partita è già iniziata: potrai sederti alla fine',room_closed:'Questo tavolo è chiuso',room_gone:'Questo tavolo non esiste più',too_many_rooms:'Ci sono già troppi tavoli aperti: chiudetene qualcuno',not_seated:'Prima siediti al tavolo',not_member:'Non fai parte di questo tavolo',no_player:'Il tuo profilo non è collegato a un giocatore del tavolo',busy:'Il tavolo è occupato, riprova',not_playing:'La smazzata è finita',not_manager:'Solo un gestore può chiudere il tavolo'};
+S.s4={rooms:{},rid:null,st:null,cards:null,drawn:null,hv:-1,busy:false,want:null,off:0,netErr:0,painted:null,flash:null};
+F.s4={sel:[],stage:[],order:null};
+const S4ERR={not_your_turn:'Non è il tuo turno',bad_phase:'Mossa non valida in questo momento',bad_cards:'Le carte non tornano: aggiorno il tavolo',bad_meld:'Queste carte non formano una combinazione',need_40:'Servono almeno 40 punti per aprire',keep_one:'Ti deve restare almeno una carta da scartare',pit_unused:'Lo scarto preso va usato per aprire: apri o rimettilo',pit_back:'Non puoi scartare la carta appena presa dagli scarti',must_joker:'Il jolly preso dal tavolo va usato in questo turno',no_joker_disc:'Il jolly non si scarta',no_attach:'Queste carte non si attaccano a questa combinazione',no_meld:'Quella combinazione non c\'è più',empty_pit:'Non ci sono scarti',no_cards:'Il mazzo è finito: prendi lo scarto',need_players:'Servono almeno 2 giocatori seduti',table_full:'Il tavolo è pieno',started:'La partita è già iniziata: potrai sederti alla fine',room_closed:'Questo tavolo è chiuso',room_gone:'Questo tavolo non esiste più',too_many_rooms:'Ci sono già troppi tavoli aperti: chiudetene qualcuno',not_seated:'Prima siediti al tavolo',not_member:'Non fai parte di questo tavolo',no_player:'Il tuo profilo non è collegato a un giocatore del tavolo',busy:'Il tavolo è occupato, riprova',not_playing:'La smazzata è finita',not_manager:'Solo un gestore può chiudere il tavolo'};
 const s4Now=()=>Date.now()+(S.s4.off||0);
 const s4Play=st=>!!st&&(st.phase==='draw'||st.phase==='play');
 function s4Mine(st){const a=myAcct();return st&&a?st.seats.findIndex(x=>x&&x.acct===a):-1}
@@ -10950,12 +11174,22 @@ function s4Status(st){const sat=st.seats.filter(Boolean),ms=st.room.maxSeats||4;
   if(s4Play(st)){const t=st.seats[st.turn];return ['Smazzata '+st.round+(t?' · tocca a '+t.name.split(' ')[0]:''),'live']}
   if(st.phase==='roundEnd')return ['Fine smazzata '+st.round,'live'];
   return ['Partita finita','wait']}
-function s4Sorted(h){const so='shdc',m=LS.get('s40sort','suit');return h.slice().sort((a,b)=>{if(a.r==='X')return 1;if(b.r==='X')return -1;
-  if(m==='rank')return s40Rn(a.r)-s40Rn(b.r)||so.indexOf(a.s)-so.indexOf(b.s);return so.indexOf(a.s)-so.indexOf(b.s)||s40Rn(a.r)-s40Rn(b.r)})}
-function s4Hand(){const st=new Set([].concat(...F.s4.stage));return (S.s4.cards||[]).filter(c=>!st.has(c.id))}
-function s4Ids(ids){const c=S.s4.cards||[];return ids.map(id=>c.find(x=>x.id===id)).filter(Boolean)}
+const s4Ids=ids=>{const c=S.s4.cards||[];return ids.map(id=>c.find(x=>x.id===id)).filter(Boolean)};
+const sqOrdKey=()=>{const st=S.s4.st;return 's4ord:'+S.s4.rid+':'+(st?st.matchNo+'.'+st.round:'')};
+/* la mano nell'ordine scelto: per seme, per valore, o come l'hai sistemata trascinando */
+function sqHandCards(){
+  const stg=new Set([].concat(...F.s4.stage)),c=(S.s4.cards||[]).filter(x=>!stg.has(x.id));
+  const so='shdc',m=LS.get('s40sort','suit');
+  const base=c.slice().sort((a,b)=>{if(a.r==='X')return b.r==='X'?a.id-b.id:1;if(b.r==='X')return -1;
+    if(m==='rank')return s40Rn(a.r)-s40Rn(b.r)||so.indexOf(a.s)-so.indexOf(b.s)||a.id-b.id;
+    return so.indexOf(a.s)-so.indexOf(b.s)||s40Rn(a.r)-s40Rn(b.r)||a.id-b.id});
+  const o=F.s4.order;if(!o||!o.length)return base;
+  const pos=new Map(o.map((id,k)=>[id,k]));
+  const known=c.filter(x=>pos.has(x.id)).sort((a,b)=>pos.get(a.id)-pos.get(b.id)),fresh=base.filter(x=>!pos.has(x.id));
+  return known.concat(fresh);
+}
 
-/* --- dati --- */
+/* ---------------- 1) dati e rete ---------------- */
 function s4Apply(st){
   if(!st||!st.room||!st.room.id)return;const rid=st.room.id,cur=S.s4.rooms[rid];
   if(cur&&(st.v||0)<(cur.v||0))return;
@@ -10967,14 +11201,16 @@ function s4Apply(st){
 function s4Changed(prev,st){
   const i=s4Mine(st),me=i>=0?st.seats[i]:null;
   if(me&&!me.out&&me.hv!==S.s4.hv)s4Fetch();
-  const myPlay=me&&st.phase==='play'&&st.turn===i;
-  if(!myPlay)F.s4.stage=[];
-  if(prev&&(prev.round!==st.round||prev.turn!==st.turn))F.s4.sel=[];
+  if(!prev||prev.round!==st.round||prev.matchNo!==st.matchNo){F.s4.sel=[];F.s4.stage=[];F.s4.order=LS.get(sqOrdKey(),null);F.s4.ovMin=false}
+  if(!(me&&st.phase==='play'&&st.turn===i))F.s4.stage=[];
   if(!prev)return;
-  if(me&&!me.out&&s4Play(st)&&st.turn===i&&!(s4Play(prev)&&prev.turn===i))vtPing();
+  if(me&&!me.out&&s4Play(st)&&st.turn===i&&!(s4Play(prev)&&prev.turn===i))SND.turn();
+  const la=st.lastAct,pa=prev.lastAct;
+  if(la&&(!pa||la.n!==pa.n)&&la.i!==i&&V.name==='s4o'){if(la.t==='disc'||la.t==='draw'||la.t==='pit')sqSnd('card');else if(la.t==='open'||la.t==='meld'||la.t==='att'||la.t==='swap')sqSnd('meld')}
   if(st.phase==='roundEnd'&&prev.phase!=='roundEnd'||st.phase==='matchEnd'&&prev.phase!=='matchEnd'){
     const R=st.res||{},won=st.phase==='matchEnd'?R.winner===i:R.w===i;
-    if(i>=0&&won){SND.win&&SND.win();FX.confetti&&FX.confetti({n:st.phase==='matchEnd'?140:70,y:.5})}else SND.fold&&SND.fold();
+    if(i>=0&&won){SND.win&&SND.win();FX.confetti&&FX.confetti({n:st.phase==='matchEnd'?160:70,y:.42})}else sqSnd('soft');
+    try{navigator.vibrate&&navigator.vibrate(won?[30,40,60]:25)}catch(e){}
   }
 }
 function s4Gone(rid){
@@ -10986,8 +11222,9 @@ async function s4Call(action,extra,quiet){
   if(!S.table||!BASE)return null;
   const rid=(extra&&extra.room_id)||S.s4.rid;
   let r;
-  try{r=await BASE.fn('hpl-scala',Object.assign({table_id:S.table.id,room_id:rid,action},extra||{}))}
-  catch(e){r={error:/not found|404|Failed to send|FunctionsFetchError|FunctionsHttpError|non-2xx/i.test(String(e&&(e.name+' '+e.message)))?'Il mazziere della Scala 40 non risponde: controlla la connessione e riprova':String(e&&e.message||e)}}
+  try{r=await BASE.fn('hpl-scala',Object.assign({table_id:S.table.id,room_id:rid,action},extra||{}));S.s4.netErr=0}
+  catch(e){const net=/not found|404|Failed to send|Fetch|FunctionsHttpError|non-2xx|network/i.test(String(e&&(e.name+' '+e.message)));
+    S.s4.netErr=Date.now();r={error:net?'Connessione assente: riprovo appena torna':String(e&&e.message||e),net}}
   if(!r)return null;
   if(r.now)S.s4.off=r.now-Date.now();
   if(r.deleted||r.gone){s4Gone(rid);return r.error?null:r}
@@ -10996,18 +11233,25 @@ async function s4Call(action,extra,quiet){
       const have=new Set((r.cards||[]).map(c=>c.id));F.s4.sel=F.s4.sel.filter(x=>have.has(x));F.s4.stage=F.s4.stage.filter(m=>m.every(x=>have.has(x)))}
     s4Apply(r.state);
   }
-  if(r.error){if(!quiet)s40Err(S4ERR[r.error]||r.error);if(r.error==='bad_cards')s4Fetch();if(V.name==='s4o')render();return null}
+  if(r.error){if(!quiet||r.error==='bad_cards')sqFlash(S4ERR[r.error]||r.error);if(r.error==='bad_cards')s4Fetch();if(V.name==='s4o')render();return null}
+  if(V.name==='s4o')render();
   return r;
 }
 function s4Fetch(){if(S.s4.fetching)return;S.s4.fetching=true;s4Call('state',{},true).finally(()=>{S.s4.fetching=false})}
 function s4Open(rid){
-  S.s4.rid=rid;S.s4.st=S.s4.rooms[rid]||null;S.s4.cards=null;S.s4.drawn=null;S.s4.hv=-1;F.s4={sel:[],stage:[]};
+  S.s4.rid=rid;S.s4.st=S.s4.rooms[rid]||null;S.s4.cards=null;S.s4.drawn=null;S.s4.hv=-1;S.s4.painted=null;F.s4={sel:[],stage:[],order:null};
+  try{LS.set('s4last',rid)}catch(e){}
+  if(S.s4.st)F.s4.order=LS.get(sqOrdKey(),null);
   go('s4o');vtSubscribe();s4Call('state',{},true);
 }
 async function s4Act(move){
   if(S.s4.busy)return null;S.s4.busy=true;render();
   const r=await s4Call('act',{move});S.s4.busy=false;render();return r;
 }
+/* un messaggio breve nella barra delle azioni, al posto delle finestre che coprono il tavolo */
+function sqFlash(t,ok){S.s4.flash={t,at:Date.now(),ok:!!ok};if(!ok)try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}
+  if(V&&V.name==='s4o'){render();const a=$$id('sq-act');if(a&&!ok){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}}else toast(t,ok?'ok':'err');
+  clearTimeout(sqFlash.t);sqFlash.t=setTimeout(()=>{S.s4.flash=null;if(V&&V.name==='s4o')render()},2600)}
 /* i tavoli della Scala passano dagli stessi canali di quelli del poker */
 const _vtApplyS4=vtApply;
 vtApply=function(st){if(st&&st.game==='scala40'){s4Apply(st);return}return _vtApplyS4(st)};
@@ -11016,153 +11260,420 @@ vtRoomGone=function(rid){if(S.s4.rooms[rid]||String(rid).slice(0,2)==='s4'){s4Go
 /* il link dell'invito apre direttamente il tavolo */
 const _govtS4=H.govt;
 H.govt=function(d){if(d&&d.rid&&String(d.rid).slice(0,2)==='s4'){F.sala='scala';try{LS.set('salatab','scala')}catch(e){}if(S.s4.rooms[d.rid]){s4Open(d.rid);return}S.s4.want=d.rid;go('vlobby');vtSubscribe();vtLoad();return}return _govtS4.apply(this,arguments)};
-/* aggiornamenti: orologio, mosse scadute, controllo periodico */
+/* orologio, mosse scadute, controllo periodico; quando torni sull'app si riallinea subito */
 setInterval(()=>{
   if(!V||V.name!=='s4o'||!S.s4.rid)return;
   if(!S.vt.ch)vtSubscribe();
   const st=S.s4.st,now=Date.now();
-  document.querySelectorAll('[data-s4clk]').forEach(e=>{e.textContent=st?s4Left(st):''});
-  document.querySelectorAll('[data-s4nx]').forEach(e=>{e.textContent=st?Math.max(0,Math.ceil(((st.nextAt||0)-s4Now())/1000)):''});
-  if(now-(S.s4.lpoll||0)>(S.vt.rtOk?12000:3000)){S.s4.lpoll=now;s4Call('state',{},true)}
+  sqTickUi();
+  if(now-(S.s4.lpoll||0)>(S.vt.rtOk&&!S.s4.netErr?12000:3000)){S.s4.lpoll=now;s4Call('state',{},true)}
   if(!st||s4Mine(st)<0)return;
   const due=(s4Play(st)&&st.deadline&&s4Now()>st.deadline+800)||(st.phase==='roundEnd'&&st.nextAt&&s4Now()>st.nextAt+500);
   if(due&&now-(S.s4.lt||0)>2500){S.s4.lt=now;s4Call('tick',{},true)}
 },1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&V&&V.name==='s4o'&&S.s4.rid){S.s4.lpoll=Date.now();s4Call('state',{},true)}});
+window.addEventListener('online',()=>{if(V&&V.name==='s4o'&&S.s4.rid)s4Call('state',{},true)});
 
-/* --- disegno --- */
-function s4Hint(st,i){
-  const me=st.seats[i],my=st.turn===i,sel=s4Ids(F.s4.sel);
-  if(!my){const t=st.seats[st.turn];return t?`Tocca a <b>${esc(t.name)}</b>…`:''}
-  if(st.phase==='draw')return me.opened?'Pesca dal mazzo o prendi l\'ultima carta scartata':'Pesca dal mazzo. Dagli scarti puoi prendere solo se la usi subito per aprire';
-  const stp=F.s4.stage.reduce((a,m)=>a+((s40An(s4Ids(m))||{}).pts||0),0);
-  if(sel.length>=3){const a=s40An(sel);if(a)return `${a.type==='set'?(sel.length===4?'Poker':'Tris'):'Scala'} da <b>${a.pts} punti</b>: tocca «Cala»`}
-  if(sel.length&&me.opened&&st.melds.some(m=>s40CanAttach(m,sel)||(sel.length===1&&s40SwapOk(m,sel[0]))))return 'Tocca una combinazione evidenziata sul tavolo per attaccare';
-  if(sel.length===1)return `Tocca «Scarta» per buttare ${esc(s40Name(sel[0]))} e finire il turno`;
-  if(sel.length>=1&&sel.length<3)return 'Una combinazione ha almeno 3 carte';
-  if(sel.length)return 'Queste carte non formano una combinazione';
-  if(!me.opened)return F.s4.stage.length?`Apertura: <b>${stp}</b> punti su 40${stp>=40?' · tocca «Apri»':''}`:'Seleziona le carte di una combinazione. Per aprire servono 40 punti';
-  return 'Cala, attacca o scarta una carta per finire il turno';
+/* suoni brevi e discreti (si spengono con l'interruttore dei suoni) */
+const sqSnd=(()=>{let A=null;const ctx=()=>{if(!A){try{A=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}try{A&&A.state==='suspended'&&A.resume()}catch(e){}return A};
+  const nz=(dur,f,q,vol,t0)=>{const a=ctx();if(!a)return;const n=a.createBuffer(1,Math.max(1,a.sampleRate*dur|0),a.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.4);
+    const s=a.createBufferSource(),b=a.createBiquadFilter(),g=a.createGain();s.buffer=n;b.type='bandpass';b.frequency.value=f;b.Q.value=q;g.gain.value=vol;s.connect(b).connect(g).connect(a.destination);s.start(a.currentTime+(t0||0))};
+  return k=>{if(S.vt.sound===false||document.hidden)return;
+    if(k==='tick')nz(.025,4200,2,.18);else if(k==='card')nz(.09,2400,.8,.35);else if(k==='meld'){nz(.07,2000,.8,.3);nz(.07,2300,.8,.28,.07);nz(.07,2600,.8,.26,.14)}
+    else if(k==='soft')nz(.16,800,.6,.2);else if(k==='lift')nz(.03,3200,1.5,.12)}})();
+const sqBuzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+/* ---------------- 2) disegno ---------------- */
+const SQ_SUIT={s:'♠',h:'♥',d:'♦',c:'♣'};
+/* posizione dei semi al centro, come sulle carte vere (x%, y%, capovolto) */
+const SQ_PIPS={2:[[50,20],[50,80,1]],3:[[50,20],[50,50],[50,80,1]],4:[[33,20],[67,20],[33,80,1],[67,80,1]],5:[[33,20],[67,20],[50,50],[33,80,1],[67,80,1]],
+  6:[[33,20],[67,20],[33,50],[67,50],[33,80,1],[67,80,1]],7:[[33,20],[67,20],[50,35],[33,50],[67,50],[33,80,1],[67,80,1]],
+  8:[[33,20],[67,20],[50,35],[33,50],[67,50],[50,65,1],[33,80,1],[67,80,1]],9:[[33,20],[67,20],[33,40],[67,40],[50,50],[33,60,1],[67,60,1],[33,80,1],[67,80,1]],
+  10:[[33,20],[67,20],[50,30],[33,40],[67,40],[33,60,1],[67,60,1],[50,70,1],[33,80,1],[67,80,1]]};
+const SQ_FIG={J:'♞\uFE0E',Q:'♛\uFE0E',K:'♚\uFE0E'};
+function sqCard(c,o){
+  o=o||{};const id=c&&c.id!=null&&o.cid!==false?` data-cid="${c.id}"`:'',cls='qc '+(o.cls||''),at=o.attr||'';
+  if(!c||c.back)return `<span class="${cls} qb"${id} ${at} aria-hidden="true"><i></i></span>`;
+  if(c.r==='X')return `<span class="${cls} qj"${id} ${at} role="img" aria-label="Jolly"><span class="qi"><b>J</b><i>★</i></span><span class="qjc"><i>★</i><em>Jolly</em></span><span class="qi br"><b>J</b><i>★</i></span></span>`;
+  const r=c.r==='T'?'10':c.r,su=SQ_SUIT[c.s]+'\uFE0E',red=c.s==='h'||c.s==='d';
+  const mid=c.r==='A'?`<span class="qa">${su}</span>`:'JQK'.includes(c.r)?`<span class="qf"><i>${SQ_FIG[c.r]}</i><em>${su}</em></span>`
+    :`<span class="qpp">${SQ_PIPS[+r].map(([x,y,f])=>`<i style="left:${x}%;top:${y}%"${f?' class="f"':''}>${su}</i>`).join('')}</span>`;
+  return `<span class="${cls} ${red?'red':'blk'}${r==='10'?' r10':''}"${id} ${at} role="img" aria-label="${esc(s40Name(c))}"><span class="qi"><b>${r}</b><i>${su}</i></span>${mid}<span class="qi br"><b>${r}</b><i>${su}</i></span></span>`;
 }
-function s4Head(st,sub){
-  return `<header class="t3-top"><button class="t3-ib" data-act="s4back" aria-label="Torna alla sala giochi">${ico('back',22)}</button>
-<div class="t3-tt"><b class="ell">${esc(st?st.room.name:'Scala 40')}</b><span>${sub}</span></div>
-<button class="t3-ib" data-act="rules" data-g="scala40" aria-label="Regole della Scala 40">?</button><button class="t3-ib" data-act="s4menu" aria-label="Altre opzioni">${ico('dots',20)}</button></header>`;
+const sqFirst=n=>esc(String(n||'').split(' ')[0]);
+/* l'anello del tempo intorno all'avatar: si aggiorna da solo ogni secondo */
+function sqRingP(st,j){if(!s4Play(st)||st.turn!==j)return 0;const s=st.seats[j],tot=s&&s.away?4:Math.max(30,st.cfg.turnSec||90);return Math.max(0,Math.min(1,(((st.deadline||0)-s4Now())/1000)/tot))}
+function sqAva(st,j,cls){const p=st.seats[j],act=s4Play(st)&&st.turn===j;
+  return `<span class="sqav ${cls||''} ${act?'on':''}" ${act?`data-sqring="${j}"`:''} style="--p:${act?sqRingP(st,j).toFixed(3):0}">${ava(p.name)}${p.opened?'<i class="sqav-op" title="Ha aperto"></i>':''}</span>`}
+function sqTickUi(){
+  const st=S.s4.st;if(!st)return;
+  document.querySelectorAll('[data-sqring]').forEach(e=>e.style.setProperty('--p',sqRingP(st,+e.dataset.sqring).toFixed(3)));
+  document.querySelectorAll('[data-s4clk]').forEach(e=>{const l=s4Left(st);e.textContent=l;e.closest('.sqclk')&&e.closest('.sqclk').classList.toggle('low',l<=10)});
+  document.querySelectorAll('[data-s4nx]').forEach(e=>{e.textContent=Math.max(0,Math.ceil(((st.nextAt||0)-s4Now())/1000))});
+  const n=$$id('sq-net');if(n)n.hidden=!(S.s4.netErr&&Date.now()-S.s4.netErr<15000)&&navigator.onLine!==false;
 }
-function vS4o(){
-  const st=S.s4.st,acct=myAcct();
-  if(!st)return `<div class="bj s40">${s4Head(null,'Carico il tavolo…')}<div class="s40-tbl"><p class="s40-none">Mi collego al tavolo…</p></div></div>`;
-  const i=s4Mine(st),me=i>=0?st.seats[i]:null,ms=st.room.maxSeats||4,cfgTx=(st.cfg.mode==='101'?'a 101 punti':'una smazzata')+' · '+(st.cfg.turnSec>=120?st.cfg.turnSec/60+' min':st.cfg.turnSec+' s')+' a turno';
-  if(st.phase==='wait'){
-    const sat=st.seats.filter(Boolean);
-    const slots=Array.from({length:ms},(_,k)=>st.seats[k]).map(s=>s?`<div class="s4-seat">${ava(s.name)}<b class="ell">${esc(s.acct===acct?'Tu':s.name)}</b></div>`:`<div class="s4-seat free"><span class="s4-free">+</span><b>Libero</b></div>`).join('');
-    return `<div class="bj s40">${s4Head(st,'Scala 40 con gli amici')}
-<div class="s4-wait"><div class="s4-wt"><b>${sat.length<2?'Aspettiamo gli altri':'Si può cominciare'}</b><span>${sat.length} sedut${sat.length===1?'o':'i'} su ${ms} · ${cfgTx}</span></div>
-<div class="s4-seats">${slots}</div>
-<button class="btn ghost" data-act="s4inv">${ico('uplus',18)} Invita gli amici</button>
-${me?`<button class="btn" data-act="s4start" ${sat.length>=2&&!S.s4.busy?'':'disabled'}>${sat.length>=2?'Distribuisci le carte':'Serve almeno un altro giocatore'}</button>
-<p class="mut xs" style="text-align:center;margin:0">Chi si siede riceve 13 carte. Può cominciare chiunque sia seduto.</p>`
-:`<button class="btn" data-act="s4sit" ${sat.length<ms?'':'disabled'}>${sat.length<ms?'Siediti al tavolo':'Il tavolo è pieno'}</button>`}
-</div></div>`;
+const sqMode=()=>{const st=S.s4.st;return !st?'load':st.phase==='wait'?'wait':'game'};
+const sqCfgTx=st=>(st.cfg.mode==='101'?'A 101 punti':'Una smazzata')+' · '+(st.cfg.turnSec>=120?st.cfg.turnSec/60+' min':st.cfg.turnSec+' s')+' a turno';
+
+function sqTop(st){
+  const sub=!st?'Mi collego al tavolo…':st.phase==='wait'?'Sala d\'attesa':'Smazzata '+st.round+' · '+(st.cfg.mode==='101'?'a 101 punti':'una smazzata');
+  return `<button class="sqib" data-act="s4back" aria-label="Torna alla sala giochi">${ico('back',20)}</button>
+<div class="sq-tt"><b class="ell">${esc(st?st.room.name:'Scala 40')}</b><span class="ell">${sub}</span></div>
+<span class="sq-net" id="sq-net" hidden>Riconnessione…</span>
+<button class="sqib" data-act="vtsound" aria-label="${S.vt.sound!==false?'Spegni i suoni':'Accendi i suoni'}">${ico(S.vt.sound!==false?'vol':'mute',18)}</button>
+<button class="sqib" data-act="rules" data-g="scala40" aria-label="Regole della Scala 40"><b>?</b></button>
+<button class="sqib" data-act="s4menu" aria-label="Altre opzioni">${ico('dots',18)}</button>`;
+}
+function sqSeatsOrder(st,i){const o=[],n=st.seats.length;for(let k=1;k<=n;k++){const j=((i<0?n-1:i)+k)%n;if(j!==i&&st.seats[j])o.push(j)}return o}
+function sqOpps(st,i){
+  const o=sqSeatsOrder(st,i);
+  return `<div class="sqo-row n${o.length}">`+o.map(j=>{const p=st.seats[j],act=s4Play(st)&&st.turn===j;
+    return `<div class="sqo ${act?'act':''} ${p.out?'out':''}" data-seat="${j}">${sqAva(st,j)}
+<span class="sqo-t"><b class="ell">${sqFirst(p.name)}</b><span class="sqo-m">${p.out?`<em>${p.left?'Uscito':'Fuori'}</em>`:`<i class="sqo-cb" aria-hidden="true"></i><b class="num">${p.n||0}</b>`}<span class="num">${p.score} pt</span></span>
+<span class="sqo-s ${p.away?'away':p.opened?'op':''}">${p.away?'Assente':act?(st.phase==='draw'?'Pesca…':'Gioca…'):p.opened?'Ha aperto':'Da aprire'}</span></span></div>`}).join('')+'</div>';
+}
+function sqPiles(st,my){
+  const top=st.pitTop,canS=my&&st.phase==='draw',canP=canS&&!!top,log=(st.log||[]).slice(-1)[0];
+  return `<button class="sqpile sqstock ${canS?'go':''}" id="sq-stock" data-area="stock" data-act="s4draw" data-f="stock" ${canS?'':'aria-disabled="true"'} aria-label="Mazzo: ${st.stockN} carte">
+<span class="sqstk">${st.stockN>2?sqCard(null,{cls:'p q3'}):''}${st.stockN>1?sqCard(null,{cls:'p q2'}):''}${st.stockN?sqCard(null,{cls:'p'}):'<span class="qe"></span>'}</span><span class="sqpl">Mazzo <b class="num">${st.stockN}</b></span></button>
+<button class="sqpile sqpit ${canP?'go':''} ${top&&top.id===st.fromPit?'':''}" id="sq-pit" data-area="pit" data-act="s4draw" data-f="pit" ${canP?'':'aria-disabled="true"'} aria-label="Scarti${top?': '+esc(s40Name(top)):''}">
+<span class="sqstk">${st.pitN>1?'<span class="qc p qunder"></span>':''}${top?sqCard(top,{cls:'p'}):'<span class="qe"></span>'}</span><span class="sqpl">Scarti</span></button>
+<div class="sqlog" aria-live="polite">${log?`<span class="sqlog-i" data-k="${esc(String(log.at))}">${esc(log.t)}</span>`:''}</div>`;
+}
+function sqMeldTargets(st,i,sel){
+  const me=st.seats[i];if(!me||!me.opened||F.s4.stage.length||!sel.length||st.phase!=='play'||st.turn!==i)return new Set();
+  return new Set(st.melds.filter(m=>s40CanAttach(m,sel)||(sel.length===1&&s40SwapOk(m,sel[0]))).map(m=>m.id));
+}
+function sqMelds(st,i,tg){
+  if(!st.melds.length)return `<div class="sqempty"><b>Il tavolo è vuoto</b><span>Per aprire servono almeno 40 punti in combinazioni</span></div>`;
+  /* le combinazioni raggruppate per giocatore, nell'ordine in cui siedono */
+  const ord=[i].concat(sqSeatsOrder(st,i)).filter(j=>j>=0);
+  return ord.map(j=>{const ms=st.melds.filter(m=>m.owner===j);if(!ms.length)return '';const p=st.seats[j];
+    return `<div class="sqmg"><span class="sqmg-h"><span class="sqdot" style="--h:${hueOf(p?p.name:'?')}"></span>${j===i?'Tu':sqFirst(p?p.name:'')}</span><div class="sqmg-l">${ms.map(m=>{const a=s40An(m.cards),can=tg.has(m.id);
+      return `<button class="sqm ${can?'can':''}" data-mid="${m.id}" data-act="s4att" aria-label="${a?(a.type==='set'?'Tris':'Scala'):'Combinazione'} di ${esc(p?p.name:'')}${can?': tocca per attaccare':''}"><span class="sqm-c" style="--n:${m.cards.length}">${m.cards.map(c=>sqCard(c,{cls:'m'})).join('')}</span>${can?'<i class="sqm-plus">+</i>':''}</button>`}).join('')}</div></div>`}).join('');
+}
+function sqMe(st,i){
+  const me=st.seats[i];if(!me)return `<div class="sqme spect"><span class="grow"><b>Stai guardando</b><small>${st.phase==='matchEnd'||st.phase==='wait'?'Siediti per giocare la prossima':'Le carte degli altri restano coperte'}</small></span></div>`;
+  const my=s4Play(st)&&st.turn===i&&!me.out,srt=LS.get('s40sort','suit'),n=(S.s4.cards||[]).length;
+  return `<div class="sqme ${my?'turn':''} ${me.out?'out':''}">${sqAva(st,i,'sm')}
+<span class="grow"><b>${me.out?(me.left?'Sei uscito':'Sei fuori'):my?'Tocca a te':'Tu'}</b><small>${me.opened?'<span class="op">Hai aperto</span>':'Apri con 40 punti'} · ${me.score} pt${me.out?'':' · '+n+' carte'}</small></span>
+${my?`<span class="sqclk"><i aria-hidden="true">⏱</i><b class="num" data-s4clk>${s4Left(st)}</b></span>`:''}
+${me.out?'':`<button class="sqsort" data-act="s4sort" aria-label="Ordina per ${srt==='rank'?'seme':'valore'}">${srt==='rank'?'<span>7</span><span>7</span>':'<span class="r">♥</span><span>♠</span>'}<small>Ordina</small></button>`}</div>`;
+}
+function sqStage(){
+  if(!F.s4.stage.length)return '';const pts=F.s4.stage.reduce((a,m)=>a+((s40An(s4Ids(m))||{}).pts||0),0);
+  return `<div class="sqstg"><div class="sqstg-h"><b>Apertura</b><span class="sqbar"><i style="width:${Math.min(100,pts/40*100)}%"></i></span><span class="num ${pts>=40?'ok':''}">${pts}/40</span></div>
+<div class="sqstg-l">${F.s4.stage.map((m,k)=>`<button class="sqsg" data-act="s4unst" data-k="${k}" aria-label="Riporta in mano"><span class="sqm-c" style="--n:${m.length}">${s40Order(s4Ids(m)).map(c=>sqCard(c,{cls:'m'})).join('')}</span><i>×</i></button>`).join('')}</div></div>`;
+}
+/* la mano: carte larghe e leggibili, sovrapposte quanto basta e con un leggero ventaglio */
+function sqHand(st,i){
+  const me=st.seats[i];if(!me||me.out)return '';
+  const cards=sqHandCards(),n=cards.length;if(!n)return '';
+  const big=innerWidth>=900;
+  let cw=big?Math.min(104,Math.max(80,innerWidth*.07)):Math.max(58,Math.min(86,innerWidth*.17));
+  const fan=n<=16?Math.min(1,9/n):0,W0=Math.max(240,S.s4.hw||Math.min(innerWidth,1180)-20),W=()=>W0-16-cw*(fan?.32:.05);
+  let step=n>1?Math.min(cw*.62,(W()-cw)/(n-1)):0;
+  if(step<cw*.3){cw=Math.max(50,cw*.88);step=n>1?Math.min(cw*.62,(W()-cw)/(n-1)):0}
+  const sel=new Set(F.s4.sel),my=s4Play(st)&&st.turn===i;
+  return `<div class="sqh-in" style="--cw:${cw.toFixed(1)}px;--step:${step.toFixed(1)}px">${cards.map((c,k)=>{const d=k-(n-1)/2,rot=(d*fan).toFixed(2),dy=(Math.abs(d)*Math.abs(d)*fan*.32).toFixed(1);
+    return sqCard(c,{cls:'h'+(sel.has(c.id)?' on':'')+(my&&c.id===S.s4.drawn?' nw':'')+(c.id===st.fromPit&&my?' fp':''),attr:`style="--r:${rot}deg;--y:${dy}px" tabindex="0" aria-pressed="${sel.has(c.id)}"`})}).join('')}</div>`;
+}
+/* le azioni: compaiono solo quelle che hanno senso in quel momento */
+function sqActs(st,i){
+  const me=st.seats[i],F0=S.s4.flash&&Date.now()-S.s4.flash.at<2600?S.s4.flash:null,fl=F0&&F0.t,bz=S.s4.busy;
+  const btn=(act,label,sub,kind,dis,extra)=>`<button class="sqbtn ${kind||''}" data-act="${act}" ${extra||''} ${dis||bz?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
+  const wrap=(hint,btns,cls)=>`<div class="sqhint ${fl?(F0.ok?'ok':'err'):''} ${cls||''}" role="status">${fl?esc(fl):hint}</div>${btns?`<div class="sqbtns">${btns}</div>`:''}`;
+  if(!me)return wrap(st.phase==='wait'?'':`Tocca a <b>${esc(st.seats[st.turn]?st.seats[st.turn].name:'')}</b>`,'');
+  if(me.out)return wrap(`Guardi la partita · tocca a <b>${esc(st.seats[st.turn]?st.seats[st.turn].name:'')}</b>`,'');
+  const my=s4Play(st)&&st.turn===i,sel=s4Ids(F.s4.sel),clr=sel.length?`<button class="sqclr" data-act="s4clr" aria-label="Deseleziona">${sel.length}<i>×</i></button>`:'';
+  if(!my){const t=st.seats[st.turn];return wrap(`<span class="sqwait"><i></i><i></i><i></i></span> Tocca a <b>${esc(t?t.name:'')}</b> · intanto puoi riordinare le carte trascinandole`,clr?`<div class="sqsp"></div>${clr}`:'')}
+  if(st.phase==='draw'){const top=st.pitTop;
+    return wrap(me.opened?'Pesca dal mazzo o prendi l\'ultimo scarto':'Pesca. Lo scarto si può prendere solo per aprire subito',
+      btn('s4draw','Pesca dal mazzo','','pri','','data-f="stock"')+(top?btn('s4draw','Prendi '+esc(s40Name(top)),me.opened?'dagli scarti':'per aprire','alt','','data-f="pit"'):''))}
+  const hand=sqHandCards(),left=hand.length-sel.length,stp=F.s4.stage.reduce((a,m)=>a+((s40An(s4Ids(m))||{}).pts||0),0);
+  const tg=sqMeldTargets(st,i,sel),a=sel.length>=3?s40An(sel):null;
+  const nm=a?(a.type==='set'?(sel.length===4?'poker':'tris'):'scala'):'';
+  if(!sel.length){
+    if(F.s4.stage.length)return wrap(stp>=40?'Pronto: tocca <b>Apri</b> per calare tutto':`Ti mancano <b>${40-stp}</b> punti per aprire`,btn('s4unstage','Annulla','','ghost')+btn('s4open','Apri',stp+' punti','pri',stp<40));
+    if(st.fromPit&&!me.opened&&!st.acts)return wrap('Usa lo scarto preso in una combinazione da 40 punti, oppure rimettilo',btn('s4unpit','Rimetti lo scarto','','ghost'));
+    return wrap(me.opened?'Seleziona le carte da calare o da attaccare, oppure una da scartare':'Seleziona le carte di una combinazione: per aprire servono 40 punti','');
   }
-  const play=s4Play(st),my=!!(me&&!me.out&&play&&st.turn===i),now=s4Now();
-  const hand=me&&!me.out?s4Hand():[],sel=s4Ids(F.s4.sel),top=st.pitTop;
-  const order=[],n=st.seats.length;for(let k=1;k<=n;k++){const j=((i<0?n-1:i)+k)%n;if(j!==i&&st.seats[j])order.push(j)}
-  const opp=order.map(j=>{const p=st.seats[j],act=play&&st.turn===j;return `<div class="s40-op ${act?'act':''} ${p.out?'out':''}"><span class="s40-av">${ava(p.name,'s')}</span><b class="ell">${esc(p.name.split(' ')[0])}</b><span class="s40-oc">${p.out?(p.left?'Uscito':'Fuori'):`<i class="s40-fan">${'<i></i>'.repeat(Math.min(5,Math.ceil((p.n||0)/3)))}</i>${p.n||0}`}${act?`<em class="s4-clk" data-s4clk>${s4Left(st)}</em>`:''}</span><span class="s40-os ${p.opened?'on':''}">${p.away?'Assente':p.opened?'Aperto':'Chiuso'} · ${p.score} pt</span></div>`}).join('');
-  const canAtt=m=>my&&st.phase==='play'&&me.opened&&!F.s4.stage.length&&sel.length&&(s40CanAttach(m,sel)||(sel.length===1&&s40SwapOk(m,sel[0])));
-  const who=o=>o===i?'tua':esc((st.seats[o]?st.seats[o].name:'?').slice(0,1).toUpperCase());
-  const melds=st.melds.map(m=>`<button class="s40-meld ${canAtt(m)?'can':''} ${now-(m.at||0)<1500?'new':''}" data-act="s4att" data-mid="${m.id}" aria-label="Combinazione di ${esc(st.seats[m.owner]?st.seats[m.owner].name:'')}"><span class="s40-mc">${m.cards.map(c=>s40Card(c,'m')).join('')}</span><small>${who(m.owner)}</small></button>`).join('');
-  const stp=F.s4.stage.reduce((a,m)=>a+((s40An(s4Ids(m))||{}).pts||0),0);
-  const stage=F.s4.stage.length?`<div class="s40-stage"><div class="s40-sth"><b>Apertura</b><span class="num">${stp} / 40 punti</span></div><div class="s40-stm">${F.s4.stage.map(m=>`<span class="s40-mc">${s40Order(s4Ids(m)).map(c=>s40Card(c,'s')).join('')}</span>`).join('')}</div></div>`:'';
-  const handH=s4Sorted(hand).map(c=>s40Card(c,'m',(F.s4.sel.includes(c.id)?'on ':'')+(c.id===S.s4.drawn&&my?'nw ':''),`data-act="s4sel" data-id="${c.id}" role="button" aria-pressed="${F.s4.sel.includes(c.id)}"`)).join('');
-  let ctl='';
-  if(st.phase==='roundEnd'||st.phase==='matchEnd'){
-    const R=st.res||{},fin=st.phase==='matchEnd',W=st.seats[R.w],WM=fin&&R.winner!=null?st.seats[R.winner]:null;
-    const title=fin?(R.winner===i?'Hai vinto la partita!':(WM?esc(WM.name)+' vince la partita':'Partita finita')):(R.w===i?'Hai chiuso la smazzata!':esc(W?W.name:'')+' chiude la smazzata');
-    const rows=st.seats.map((p,k)=>p?`<div class="${k===i?'me':''} ${p.out?'out':''}"><span class="ell">${esc(k===i?'Tu':p.name)}${R.shown&&R.shown[k]&&!fin?`<i class="s4-sh">${R.shown[k].map(c=>s40Card(c,'s')).join('')}</i>`:''}</span><span class="num">${p.last?'+'+p.last:'0'}</span><b class="num">${p.score}${p.out?' · '+(p.left?'uscito':'fuori'):''}</b></div>`:'').join('');
-    const btns=fin?(me?`<div class="bj-acts two"><button class="t3-go fold" data-act="s4leave">${armed.s4leave?'Tocca ancora':'Alzati'}</button><button class="t3-go raise" data-act="s4start" ${st.seats.filter(Boolean).length>=2&&!S.s4.busy?'':'disabled'}>Rivincita</button></div>`:`<div class="bj-acts two"><button class="t3-go fold" data-act="s4back">Esci</button><button class="t3-go raise" data-act="s4sit">Siediti</button></div>`)
-      :(me&&!me.out?`<div class="bj-acts"><button class="t3-go raise" data-act="s4next" ${S.s4.busy?'disabled':''}>Prossima smazzata<small>parte da sola fra <span data-s4nx>${Math.max(0,Math.ceil(((st.nextAt||0)-now)/1000))}</span> s</small></button></div>`:`<span class="mut xs">La prossima smazzata parte fra <span data-s4nx>${Math.max(0,Math.ceil(((st.nextAt||0)-now)/1000))}</span> s</span>`);
-    ctl=`<div class="s40-res"><b class="s40-rt">${title}</b><div class="s40-tab">${rows}</div>${st.cfg.mode==='101'&&!fin?'<span class="mut xs">A 101 punti si è fuori. Vince l\'ultimo che resta.</span>':''}${btns}</div>`;
-  }else if(!me||me.out){
-    const t=st.seats[st.turn];ctl=`<div class="t3-wait wide"><span>${me?'Sei fuori: guardi la partita':'Stai guardando'} · tocca a <b>${esc(t?t.name:'')}</b></span></div>`;
-  }else if(my&&st.phase==='draw'){
-    ctl=`<div class="bj-acts two"><button class="t3-go call" data-act="s4draw" data-f="stock" ${S.s4.busy?'disabled':''}>Pesca dal mazzo</button><button class="t3-go fold" data-act="s4draw" data-f="pit" ${top&&!S.s4.busy?'':'disabled'}>Prendi lo scarto${top?`<small>${esc(s40Name(top))}</small>`:''}</button></div>`;
-  }else if(my){
-    const a=sel.length>=3?s40An(sel):null,left=hand.length-sel.length,bz=S.s4.busy?'disabled':'';
-    const b1=F.s4.stage.length?`<button class="t3-go fold" data-act="s4unstage">Annulla</button>`:st.fromPit&&!me.opened&&!st.acts?`<button class="t3-go fold" data-act="s4unpit" ${bz}>Rimetti lo scarto</button>`:'';
-    const b2=`<button class="t3-go call" data-act="s4meld" ${a&&left>=1&&!S.s4.busy?'':'disabled'}>Cala${a?`<small>${a.pts} punti</small>`:''}</button>`;
-    const b3=!me.opened&&F.s4.stage.length?`<button class="t3-go raise" data-act="s4open" ${stp>=40&&!S.s4.busy?'':'disabled'}>Apri<small>${stp}/40</small></button>`:`<button class="t3-go raise" data-act="s4disc" ${sel.length===1&&!S.s4.busy?'':'disabled'}>Scarta${sel.length===1?`<small>${esc(s40Name(sel[0]))}</small>`:''}</button>`;
-    ctl=`<div class="bj-acts ${b1?'s40-acts':'two'}">${b1}${b2}${b3}</div>`;
-  }else{const t=st.seats[st.turn];ctl=`<div class="t3-wait wide"><span>Tocca a <b>${esc(t?t.name:'')}</b>…</span></div>`}
-  const log=(st.log||[]).slice(-1)[0];
-  return `<div class="bj s40 s4o" id="s4root">
-${s4Head(st,'Smazzata '+st.round+' · '+(st.cfg.mode==='101'?'a 101 punti':'una smazzata'))}
-<div class="s40-ops ${order.length>3?'many':''}">${opp}</div>
-<div class="s40-tbl">
-<div class="s40-piles"><button class="s40-stock" data-act="s4draw" data-f="stock" ${my&&st.phase==='draw'?'':'disabled'} aria-label="Mazzo, ${st.stockN} carte">${cardHTML(null,'m')}<span class="num">${st.stockN}</span></button>
-<button class="s40-pit" data-act="s4draw" data-f="pit" ${my&&st.phase==='draw'&&top?'':'disabled'} aria-label="Scarti">${top?s40Card(top,'m'):'<span class="s40-empty"></span>'}<span>Scarti</span></button>
-<div class="s40-log">${log?esc(log.t):''}</div></div>
-<div class="s40-melds">${melds||'<p class="s40-none">Il tavolo è vuoto: la prima combinazione deve valere almeno 40 punti.</p>'}</div>
-</div>
-${stage}
-${me&&!me.out&&play?`<div class="s40-hint">${s4Hint(st,i)}</div>`:''}
-${me&&!me.out?`<div class="s40-hand ${hand.length>13?'tight':''}">${handH}</div>
-<div class="s40-me"><span>${me.opened?'<b class="on">Hai aperto</b>':'Non hai ancora aperto'} · ${me.score} punti</span><span>${my?`⏱ <b data-s4clk>${s4Left(st)}</b> s · `:''}${hand.length} carte</span></div>`:''}
-<div class="t3-ctl bj-ctl">${ctl}</div>
-</div>`;
+  let hint='',b='';
+  if(a){b+=btn('s4meld',me.opened?'Cala '+nm:'Metti nell\'apertura',a.pts+' punti','pri',left<1);hint=left<1?'Ti deve restare una carta da scartare':`${nm[0].toUpperCase()+nm.slice(1)} da <b>${a.pts}</b> punti${tg.size?' · oppure attaccala a una combinazione':''}`}
+  else if(tg.size)hint='Tocca una combinazione evidenziata per attaccare';
+  else if(sel.length===2)hint='Una combinazione ha almeno 3 carte';
+  else if(sel.length>2)hint='Queste carte non formano una combinazione';
+  const pitLock=sel.length===1&&sel[0].id===st.fromPit&&hand.some(x=>x.id!==st.fromPit&&x.r!=='X');
+  if(pitLock){if(!hint)hint=tg.size?'Attacca la carta presa dagli scarti a una combinazione evidenziata':'La carta presa dagli scarti va usata: non si può riscartare'}
+  else if(sel.length===1){const c=sel[0];b+=btn('s4disc','Scarta '+esc(s40Name(c)),'e finisci il turno','pri');if(!hint)hint=tg.size?'Attaccala a una combinazione evidenziata o scartala':'Scartala per finire il turno, o trascinala sugli scarti'}
+  if(F.s4.stage.length&&!me.opened){b=btn('s4open','Apri',stp+' punti','alt',stp<40)+b}
+  return wrap(hint,`${clr}${b}`);
 }
+/* fine smazzata e fine partita: un pannello sopra il tavolo, che si può abbassare per guardare le carte */
+function sqOver(st,i){
+  if(st.phase!=='roundEnd'&&st.phase!=='matchEnd')return '';
+  const R=st.res||{},fin=st.phase==='matchEnd',me=i>=0?st.seats[i]:null,now=s4Now();
+  const W=st.seats[R.w],WM=fin&&R.winner!=null?st.seats[R.winner]:null;
+  if(F.s4.ovMin)return `<button class="sqov-mini" data-act="s4ov">${fin?ico('trophy',18)+' Risultati della partita':'Risultati della smazzata'} <span>Mostra</span></button>`;
+  const idx=st.seats.map((p,k)=>p?k:-1).filter(k=>k>=0);
+  const rows=(fin&&R.ranking?R.ranking.map(x=>x.i).filter(k=>st.seats[k]).concat(idx.filter(k=>!(R.ranking||[]).some(x=>x.i===k))):idx.slice().sort((a,b)=>(st.seats[a].out-st.seats[b].out)||st.seats[a].score-st.seats[b].score));
+  const lim=st.cfg.mode==='101';
+  const body=rows.map((k,pos)=>{const p=st.seats[k],sh=!fin&&R.shown&&R.shown[k];const win=fin?k===R.winner:k===R.w;
+    return `<div class="sqr ${k===i?'me':''} ${p.out?'out':''} ${win?'win':''}"><span class="sqr-p">${fin?`<i class="sqr-n">${pos+1}</i>`:''}${ava(p.name,'s')}</span>
+<span class="sqr-b"><b class="ell">${esc(k===i?'Tu':p.name)}${win?(fin?' <em>vince</em>':' <em>chiude</em>'):''}${p.out&&!win?` <em class="o">${p.left?'uscito':'fuori'}</em>`:''}</b>
+${lim?`<span class="sqbar ${p.score>=80?'hot':''}"><i style="width:${Math.min(100,p.score/101*100)}%"></i></span>`:''}
+${sh&&sh.length?`<span class="sqr-sh">${sh.map(c=>c.r==='X'?'<i class="j">★</i>':`<i class="${c.s==='h'||c.s==='d'?'r':''}">${c.r==='T'?'10':c.r}${SQ_SUIT[c.s]}\uFE0E</i>`).join('')}</span>`:''}</span>
+<span class="sqr-s">${fin?'':`<small class="num">${p.last?'+'+p.last:'0'}</small>`}<b class="num">${p.score}</b></span></div>`}).join('');
+  const hist=fin&&(st.sc||[]).length>1?`<details class="sqhist"><summary>Punti smazzata per smazzata</summary><div class="sqhist-t" style="--c:${idx.length}"><span></span>${idx.map(k=>`<b class="ell">${sqFirst(st.seats[k].name)}</b>`).join('')}${st.sc.map(x=>`<span>${x.r}ª</span>${idx.map(k=>`<span class="num ${x.w===k?'w':''}">${x.p[k]==null?'–':x.p[k]}</span>`).join('')}`).join('')}</div></details>`:'';
+  const t=fin?(R.winner===i?'Hai vinto la partita!':WM?esc(WM.name)+' vince la partita':'Partita finita'):(R.w===i?'Hai chiuso la smazzata!':esc(W?W.name:'')+' chiude la smazzata');
+  const nx=Math.max(0,Math.ceil(((st.nextAt||0)-now)/1000));
+  const foot=fin?(me?`<button class="sqbtn ghost" data-act="s4leave">${armed.s4leave?'Tocca ancora':'Alzati'}</button><button class="sqbtn pri" data-act="s4start" ${st.seats.filter(Boolean).length>=2&&!S.s4.busy?'':'disabled'}><span>Rivincita</span><small>stessi giocatori</small></button>`:`<button class="sqbtn ghost" data-act="s4back">Esci</button><button class="sqbtn pri" data-act="s4sit"><span>Siediti</span><small>per la rivincita</small></button>`)
+    :(me&&!me.out?`<button class="sqbtn pri" data-act="s4next" ${S.s4.busy?'disabled':''}><span>Prossima smazzata</span><small>parte da sola fra <b data-s4nx>${nx}</b> s</small></button>`:`<span class="sqov-wait">La prossima smazzata parte fra <b data-s4nx>${nx}</b> s</span>`);
+  return `<div class="sqov ${fin?'fin':''} ${(fin?R.winner===i:R.w===i)?'won':''}" role="dialog" aria-label="${t}"><div class="sqov-c">
+<button class="sqov-x" data-act="s4ov" aria-label="Abbassa e guarda il tavolo">${ico('chev',18)}</button>
+${fin&&WM?`<div class="sqtro">${ava(WM.name)}<i>${ico('trophy',20)}</i></div>`:''}
+<span class="sqov-k">${fin?'Fine partita · '+st.round+(st.round===1?' smazzata':' smazzate'):'Smazzata '+st.round}</span><h2>${t}</h2>
+<div class="sqrs">${body}</div>${hist}
+${!fin&&lim?'<p class="sqov-n">A 101 punti si è fuori · vince l\'ultimo che resta</p>':''}
+<div class="sqov-f">${foot}</div></div></div>`;
+}
+/* la sala d'attesa: i posti intorno al tavolo, inviti e regole della partita */
+function sqWait(st,i){
+  const ms=st.room.maxSeats||4,sat=st.seats.filter(Boolean),me=i>=0,acct=myAcct();
+  const pos=k=>{const a=Math.PI/2+k*2*Math.PI/ms;return `left:${(50+42*Math.cos(a)).toFixed(1)}%;top:${(50+40*Math.sin(a)).toFixed(1)}%`};
+  const seats=Array.from({length:ms},(_,k)=>{const s=st.seats[k];return s?`<div class="sqw-s sat" style="${pos(k)}">${ava(s.name)}<b class="ell">${esc(s.acct===acct?'Tu':sqFirst(s.name))}</b></div>`
+    :`<button class="sqw-s free" style="${pos(k)}" data-act="${me?'s4inv':'s4sit'}" aria-label="${me?'Invita qualcuno':'Siediti qui'}"><span class="sqw-plus">+</span><b>${me?'Invita':'Siediti'}</b></button>`}).join('');
+  const opt=(k,v,l)=>`<button class="${String(st.cfg[k])===String(v)?'on':''}" data-act="s4cfg" data-k="${k}" data-v="${v}" ${me?'':'disabled'}>${l}</button>`;
+  return `<div class="sqw">
+<div class="sqw-t"><div class="sqw-felt"><div class="sqw-c"><span class="sqw-k">Scala 40</span><b>${sat.length<2?'Aspettiamo gli amici':'Si può cominciare'}</b><span>${sat.length} su ${ms} al tavolo</span></div>${seats}</div></div>
+<div class="sqw-p">
+<div class="sqw-o"><span class="sqw-l">Durata</span><div class="seg sm">${opt('mode','101','A 101 punti')}${opt('mode','one','Una smazzata')}</div></div>
+<div class="sqw-o"><span class="sqw-l">Tempo per turno</span><div class="seg sm">${opt('turnSec',60,'1 min')}${opt('turnSec',90,'1½ min')}${opt('turnSec',120,'2 min')}${opt('turnSec',180,'3 min')}</div></div>
+<div class="sqw-a"><button class="sqbtn ghost" data-act="s4inv">${ico('uplus',18)}<span>Invita</span></button><button class="sqbtn ghost" data-act="s4share">${ico('share',18)}<span>Condividi link</span></button></div>
+${me?`<button class="sqbtn pri lg" data-act="s4start" ${sat.length>=2&&!S.s4.busy?'':'disabled'}><span>${sat.length>=2?'Distribuisci le carte':'Serve almeno un altro giocatore'}</span>${sat.length>=2?'<small>13 carte a testa</small>':''}</button>`
+:`<button class="sqbtn pri lg" data-act="s4sit" ${sat.length<ms&&!S.s4.busy?'':'disabled'}><span>${sat.length<ms?'Siediti al tavolo':'Il tavolo è pieno'}</span></button>`}
+</div></div>`;
+}
+/* tutte le zone, ciascuna come HTML: si sostituisce solo quella che cambia */
+function sqParts(){
+  const st=S.s4.st;
+  if(!st)return {top:sqTop(null),body:`<div class="sqload"><span class="sqspin"></span><span>Mi collego al tavolo…</span></div>`};
+  const i=s4Mine(st);
+  if(st.phase==='wait')return {top:sqTop(st),body:sqWait(st,i)};
+  const me=i>=0?st.seats[i]:null,my=!!(me&&!me.out&&s4Play(st)&&st.turn===i),sel=me?s4Ids(F.s4.sel):[];
+  return {top:sqTop(st),opps:sqOpps(st,i),piles:sqPiles(st,my),melds:sqMelds(st,i,sqMeldTargets(st,i,sel)),me:sqMe(st,i),stage:sqStage(),hand:sqHand(st,i),act:sqActs(st,i),over:sqOver(st,i)};
+}
+const SQ_MORPH=new Set(['top','opps','me','act','over','body']);
+const SQC={};
+function sqMorph(el,html){const t=document.createElement(el.tagName);t.innerHTML=html;const ac=[...el.childNodes],bc=[...t.childNodes];
+  for(let k=0;k<bc.length;k++){if(k<ac.length)chMorph(ac[k],bc[k]);else el.appendChild(bc[k].cloneNode(true))}for(let k=bc.length;k<ac.length;k++)ac[k].remove()}
+function sqShell(){
+  const m=sqMode();
+  if(m!=='game')return `<div id="sq" class="sq" data-mode="${m}"><header id="sq-top" class="sq-top"></header><div id="sq-body" class="sq-bodyw"></div></div>`;
+  return `<div id="sq" class="sq" data-mode="game"><header id="sq-top" class="sq-top"></header><div id="sq-opps" class="sq-opps"></div>
+<main class="sq-tab"><div class="sq-rail"><div class="sq-felt"><div id="sq-piles" class="sq-piles"></div><div id="sq-melds" class="sq-melds" data-area="melds"></div></div></div></main>
+<section class="sq-dock"><div id="sq-me"></div><div id="sq-stage" data-area="stage"></div><div id="sq-hand" class="sqh" data-area="hand"></div><div id="sq-act" class="sq-act"></div></section>
+<div id="sq-over"></div></div>`;
+}
+function sqPaint(){
+  const root=$$id('sq');if(!root)return;
+  if(S.s4.drag){S.s4.dirty=true;return}
+  const h=$$id('sq-hand');if(h&&h.clientWidth)S.s4.hw=h.clientWidth;
+  const snap=sqSnap(),prev=S.s4.painted,parts=sqParts();
+  for(const k in parts){const el=$$id('sq-'+k);if(!el||SQC[k]===parts[k])continue;SQC[k]=parts[k];
+    if(SQ_MORPH.has(k))sqMorph(el,parts[k]);else el.innerHTML=parts[k]}
+  root.classList.toggle('myturn',!!(S.s4.st&&s4Play(S.s4.st)&&S.s4.st.turn===s4Mine(S.s4.st)&&S.s4.st.seats[S.s4.st.turn]&&!S.s4.st.seats[S.s4.st.turn].out));
+  root.classList.toggle('ended',!!(S.s4.st&&(S.s4.st.phase==='roundEnd'||S.s4.st.phase==='matchEnd')&&!F.s4.ovMin));
+  sqTickUi();
+  try{sqFlip(snap,prev,S.s4.st)}catch(e){console.warn('sq anim',e)}
+  S.s4.painted=S.s4.st;
+}
+function vS4o(){if(!S.s4.rid){F.sala='scala';V=Object.assign({},V,{name:'vlobby'});return view()}return sqShell()}
 const _viewS4=view;
 view=function(){if(V&&V.name==='s4o'&&S.me)return vS4o();return _viewS4()};
+/* aggiornamenti senza ricaricare: cambia solo la zona toccata, le finestre si aggiornano sul posto */
+const _renderSQ=render;
+render=function(){
+  const root=$$id('sq');
+  if(V&&V.name==='s4o'&&root&&root.dataset.mode===sqMode()&&S.table&&S.me&&!S.locked){
+    const sh=(SH&&db&&unlocked())?sheetHtml():'',sel=$('#sheet');
+    if(sel.__h!==sh){const ty=SH&&SH.type;if(sh&&ty&&sel.__t===ty&&sel.firstElementChild){const t=document.createElement('div');t.innerHTML=sh;if(t.firstElementChild)chMorph(sel.firstElementChild,t.firstElementChild)}else sel.innerHTML=sh;sel.__h=sh;sel.__t=ty;if(SH)SH.anim=false}
+    document.body.classList.toggle('noscroll',!!SH);
+    sqPaint();return;
+  }
+  const sel=$('#sheet');if(sel)sel.__h=undefined;
+  const r=_renderSQ.apply(this,arguments);
+  if($$id('sq')){for(const k in SQC)delete SQC[k];sqPaint()}
+  return r;
+};
+let sqRz=0;window.addEventListener('resize',()=>{clearTimeout(sqRz);sqRz=setTimeout(()=>{if($$id('sq')){S.s4.hw=0;delete SQC.hand;render()}},120)});
 
-/* --- comandi --- */
+/* ---------------- 3) movimento ---------------- */
+function sqSnap(){
+  const m=new Map(),src={};
+  document.querySelectorAll('#sq [data-cid]').forEach(e=>{const a=e.closest('[data-area]');m.set(e.dataset.cid,{r:e.getBoundingClientRect(),h:e.outerHTML,area:a?a.dataset.area:''})});
+  ['sq-stock','sq-pit'].forEach(id=>{const e=$$id(id);if(e){const c=e.querySelector('.qc')||e;src[id]=c.getBoundingClientRect()}});
+  document.querySelectorAll('#sq .sqo[data-seat]').forEach(e=>{const a=e.querySelector('.sqav');src['seat'+e.dataset.seat]=(a||e).getBoundingClientRect()});
+  return {m,src};
+}
+const sqCenter=r=>[r.left+r.width/2,r.top+r.height/2];
+function sqFly(el,from,to,o){
+  const [fx,fy]=sqCenter(from),[tx,ty]=sqCenter(to),dx=fx-tx,dy=fy-ty,s=from.width/Math.max(1,to.width);
+  if(Math.abs(dx)<1.5&&Math.abs(dy)<1.5&&Math.abs(s-1)<.02)return;
+  const d=Math.hypot(dx,dy),dur=Math.round(Math.min(380,Math.max(170,150+d*.35)))+(o&&o.extra||0);
+  el.animate([{translate:`${dx}px ${dy}px`,scale:String(s),opacity:o&&o.fade?0:1},{translate:'0 0',scale:'1',opacity:1}],{duration:dur,delay:(o&&o.delay)||0,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'});
+}
+function sqGhost(html,from,to,o){
+  const w=document.createElement('div');w.className='sqghost';w.innerHTML=html;const g=w.firstElementChild;if(!g)return;
+  w.style.cssText=`left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;--cw:${from.width}px`;document.body.appendChild(w);
+  const [fx,fy]=sqCenter(from),[tx,ty]=sqCenter(to),s=to.width/Math.max(1,from.width);
+  const an=w.animate([{translate:'0 0',scale:'1',opacity:1},{translate:`${tx-fx}px ${ty-fy}px`,scale:String(Math.max(.35,s)),opacity:o&&o.keep?1:.15}],{duration:(o&&o.dur)||300,delay:(o&&o.delay)||0,easing:'cubic-bezier(.3,.6,.3,1)',fill:'both'});
+  an.onfinish=()=>w.remove();setTimeout(()=>w.remove(),1500);
+}
+function sqFlip(snap,prev,st){
+  if(!snap||!st||!prev||FX.RM()||prev.room&&st.room&&prev.room.id!==st.room.id)return;
+  const myI=s4Mine(st),la=st.lastAct,pa=prev.lastAct,fresh=la&&(!pa||la.n!==pa.n),actor=fresh?la.i:-1;
+  const deal=fresh&&la.t==='deal'&&(prev.round!==st.round||prev.matchNo!==st.matchNo);
+  const cur=id=>{const e=$$id(id);return e?(e.querySelector('.qc')||e).getBoundingClientRect():null};
+  if(!snap.src['sq-stock'])snap.src['sq-stock']=cur('sq-stock');if(!snap.src['sq-pit'])snap.src['sq-pit']=cur('sq-pit');
+  document.querySelectorAll('#sq .sqo[data-seat]').forEach(e=>{const q='seat'+e.dataset.seat;if(!snap.src[q])snap.src[q]=(e.querySelector('.sqav')||e).getBoundingClientRect()});
+  const seen=new Set();let k=0;
+  document.querySelectorAll('#sq [data-cid]').forEach(e=>{
+    const id=e.dataset.cid;seen.add(id);const o=snap.m.get(id),r=e.getBoundingClientRect(),ar=(e.closest('[data-area]')||{}).dataset;const area=ar?ar.area:'';
+    if(o){sqFly(e,o.r,r);return}
+    let from=null;
+    if(area==='hand')from=fresh&&la.t==='pit'&&actor===myI?snap.src['sq-pit']:snap.src['sq-stock'];
+    else if((area==='pit'||area==='melds')&&fresh&&actor!==myI&&la.t!=='pit'&&la.t!=='deal')from=snap.src['seat'+actor];
+    if(from)sqFly(e,from,r,{delay:deal&&area==='hand'?Math.min(13,k++)*38:0,extra:deal?60:0});
+  });
+  /* carte che lasciano il tavolo: lo scarto preso da un altro, il jolly ripreso */
+  if(fresh&&actor>=0&&actor!==myI){
+    const to=snap.src['seat'+actor];
+    if(to){snap.m.forEach((o,id)=>{if(!seen.has(id)&&(o.area==='pit'||o.area==='melds'))sqGhost(o.h,o.r,to,{dur:320})});
+      if(la.t==='draw'&&snap.src['sq-stock'])sqGhost(sqCard(null,{cls:'p'}),snap.src['sq-stock'],to,{dur:320})}
+  }
+  if(deal&&snap.src['sq-stock'])sqSeatsOrder(st,myI).forEach((j,q)=>{const to=snap.src['seat'+j];if(to)for(let z=0;z<3;z++)sqGhost(sqCard(null,{cls:'p'}),snap.src['sq-stock'],to,{dur:300,delay:q*60+z*90})});
+  if(deal)sqSnd('card');
+}
+
+/* trascinamento: riordina la mano, scarta sugli scarti, attacca a una combinazione, cala sul tavolo.
+   Tutto si può fare anche solo toccando: il trascinamento è una scorciatoia. */
+let SQD=null;
+function sqDropAt(x,y,d){
+  const el=document.elementFromPoint(x,y);if(!el)return null;
+  const st=S.s4.st,i=s4Mine(st),me=st&&st.seats[i],my=me&&!me.out&&st.phase==='play'&&st.turn===i,cards=s4Ids(d.ids);
+  const m=el.closest('.sqm[data-mid]');
+  if(m){const mm=st.melds.find(z=>z.id===+m.dataset.mid);const ok=my&&me.opened&&!F.s4.stage.length&&mm&&(s40CanAttach(mm,cards)||(cards.length===1&&s40SwapOk(mm,cards[0])));return {k:'att',el:m,ok,mid:mm&&mm.id}}
+  if(el.closest('#sq-pit'))return {k:'disc',el:$$id('sq-pit'),ok:my&&cards.length===1};
+  if(el.closest('#sq-hand,.sq-dock'))return {k:'ord',el:null,ok:true};
+  if(el.closest('.sq-felt,#sq-stage'))return {k:'meld',el:el.closest('.sq-felt')||$$id('sq-stage'),ok:my&&cards.length>=3&&!!s40An(cards)};
+  return null;
+}
+function sqDragMove(e){
+  const d=SQD;if(!d)return;const dx=e.clientX-d.x0,dy=e.clientY-d.y0;
+  if(!d.on){if(Math.hypot(dx,dy)<9)return;d.on=true;S.s4.drag=true;
+    if(!F.s4.sel.includes(d.id)||F.s4.sel.length<2)d.ids=[d.id];else d.ids=F.s4.sel.slice();
+    d.els=d.ids.map(id=>document.querySelector(`#sq-hand .qc[data-cid="${id}"]`)).filter(Boolean);
+    d.els.forEach((x,q)=>{x.classList.add('drag');x.style.zIndex=50+q});sqSnd('lift');sqBuzz(8);
+    document.body.classList.add('sqdragging')}
+  e.preventDefault();
+  d.els.forEach((x,q)=>{const b=d.base.get(x.dataset.cid)||[0,0];x.style.translate=`${e.clientX-b[0]+q*16}px ${e.clientY-b[1]-14}px`});
+  const t=sqDropAt(e.clientX,e.clientY,d);
+  if(d.zone&&d.zone.el&&(!t||t.el!==d.zone.el))d.zone.el.classList.remove('dz-ok','dz-no');
+  if(t&&t.el)t.el.classList.add(t.ok?'dz-ok':'dz-no'),t.el.classList.remove(t.ok?'dz-no':'dz-ok');
+  d.zone=t;
+}
+async function sqDragEnd(e){
+  const d=SQD;SQD=null;if(!d)return;
+  document.removeEventListener('pointermove',sqDragMove);
+  if(!d.on){sqTap(d.id);return}
+  document.body.classList.remove('sqdragging');
+  document.querySelectorAll('.dz-ok,.dz-no').forEach(x=>x.classList.remove('dz-ok','dz-no'));
+  S.s4.drag=false;let t=null;try{t=e&&e.type!=='pointercancel'?sqDropAt(e.clientX,e.clientY,d):null}catch(x){}
+  const back=()=>{S.s4.dirty=false;delete SQC.hand;render()};
+  if(!t||!t.ok){if(t&&t.k!=='ord')sqFlash(t.k==='disc'?(d.ids.length>1?'Si scarta una carta sola':'Non puoi scartare adesso'):t.k==='att'?'Queste carte non si attaccano qui':'Per calare servono almeno 3 carte che formano una combinazione');back();return}
+  if(t.k==='ord'){
+    const hand=sqHandCards().map(c=>c.id).filter(id=>!d.ids.includes(id));
+    const others=[...document.querySelectorAll('#sq-hand .qc')].filter(x=>!d.ids.includes(+x.dataset.cid));
+    let at=others.length;for(let q=0;q<others.length;q++){const b=d.base.get(others[q].dataset.cid);if(b&&e.clientX<b[0]){at=q;break}}
+    hand.splice(at,0,...d.ids);F.s4.order=hand;try{LS.set(sqOrdKey(),hand)}catch(x){}sqSnd('tick');back();return}
+  const ids=d.ids.slice();
+  if(t.k==='disc'){F.s4.sel=ids;const r=await H.s4disc();if(!r)back()}
+  else if(t.k==='att'){F.s4.sel=ids;const r=await H.s4att({mid:t.mid});if(!r)back()}
+  else if(t.k==='meld'){F.s4.sel=ids;const r=await H.s4meld();if(!r)back()}
+}
+function sqTap(id){
+  const st=S.s4.st,i=s4Mine(st);if(i<0||st.seats[i].out)return;
+  S.s4.flash=null;F.s4.sel=F.s4.sel.includes(id)?F.s4.sel.filter(x=>x!==id):F.s4.sel.concat([id]);sqSnd('tick');sqBuzz(6);render();
+}
+document.addEventListener('pointerdown',e=>{
+  if(!V||V.name!=='s4o'||e.button>0)return;const c=e.target.closest&&e.target.closest('#sq-hand .qc[data-cid]');if(!c||SQD)return;
+  const base=new Map();document.querySelectorAll('#sq-hand .qc[data-cid]').forEach(x=>{const r=x.getBoundingClientRect();base.set(x.dataset.cid,[r.left+r.width/2,r.top+r.height/2])});
+  SQD={id:+c.dataset.cid,x0:e.clientX,y0:e.clientY,pid:e.pointerId,on:false,base,ids:[+c.dataset.cid]};
+  document.addEventListener('pointermove',sqDragMove,{passive:false});
+});
+document.addEventListener('pointerup',e=>{if(SQD&&e.pointerId===SQD.pid)sqDragEnd(e)});
+document.addEventListener('pointercancel',e=>{if(SQD&&e.pointerId===SQD.pid)sqDragEnd(e)});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('#sq-hand .qc[data-cid]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sqTap(+c.dataset.cid)}});
+
+/* ---------------- comandi ---------------- */
 function s4MyTurn(){const st=S.s4.st,i=s4Mine(st);return i>=0&&s4Play(st)&&st.turn===i&&!st.seats[i].out}
 Object.assign(H,{
   s4back(){F.sala='scala';go('vlobby');vtSubscribe();vtLoad()},
-  async s4sit(d){const rid=(d&&d.rid)||S.s4.rid;if(!rid)return;if(rid!==S.s4.rid)s4Open(rid);S.s4.busy=true;render();const r=await s4Call('sit',{room_id:rid});S.s4.busy=false;if(r)toast('Sei seduto al tavolo','ok');render()},
-  async s4start(){S.s4.busy=true;render();const r=await s4Call('start');S.s4.busy=false;render();if(r)SND.card&&SND.card()},
+  async s4sit(d){const rid=(d&&d.rid)||S.s4.rid;if(!rid)return;if(rid!==S.s4.rid)s4Open(rid);S.s4.busy=true;render();const r=await s4Call('sit',{room_id:rid});S.s4.busy=false;if(r){toast('Sei seduto al tavolo','ok');sqSnd('card')}render()},
+  async s4start(){S.s4.busy=true;render();await s4Call('start');S.s4.busy=false;render()},
   s4next(){s4Call('next')},
+  async s4cfg(d){const st=S.s4.st;if(!st||s4Mine(st)<0)return;const v=d.k==='mode'?d.v:+d.v;if(String(st.cfg[d.k])===String(v))return;await s4Call('config',{cfg:{[d.k]:v}});sqSnd('tick')},
   s4leave(){if(!arm('s4leave'))return;SH=null;const st=S.s4.st,playing=st&&(s4Play(st)||st.phase==='roundEnd');
     s4Call('leave').then(r=>{if(r){toast(playing?'Ti sei alzato: per questa partita sei fuori':'Ti sei alzato dal tavolo','ok');S.s4.rid=null;S.s4.st=null;F.sala='scala';go('vlobby');vtLoad()}})},
-  s4sel(d){if(!s4MyTurn())return;const id=+d.id;F.s4.sel=F.s4.sel.includes(id)?F.s4.sel.filter(x=>x!==id):F.s4.sel.concat([id]);SND.check&&SND.check();render()},
-  s4sort(){LS.set('s40sort',LS.get('s40sort','suit')==='rank'?'suit':'rank');SH=null;render()},
+  s4sel(d){sqTap(+d.id)},
+  s4clr(){F.s4.sel=[];S.s4.flash=null;render()},
+  s4ov(){F.s4.ovMin=!F.s4.ovMin;render()},
+  s4sort(){LS.set('s40sort',LS.get('s40sort','suit')==='rank'?'suit':'rank');F.s4.order=null;try{LS.set(sqOrdKey(),null)}catch(e){}SH=null;sqSnd('tick');render()},
   async s4draw(d){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='draw')return;const f=d.f==='pit'?'pit':'stock';if(f==='pit'&&!st.pitTop)return;
-    const r=await s4Act({t:'draw',from:f});if(!r)return;SND.card&&SND.card();
-    if(f==='pit'){const s=S.s4.st;if(s.fromPit)F.s4.sel=[s.fromPit];const me=s.seats[s4Mine(s)];if(me&&!me.opened)toast('Usa questa carta per aprire in questo turno','ok');render()}},
-  s4unpit(){if(!s4MyTurn())return;F.s4.sel=[];F.s4.stage=[];s4Act({t:'unpit'})},
-  async s4meld(){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='play')return;const sel=s4Ids(F.s4.sel),a=s40An(sel),me=st.seats[s4Mine(st)];
-    if(!a){s40Err('Queste carte non formano una combinazione');return}
-    if(s4Hand().length-sel.length<1){s40Err('Ti deve restare almeno una carta da scartare');return}
-    if(me.opened){const r=await s4Act({t:'meld',ids:F.s4.sel.slice()});if(r){F.s4.sel=[];SND.chip&&SND.chip(1);render()}}
-    else{F.s4.stage.push(F.s4.sel.slice());F.s4.sel=[];SND.chip&&SND.chip(1);render()}},
+    const r=await s4Act({t:'draw',from:f});if(!r)return;sqSnd('card');sqBuzz(10);
+    if(f==='pit'){const s=S.s4.st;if(s.fromPit)F.s4.sel=[s.fromPit];render()}},
+  s4unpit(){if(!s4MyTurn())return;F.s4.sel=[];F.s4.stage=[];return s4Act({t:'unpit'})},
+  async s4meld(){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='play')return null;const sel=s4Ids(F.s4.sel),a=s40An(sel),me=st.seats[s4Mine(st)];
+    if(!a){sqFlash(sel.length<3?'Una combinazione ha almeno 3 carte':'Queste carte non formano una combinazione');return null}
+    if(sqHandCards().length-sel.length<1){sqFlash('Ti deve restare almeno una carta da scartare');return null}
+    if(me.opened){const r=await s4Act({t:'meld',ids:F.s4.sel.slice()});if(r){F.s4.sel=[];sqSnd('meld');sqBuzz(12);render()}return r}
+    F.s4.stage.push(F.s4.sel.slice());F.s4.sel=[];sqSnd('meld');render();return true},
+  s4unst(d){F.s4.stage.splice(+d.k,1);render()},
   s4unstage(){F.s4.stage=[];F.s4.sel=[];render()},
   async s4open(){const st=S.s4.st;if(!s4MyTurn())return;const pts=F.s4.stage.reduce((a,m)=>a+((s40An(s4Ids(m))||{}).pts||0),0);
-    if(pts<40){s40Err('Servono almeno 40 punti per aprire');return}
-    if(st.fromPit&&!F.s4.stage.some(m=>m.includes(st.fromPit))){s40Err('Lo scarto che hai preso va usato nell\'apertura');return}
-    const r=await s4Act({t:'open',melds:F.s4.stage.map(m=>m.slice())});if(r){F.s4.stage=[];F.s4.sel=[];SND.win&&SND.win();render()}},
-  async s4att(d){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='play')return;const m=st.melds.find(x=>x.id===+d.mid);if(!m)return;
-    const me=st.seats[s4Mine(st)],sel=s4Ids(F.s4.sel);if(!sel.length){toast('Prima seleziona le carte da attaccare','ok');return}
-    if(!me.opened){s40Err('Puoi attaccare solo dopo aver aperto');return}
-    if(F.s4.stage.length){s40Err('Prima conferma o annulla l\'apertura');return}
+    if(pts<40){sqFlash('Servono almeno 40 punti per aprire');return}
+    if(st.fromPit&&!F.s4.stage.some(m=>m.includes(st.fromPit))){sqFlash('Lo scarto che hai preso va usato nell\'apertura');return}
+    const r=await s4Act({t:'open',melds:F.s4.stage.map(m=>m.slice())});if(r){F.s4.stage=[];F.s4.sel=[];sqSnd('meld');SND.win&&SND.win();sqBuzz([15,30,15]);render()}},
+  async s4att(d){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='play')return null;const m=st.melds.find(x=>x.id===+d.mid);if(!m)return null;
+    const me=st.seats[s4Mine(st)],sel=s4Ids(F.s4.sel);if(!sel.length){sqFlash('Prima seleziona le carte da attaccare');return null}
+    if(!me.opened){sqFlash('Puoi attaccare solo dopo aver aperto');return null}
+    if(F.s4.stage.length){sqFlash('Prima apri o annulla le combinazioni preparate');return null}
     const swap=sel.length===1&&s40SwapOk(m,sel[0]);
-    if(!swap&&!s40CanAttach(m,sel)){s40Err('Queste carte non si attaccano a questa combinazione');return}
-    const r=await s4Act({t:'att',mid:m.id,ids:F.s4.sel.slice()});if(!r)return;
-    if(swap){const s=S.s4.st;F.s4.sel=s.mustJ?[s.mustJ]:[];toast('Hai preso il jolly: usalo in questo turno','ok');SND.chip&&SND.chip(2)}else{F.s4.sel=[];SND.chip&&SND.chip(1)}render()},
-  async s4disc(){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='play')return;if(F.s4.sel.length!==1){s40Err('Seleziona una sola carta da scartare');return}
-    if(F.s4.stage.length){s40Err('Prima apri o annulla le combinazioni preparate');return}
-    const r=await s4Act({t:'disc',id:F.s4.sel[0]});if(r){F.s4.sel=[];SND.card&&SND.card();render()}},
+    if(!swap&&!s40CanAttach(m,sel)){sqFlash('Queste carte non si attaccano a questa combinazione');return null}
+    const r=await s4Act({t:'att',mid:m.id,ids:F.s4.sel.slice()});if(!r)return null;
+    if(swap){const s=S.s4.st;F.s4.sel=s.mustJ?[s.mustJ]:[];sqFlash('Hai preso il jolly: usalo in questo turno',true)}else F.s4.sel=[];
+    sqSnd('meld');sqBuzz(12);render();return r},
+  async s4disc(){const st=S.s4.st;if(!s4MyTurn()||st.phase!=='play')return null;if(F.s4.sel.length!==1){sqFlash('Seleziona una sola carta da scartare');return null}
+    if(F.s4.stage.length){sqFlash('Prima apri o annulla le combinazioni preparate');return null}
+    const r=await s4Act({t:'disc',id:F.s4.sel[0]});if(r){F.s4.sel=[];sqSnd('card');render()}return r},
   s4menu(){openSheet({type:'s4menu'})},
   s4inv(){F.s4inv={};openSheet({type:'s4inv'})},
   s4invsel(d){F.s4inv=F.s4inv||{};F.s4inv[d.id]=!F.s4inv[d.id];render()},
   s4invsend(){const st=S.s4.st,ids=Object.keys(F.s4inv||{}).filter(k=>F.s4inv[k]);if(!ids.length||!st)return;const n=st.seats.filter(Boolean).length;
     pushSend({to:ids,title:`♥️ ${S.me.name} ti invita a Scala 40`,body:`Tavolo «${st.room.name}»${n?` · ${n} già sedut${n===1?'o':'i'}`:''}. Tocca per sederti.`,url:deepUrl('vt',st.room.id),tag:'s4-'+S.table.id+'-'+st.room.id});
     F.s4inv={};SH=null;render();toast(ids.length>1?'Invito inviato a '+ids.length+' giocatori':'Invito inviato','ok')},
+  async s4share(){const st=S.s4.st;if(!st)return;const url=location.origin+location.pathname+deepUrl('vt',st.room.id).slice(1),text=`Vieni a giocare a Scala 40 con me: tavolo «${st.room.name}» in ${S.table.name} ♥️`;
+    try{if(navigator.share){await navigator.share({title:'Scala 40',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(text+' '+url);toast('Link copiato: incollalo dove vuoi','ok')}catch(e){window.open(waHref(text+' '+url),'_blank')}},
   async s4kill(){if(!arm('s4kill'))return;const rid=S.s4.rid;SH=null;const r=await s4Call('kill');if(r){s4Gone(rid);toast('Tavolo chiuso','ok')}},
   s4new0(){F.s4n=F.s4n||{ms:LS.get('s4ms',4),mode:LS.get('s4mode','101'),turn:LS.get('s4turn',90)};openSheet({type:'s4new'})},
   s4nset(d){F.s4n[d.k]=d.k==='mode'?d.v:+d.v;render()},
   async s4create(){const o=F.s4n;if(S.s4.busy)return;LS.set('s4ms',o.ms);LS.set('s4mode',o.mode);LS.set('s4turn',o.turn);
     S.s4.busy=true;render();const r=await s4Call('create',{room_id:'',name:'',maxSeats:o.ms,cfg:{mode:o.mode,turnSec:o.turn}});S.s4.busy=false;
-    if(r&&r.rid){S.s4.rooms[r.rid]=r.state;SH=null;s4Open(r.rid);setTimeout(()=>{F.s4inv={};openSheet({type:'s4inv'})},350)}else render()}
+    if(r&&r.rid){S.s4.rooms[r.rid]=r.state;SH=null;s4Open(r.rid)}else render()}
 });
-/* la lobby: «Con gli amici» e i tavoli aperti */
+/* dalla sala giochi */
 H.s4go=function(d){const rid=d&&d.rid;if(!rid)return;if(S.s4.rooms[rid])s4Open(rid);else toast('Quel tavolo non esiste più','err')};
 
 /* --- finestre --- */
@@ -11170,12 +11681,12 @@ function s4NewSheet(){
   const o=F.s4n,opt=(k,v,l)=>`<button class="${String(o[k])===String(v)?'on':''}" data-act="s4nset" data-k="${k}" data-v="${v}">${l}</button>`;
   return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Scala 40 con gli amici"><div class="grab"></div><div class="sheet-body">
 <div class="row sp"><h2 style="font-size:22px">Scala 40 con gli amici</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
-<div class="lbl in">Giocatori al tavolo</div><div class="seg">${[2,3,4,5,6].map(n=>opt('ms',n,String(n))).join('')}</div>
+<div class="lbl in">Posti al tavolo</div><div class="seg">${[2,3,4,5,6].map(n=>opt('ms',n,String(n))).join('')}</div>
 <div class="lbl in">Durata</div><div class="seg">${opt('mode','101','A 101 punti')}${opt('mode','one','Una smazzata')}</div>
 <p class="mut xs" style="margin:-2px 0 0">${o.mode==='101'?'Dopo ogni smazzata chi resta con carte in mano prende i loro punti (100 se non ha aperto). A 101 si è fuori: vince l\'ultimo che resta.':'Vince chi chiude per primo.'}</p>
-<div class="lbl in">Tempo per ogni turno</div><div class="seg">${opt('turn',60,'1 min')}${opt('turn',90,'1 min e ½')}${opt('turn',120,'2 min')}${opt('turn',180,'3 min')}</div>
-<p class="mut xs" style="margin:-2px 0 0">Se il tempo finisce l'app pesca e scarta da sola la carta più alta. Si gioca senza soldi: conta solo chi vince.</p>
-<button class="btn" data-act="s4create" ${S.s4.busy?'disabled':''}>${S.s4.busy?'Preparo il tavolo…':'Crea il tavolo e invita'}</button>
+<div class="lbl in">Tempo per ogni turno</div><div class="seg">${opt('turn',60,'1 min')}${opt('turn',90,'1½ min')}${opt('turn',120,'2 min')}${opt('turn',180,'3 min')}</div>
+<p class="mut xs" style="margin:-2px 0 0">Se il tempo finisce l'app pesca e scarta da sola la carta più alta. Si gioca senza soldi: conta solo chi vince. Durata e tempo si possono cambiare anche dopo, nella sala d'attesa.</p>
+<button class="btn" data-act="s4create" ${S.s4.busy?'disabled':''}>${S.s4.busy?'Preparo il tavolo…':'Apri il tavolo'}</button>
 </div></div></div>`;
 }
 function s4InvSheet(){
@@ -11184,21 +11695,25 @@ function s4InvSheet(){
   const free=L.filter(x=>!x.at),n=free.filter(x=>sel[x.id]).length;
   return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Invita a Scala 40"><div class="grab"></div><div class="sheet-body"><div class="row sp"><h2 style="font-size:22px">Invita a Scala 40</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
 <p class="mut sm" style="margin:0">Arriva una notifica sul telefono: toccandola si apre direttamente questo tavolo.</p>
-${L.length?`<div class="stack" style="gap:8px">${L.map(p=>p.at?`<div class="pick" style="opacity:.55">${ava(p.name,'s')}<span class="grow" style="font-weight:600">${esc(p.name)}<span class="mut xs" style="display:block;font-weight:500">È già seduto</span></span></div>`:`<button class="pick ${sel[p.id]?'on':''}" data-act="s4invsel" data-id="${esc(p.id)}">${ava(p.name,'s')}<span class="grow" style="font-weight:600">${esc(p.name)}</span><span class="tick">${ico('check',16)}</span></button>`).join('')}</div>`:'<div class="mut sm">Nel tavolo non ci sono altri giocatori registrati: invitali prima su WhatsApp.</div>'}
+${L.length?`<div class="stack" style="gap:8px">${L.map(p=>p.at?`<div class="pick" style="opacity:.55">${ava(p.name,'s')}<span class="grow" style="font-weight:600">${esc(p.name)}<span class="mut xs" style="display:block;font-weight:500">È già seduto</span></span></div>`:`<button class="pick ${sel[p.id]?'on':''}" data-act="s4invsel" data-id="${esc(p.id)}">${ava(p.name,'s')}<span class="grow" style="font-weight:600">${esc(p.name)}</span><span class="tick">${ico('check',16)}</span></button>`).join('')}</div>`:'<div class="mut sm">Nel tavolo non ci sono altri giocatori registrati: invitali con il link.</div>'}
 <button class="btn" data-act="s4invsend" ${n?'':'disabled'}>${n?`Invia l'invito${n>1?' a '+n+' giocatori':''}`:'Scegli chi invitare'}</button>
-<a class="btn wa" href="${waHref('Vieni a giocare a Scala 40 nel tavolo '+S.table.name+' ♥️ '+location.origin+location.pathname)}" target="_blank" rel="noopener">Invita su WhatsApp</a>
+<button class="btn ghost" data-act="s4share">${ico('share',18)} Condividi il link del tavolo</button>
 </div></div></div>`;
 }
 function s4MenuSheet(){
   const st=S.s4.st,i=s4Mine(st),mgr=typeof isManager==='function'&&isManager(),srt=LS.get('s40sort','suit');
+  const li=(act,ic,t,sub,cls)=>`<button class="li ${cls||''}" data-act="${act}"><span class="lic">${ic}</span><span class="grow">${t}${sub?`<small class="mut xs" style="display:block">${sub}</small>`:''}</span></button>`;
   return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Opzioni del tavolo"><div class="grab"></div><div class="sheet-body">
-<div class="row sp"><h2 style="font-size:22px">${esc(st?st.room.name:'Scala 40')}</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
-${st?`<p class="mut sm" style="margin:0">${st.cfg.mode==='101'?'A 101 punti':'Una smazzata'} · ${st.cfg.turnSec>=120?st.cfg.turnSec/60+' min':st.cfg.turnSec+' s'} a turno · creato da ${esc(st.room.createdBy||'')}</p>`:''}
-<button class="btn ghost" data-act="s4inv">${ico('uplus',18)} Invita gli amici</button>
-<button class="btn ghost" data-act="s4sort">Ordina le carte per ${srt==='rank'?'seme':'valore'}</button>
-${i>=0?`<button class="btn ghost" data-act="s4leave">${armed.s4leave?'Tocca ancora per alzarti':st&&(s4Play(st)||st.phase==='roundEnd')?'Alzati dal tavolo (sei fuori dalla partita)':'Alzati dal tavolo'}</button>`:''}
-${mgr?`<button class="btn redb" data-act="s4kill">${armed.s4kill?'Tocca ancora: chiudi per tutti':'Chiudi il tavolo per tutti'}</button>`:''}
-</div></div></div>`;
+<div class="row sp"><h2 style="font-size:22px" class="ell">${esc(st?st.room.name:'Scala 40')}</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+${st?`<p class="mut sm" style="margin:0">${sqCfgTx(st)} · aperto da ${esc(st.room.createdBy||'')}</p>`:''}
+<div class="list">
+${li('s4inv',ico('uplus',17),'Invita gli amici','Notifica sul telefono')}
+${li('s4share',ico('share',17),'Condividi il link del tavolo','')}
+${i>=0?li('s4sort','<b style="font-size:13px">'+(srt==='rank'?'♠♥':'A·K')+'</b>','Ordina le carte per '+(srt==='rank'?'seme':'valore'),'Annulla anche l\'ordine fatto a mano'):''}
+<button class="li" data-act="vtsound"><span class="lic">${ico(S.vt.sound!==false?'vol':'mute',17)}</span><span class="grow">Suoni</span><span class="sw ${S.vt.sound!==false?'on':''}"><i></i></span></button>
+${i>=0?li('s4leave',ico('out',17),armed.s4leave?'Tocca ancora per alzarti':'Alzati dal tavolo',st&&(s4Play(st)||st.phase==='roundEnd')?'Per questa partita sarai fuori':''):''}
+${mgr?li('s4kill',ico('trash',17),armed.s4kill?'Tocca ancora: chiudi per tutti':'Chiudi il tavolo per tutti','Sei gestore del gruppo','red'):''}
+</div></div></div></div>`;
 }
 const _sheetS4=sheetHtml;
 sheetHtml=function(){if(SH&&SH.type==='s4new'&&F.s4n)return s4NewSheet();if(SH&&SH.type==='s4inv')return s4InvSheet();if(SH&&SH.type==='s4menu')return s4MenuSheet();return _sheetS4()};
