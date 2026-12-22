@@ -7117,7 +7117,7 @@ vMode=function(){
       <span class="pk-cards"><span class="c1">${cardHTML('As','b')}</span><span class="c2">${cardHTML('Kh','b')}</span></span>
       <span class="pk-stack s4">${pkChips(['k','k','v','k'],'pd')}</span>
     </span>
-    <span class="pk-tx"><span class="pk-k">Fiches finte · gratis</span><b>Sala giochi</b><span class="pk-d">Poker, blackjack, Scala 40, scacchi, dama e altri</span>
+    <span class="pk-tx"><span class="pk-k">Fiches finte · gratis</span><b>Sala giochi</b><span class="pk-d">Carte e giochi da tavolo</span>
     <span class="pk-pills">${liveR?'<i class="pk-pill live">● Live</i>':''}<i class="pk-pill">${S.vt.missing?'Da attivare':R.length?`${R.length} tavol${R.length===1?'o':'i'} con amici · ${ppl} giocator${ppl===1?'e':'i'}`:botR.length?'Hai una partita in corso':'Nessun tavolo aperto'}</i></span></span>
     <span class="pk-cta">Gioca</span>
   </button>
@@ -10596,7 +10596,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1797967683662';
+const APP_VERSION='1797975815814';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
