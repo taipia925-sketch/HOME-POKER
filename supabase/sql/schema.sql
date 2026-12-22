@@ -562,7 +562,9 @@ CREATE OR REPLACE FUNCTION public.hpl_vr_gc(p_tid text)
 AS $function$
   delete from hpl_vr where table_id = p_tid and (
     (coalesce((state->>'closed')::boolean, false) and updated_at < now() - interval '90 seconds')
-    or updated_at < now() - interval '12 hours')
+    -- i giochi da tavolo (scacchi, dama...) si giocano anche con calma: restano 7 giorni
+    or (updated_at < now() - interval '12 hours' and coalesce(state->>'game', '') <> 'board')
+    or updated_at < now() - interval '7 days')
 $function$;
 
 CREATE OR REPLACE FUNCTION public.hpl_vr_save(p_tid text, p_rid text, p_v integer, p_state jsonb, p_priv jsonb)
