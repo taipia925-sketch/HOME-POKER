@@ -68,7 +68,7 @@ const S4 = (() => {
   }
   function swapOk(m, c) { if (c.r === "X") return false; const a = an(m.cards); return !!(a && a.rep.length && m.cards.some((x) => x.r === "X") && a.rep.some((x) => x.r === c.r && x.s === c.s)); }
 
-  function initState(room) { return { game: "scala40", room: room || null, closed: false, v: 0, cfg: { mode: "101", turnSec: 90 }, seats: Array(MAXS).fill(null), phase: "wait", round: 0, dealer: -1, turn: -1, deadline: 0, pitTop: null, pitN: 0, stockN: 0, melds: [], uid: 0, fromPit: null, mustJ: null, acts: 0, log: [], res: null, nextAt: 0, matchNo: 0 }; }
+  function initState(room) { return { game: "scala40", room: room || null, closed: false, v: 0, cfg: { mode: "101", turnSec: 90 }, seats: Array(MAXS).fill(null), phase: "wait", round: 0, dealer: -1, turn: -1, deadline: 0, pitTop: null, pitN: 0, stockN: 0, melds: [], uid: 0, fromPit: null, mustJ: null, acts: 0, log: [], res: null, nextAt: 0, matchNo: 0, lastAct: null, sc: [] }; }
   const maxSeats = (st) => Math.min(MAXS, Math.max(2, (st.room && st.room.maxSeats) || 4));
   const seatOf = (st, acct) => st.seats.findIndex((s) => s && s.acct === acct);
   const live = (st, i) => !!(st.seats[i] && !st.seats[i].out);
@@ -79,6 +79,7 @@ const S4 = (() => {
   const hand = (st, priv, i) => (priv.hands || {})[st.seats[i].acct] || [];
   const setHand = (st, priv, i, h) => { priv.hands = priv.hands || {}; priv.hands[st.seats[i].acct] = h; st.seats[i].n = h.length; bump(st, i); };
   function syncPiles(st, priv) { const p = priv.pit || []; st.pitTop = p.length ? p[p.length - 1] : null; st.pitN = p.length; st.stockN = (priv.stock || []).length; }
+  const mark = (st, i, t, now) => { st.lastAct = { i, t, at: now, n: ((st.lastAct && st.lastAct.n) || 0) + 1 }; };
   const turnMs = (st, i) => st.seats[i] && st.seats[i].away ? AWAY_MS : Math.max(30, st.cfg.turnSec || 90) * 1000;
 
   function sit(st, who, seat) {
@@ -111,7 +112,7 @@ const S4 = (() => {
     priv.pit = [d.pop()]; priv.stock = d; priv.drawn = {};
     st.melds = []; st.fromPit = null; st.mustJ = null; st.acts = 0; st.res = null; st.log = []; st.nextAt = 0;
     st.turn = nextLive(st, st.dealer); st.phase = "draw"; st.deadline = now + turnMs(st, st.turn);
-    syncPiles(st, priv);
+    syncPiles(st, priv); mark(st, st.dealer, "deal", now);
     say(st, "Smazzata " + st.round + ": distribuisce " + st.seats[st.dealer].name, now);
   }
   function start(st, priv, now) {
@@ -120,7 +121,7 @@ const S4 = (() => {
     const sat = st.seats.filter(Boolean);
     if (sat.length < 2) E("need_players");
     sat.forEach((s) => { s.score = 0; s.out = false; s.last = 0; s.to = 0; s.away = false; delete s.place; });
-    st.round = 0; st.matchNo = (st.matchNo || 0) + 1; st.dealer = -1;
+    st.round = 0; st.matchNo = (st.matchNo || 0) + 1; st.dealer = -1; st.sc = []; st.lastAct = null;
     if (st.room) st.room.started = true;
     deal(st, priv, now);
     return true;
@@ -131,7 +132,7 @@ const S4 = (() => {
       priv.stock = shuffle(priv.pit); priv.pit = top ? [top] : [];
       say(st, "Mazzo finito: si rimescolano gli scarti", now);
     }
-    return priv.stock.pop();
+    return priv.stock.pop() || null;
   }
   function endRound(st, priv, w, now) {
     st.phase = "roundEnd";
@@ -142,6 +143,7 @@ const S4 = (() => {
       const pts = i === w ? 0 : s.opened ? h.reduce((a, c) => a + val(c), 0) : 100;
       s.last = pts; s.score += pts; rows.push({ i, pts });
     });
+    st.sc = (st.sc || []).concat([{ r: st.round, w, p: Object.fromEntries(rows.map((x) => [x.i, x.pts])) }]);
     if (st.cfg.mode === "101") st.seats.forEach((s) => { if (s && !s.out && s.score >= 101) { s.out = true; s.outAt = st.round; } });
     const alive = st.seats.map((s, i) => i).filter((i) => live(st, i));
     let winner = null;
@@ -185,16 +187,16 @@ const S4 = (() => {
       let c;
       if (mv.from === "pit") {
         if (!priv.pit.length) E("empty_pit");
-        c = priv.pit.pop(); st.fromPit = c.id;
+        c = priv.pit.pop(); st.fromPit = c.id; mark(st, i, "pit", now);
         say(st, s.name + " prende " + name(c) + " dagli scarti", now);
-      } else { c = stockCard(st, priv, now); st.fromPit = null; say(st, s.name + " pesca dal mazzo", now); }
+      } else { c = stockCard(st, priv, now); if (!c) E("no_cards"); st.fromPit = null; mark(st, i, "draw", now); say(st, s.name + " pesca dal mazzo", now); }
       setHand(st, priv, i, hand(st, priv, i).concat([c]));
       priv.drawn = priv.drawn || {}; priv.drawn[s.acct] = c.id;
       st.phase = "play"; st.acts = 0; st.deadline = Math.max(st.deadline, now + 30000);
     } else if (t === "unpit") {
       if (st.phase !== "play" || !st.fromPit || st.acts) E("bad_phase");
       const { cs, rest } = take(st, priv, i, [st.fromPit]);
-      priv.pit.push(cs[0]); setHand(st, priv, i, rest); st.fromPit = null; st.phase = "draw";
+      priv.pit.push(cs[0]); setHand(st, priv, i, rest); st.fromPit = null; st.phase = "draw"; mark(st, i, "unpit", now);
       say(st, s.name + " rimette lo scarto", now);
     } else if (t === "open") {
       if (st.phase !== "play" || s.opened) E("bad_phase");
@@ -211,6 +213,7 @@ const S4 = (() => {
       melds.forEach((cs) => st.melds.push({ id: ++st.uid, owner: i, cards: order(cs), at: now }));
       setHand(st, priv, i, rest); s.opened = true; st.fromPit = null; st.acts++;
       if (st.mustJ && all.includes(st.mustJ)) st.mustJ = null;
+      mark(st, i, "open", now);
       say(st, s.name + " apre con " + pts + " punti", now);
     } else if (t === "meld") {
       if (st.phase !== "play" || !s.opened) E("bad_phase");
@@ -221,6 +224,7 @@ const S4 = (() => {
       setHand(st, priv, i, rest); st.acts++;
       if (st.mustJ && ids.includes(st.mustJ)) st.mustJ = null;
       if (st.fromPit && ids.includes(st.fromPit)) st.fromPit = null;
+      mark(st, i, "meld", now);
       say(st, s.name + " cala una combinazione", now);
     } else if (t === "att") {
       if (st.phase !== "play" || !s.opened) E("bad_phase");
@@ -231,6 +235,7 @@ const S4 = (() => {
         const J = m.cards.find((x) => x.r === "X");
         m.cards = order(m.cards.filter((x) => x !== J).concat(cs)); m.at = now;
         setHand(st, priv, i, rest.concat([J])); st.mustJ = J.id; st.acts++;
+        mark(st, i, "swap", now);
         say(st, s.name + " prende il jolly dal tavolo", now);
       } else {
         if (!canAttach(m, cs)) E("no_attach");
@@ -239,6 +244,7 @@ const S4 = (() => {
         setHand(st, priv, i, rest); st.acts++;
         if (st.mustJ && ids.includes(st.mustJ)) st.mustJ = null;
         if (st.fromPit && ids.includes(st.fromPit)) st.fromPit = null;
+        mark(st, i, "att", now);
         say(st, s.name + " attacca " + (cs.length === 1 ? name(cs[0]) : cs.length + " carte"), now);
       }
     } else if (t === "disc") {
@@ -248,7 +254,7 @@ const S4 = (() => {
       if (id === st.fromPit && rest.some((x) => x.r !== "X")) E("pit_back");
       if (st.mustJ && hand(st, priv, i).some((x) => x.id === st.mustJ)) E("must_joker");
       if (c.r === "X" && rest.some((x) => x.r !== "X")) E("no_joker_disc");
-      priv.pit.push(c); setHand(st, priv, i, rest);
+      priv.pit.push(c); setHand(st, priv, i, rest); mark(st, i, "disc", now);
       say(st, s.name + " scarta " + name(c), now);
       endTurn(st, priv, i, now);
     } else E("bad_action");
@@ -260,11 +266,11 @@ const S4 = (() => {
     const i = st.turn, s = st.seats[i];
     if (!s) return;
     if (st.phase === "draw") {
-      const c = stockCard(st, priv, now); setHand(st, priv, i, hand(st, priv, i).concat([c]));
+      const c = stockCard(st, priv, now); if (c) setHand(st, priv, i, hand(st, priv, i).concat([c]));
       st.phase = "play"; st.fromPit = null;
     } else if (st.fromPit && !s.opened) {
       const h = hand(st, priv, i), pc = h.find((x) => x.id === st.fromPit);
-      if (pc) { priv.pit.push(pc); const c = stockCard(st, priv, now); setHand(st, priv, i, h.filter((x) => x !== pc).concat([c])); }
+      if (pc) { priv.pit.push(pc); const c = stockCard(st, priv, now); setHand(st, priv, i, h.filter((x) => x !== pc).concat(c ? [c] : [])); }
       st.fromPit = null;
     }
     let h = hand(st, priv, i);
@@ -274,7 +280,7 @@ const S4 = (() => {
     }
     const pool = h.filter((c) => c.id !== st.fromPit && c.r !== "X");
     const c = (pool.length ? pool : h).slice().sort((a, b) => val(b) - val(a))[0];
-    if (c) { priv.pit.push(c); setHand(st, priv, i, h.filter((x) => x !== c)); say(st, s.name + (s.away ? " è assente: scarta " : " finisce il tempo: scarta ") + name(c), now); }
+    if (c) { priv.pit.push(c); setHand(st, priv, i, h.filter((x) => x !== c)); mark(st, i, "disc", now); say(st, s.name + (s.away ? " è assente: scarta " : " finisce il tempo: scarta ") + name(c), now); }
     endTurn(st, priv, i, now);
     syncPiles(st, priv);
   }
