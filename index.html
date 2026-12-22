@@ -8611,7 +8611,7 @@ ${s4My.length?`<div class="sg-h">Al tavolo con gli amici</div><div class="stack"
 </div>
 <div class="sg-h">Tavoli degli amici${s4Ot.length?' · '+s4Ot.length:''}</div>
 ${s4Ot.length?`<div class="stack" style="gap:10px">${s4Ot.map(st=>{const [stt,cls]=s4Status(st),sat=st.seats.filter(Boolean),ms=st.room.maxSeats||4,can=(st.phase==='wait'||st.phase==='matchEnd')&&sat.length<ms,rid=esc(st.room.id);
-return `<div class="sg-room"><button class="sg-room-main" data-act="s4go" data-rid="${rid}"><span class="grow"><b class="ell">${esc(st.room.name)}</b><span class="sg-room-meta">Scala 40 · ${st.cfg.mode==='101'?'a 101 punti':'una smazzata'} · ${sat.length}/${ms} seduti</span>${sat.length?`<span class="sg-room-ppl">${stackAva(sat.map(x=>x.name),6)}</span>`:''}</span></button>
+return `<div class="sg-room"><button class="sg-room-main" data-act="s4go" data-rid="${rid}"><span class="grow"><b class="ell">${esc(st.room.name)}</b><span class="sg-room-meta">Scala 40 · ${s40ModeTx(st.cfg.mode)}${st.cfg.re&&s40Lim(st.cfg.mode)?' · con rientro':''} · ${sat.length}/${ms} seduti</span>${sat.length?`<span class="sg-room-ppl">${stackAva(sat.map(x=>x.name),6)}</span>`:''}</span></button>
 <div class="sg-room-foot"><span class="vl-st ${cls}"><i></i>${esc(stt)}</span><button class="vl-go ${can?'gold':'ghost'}" data-act="${can?'s4sit':'s4go'}" data-rid="${rid}">${can?'Siediti':'Guarda'}</button></div></div>`}).join('')}</div>`:`<p class="sg-empty">${S.vt.roomsLoaded?'Nessun tavolo di Scala 40 aperto in questo momento. Creane uno con <b>Con gli amici</b>: gli altri ricevono l\'invito sul telefono.':'Carico i tavoli…'}</p>`}
 <div class="sg-h">Come si gioca</div>${how('scala')}
 <button class="sg-rules" data-act="rules" data-g="scala40">${ico('list',17)} Impara a giocare a Scala 40</button>`;
@@ -10363,7 +10363,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1797962243806';
+const APP_VERSION='1797963742249';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -10832,7 +10832,8 @@ sngResultsHtml=function(st){
    per combinazione. Per aprire servono 40 punti calati nello stesso turno;
    dopo si attacca e si prende il jolly dal tavolo sostituendolo con la
    carta vera. Si chiude scartando l'ultima carta. Chi resta in mano paga
-   i punti (100 se non ha aperto): a 101 si è fuori.
+   i punti (100 se non ha aperto): a 101, 151 o 201 si è fuori, con rientro
+   facoltativo. Non si scarta una carta che si attacca a un gioco in tavola.
    ===================================================================== */
 const S40R='A23456789TJQK',S40BOTS=[['Nonna Pina','🦀'],['Il Mago','🐉'],['Lady Fortuna','🍀'],['Zio Tony','🦈'],['Il Conte','🎩'],['La Volpe','🦊']];
 const s40Rn=r=>S40R.indexOf(r)+1;                    /* A=1 … K=13 */
@@ -10934,7 +10935,7 @@ function s40Deck(){const d=[];let id=0;for(let k=0;k<2;k++){for(const s of 'shdc
   for(let i=d.length-1;i>0;i--){const a=new Uint32Array(1);crypto.getRandomValues(a);const j=a[0]%(i+1);[d[i],d[j]]=[d[j],d[i]]}return d}
 function s40NewMatch(o){
   const bots=S40BOTS.slice().sort(()=>Math.random()-.5).slice(0,o.bots);
-  G4={v:1,mode:o.mode,stake:o.stake,round:0,dealer:Math.floor(Math.random()*(o.bots+1)),sort:LS.get('s40sort','suit'),uid:0,
+  G4={v:1,mode:o.mode,re:!!o.re,pot:o.stake*(o.bots+1),stake:o.stake,round:0,dealer:Math.floor(Math.random()*(o.bots+1)),sort:LS.get('s40sort','suit'),uid:0,
     players:[{name:S.me?S.me.name:'Tu',emo:'',bot:false,score:0,out:false}].concat(bots.map(([n,e])=>({name:n,emo:e,bot:true,score:0,out:false}))),log:[]};
   if(o.stake)bankSet(bank()-o.stake);
   s40Deal();
@@ -10945,7 +10946,8 @@ function s40Deal(){
   const live=g.players.map((p,i)=>i).filter(i=>!g.players[i].out);
   do{g.dealer=(g.dealer+1)%g.players.length}while(g.players[g.dealer].out);
   for(let k=0;k<13;k++)live.forEach(i=>g.players[i].hand.push(d.pop()));
-  g.pit=[d.pop()];g.stock=d;g.melds=[];g.stage=[];g.sel=[];g.fromPit=null;g.mustJ=null;g.drawn=null;g.phase='draw';g.res=null;g.log=[];g.acts=0;
+  let top=d.pop();while(top.r==='X'){d.unshift(top);top=d.pop()} /* la prima carta scoperta non può essere un jolly */
+  g.pit=[top];g.stock=d;g.melds=[];g.stage=[];g.sel=[];g.fromPit=null;g.mustJ=null;g.drawn=null;g.phase='draw';g.res=null;g.log=[];g.acts=0;
   g.turn=s40NextI(g.dealer);s40Save();
 }
 const s40NextI=i=>{const g=G4;let k=i;do{k=(k+1)%g.players.length}while(g.players[k].out);return k};
@@ -10967,17 +10969,33 @@ function s40CanAttach(m,add){const a=s40An(m.cards.concat(add));if(!a)return fal
   const ma=s40An(m.cards);if(add.length===1&&add[0].r!=='X'&&ma&&ma.rep.some(x=>x.r===add[0].r&&x.s===add[0].s))return false;
   return true}
 function s40SwapOk(m,c){if(c.r==='X')return false;const a=s40An(m.cards);return !!(a&&a.rep.length&&m.cards.some(x=>x.r==='X')&&a.rep.some(x=>x.r===c.r&&x.s===c.s))}
+/* durata: a 101, 151 o 201 punti si è fuori; "one" = una smazzata */
+const s40Lim=m=>({'101':101,'151':151,'201':201})[m]||0;
+const s40ModeTx=m=>s40Lim(m)?'a '+s40Lim(m)+' punti':'una smazzata';
+/* una carta "attacca" se si può aggiungere a una combinazione in tavola (anche al posto del jolly) */
+const s40Attaches=(c,melds)=>c.r!=='X'&&melds.some(m=>s40CanAttach(m,[c])||s40SwapOk(m,c));
+/* regolamento: non si scarta una carta che attacca, salvo che sia l'ultima (si chiude)
+   o che attacchino tutte le altre carte scartabili (altrimenti si resterebbe bloccati) */
+function s40DiscBlocked(hand,c,melds,fromPit){
+  if(hand.length<=1||!s40Attaches(c,melds))return false;
+  return !hand.filter(x=>x.id!==c.id&&x.r!=='X'&&x.id!==fromPit).every(x=>s40Attaches(x,melds))}
 function s40End(w){
   const g=G4;g.phase='roundEnd';
   const rows=g.players.map((p,i)=>{if(p.out)return null;const pts=i===w?0:p.opened?p.hand.reduce((a,c)=>a+s40Val(c),0):100;p.last=pts;p.score+=pts;return {i,pts}}).filter(Boolean);
-  if(g.mode==='101')g.players.forEach(p=>{if(!p.out&&p.score>=101){p.out=true;p.outAt=g.round}});
+  const lim=s40Lim(g.mode);
+  if(lim){ /* chi arriva al limite è fuori; con il rientro torna (una volta) con il punteggio più alto tra chi resta, se ne restano almeno due */
+    const inn=g.players.filter(p=>!p.out&&p.score<lim);
+    g.players.forEach((p,i)=>{if(p.out||p.score<lim)return;p.reIn=0;
+      if(g.re&&inn.length>=2&&!p.re&&(i||!g.stake||bank()>=g.stake)){const hi=Math.max(...inn.map(x=>x.score));p.re=1;p.reIn=g.round;p.score=hi;
+        if(g.stake){g.pot=(g.pot||0)+g.stake;if(!i)bankSet(bank()-g.stake)}s40Say(`${i?p.name+' rientra':'Rientri'} con ${hi} punti`)}
+      else{p.out=true;p.outAt=g.round}})}
   const alive=g.players.filter(p=>!p.out);
   let winner=null;
   if(g.mode==='one')winner=w;
   else if(alive.length<=1)winner=alive.length?g.players.indexOf(alive[0]):w;
   else if(g.players[0].out){const b=alive.slice().sort((a,b)=>a.score-b.score)[0];winner=g.players.indexOf(b)}
   g.res={w,rows,winner};
-  if(winner!=null){g.phase='matchEnd';g.res.pot=g.stake*g.players.length;if(winner===0&&g.stake)bankSet(bank()+g.res.pot);
+  if(winner!=null){g.phase='matchEnd';g.res.pot=g.pot||g.stake*g.players.length;if(winner===0&&g.stake)bankSet(bank()+g.res.pot);
     const st=LS.get('s40stats',{n:0,w:0});st.n++;if(winner===0)st.w++;LS.set('s40stats',st)}
   s40Save();
   if(V&&V.name==='s40'){if(w===0||winner===0){SND.win&&SND.win();FX.confetti&&FX.confetti({n:winner===0?140:70,y:.5})}else SND.fold&&SND.fold()}
@@ -11030,7 +11048,7 @@ function s40BotTurn(){
       const m=g.melds.find(mm=>s40CanAttach(mm,[c]));if(m){m.cards=s40Order(m.cards.concat([c]));p.hand=p.hand.filter(x=>x!==c);m.at=Date.now();s40Say(`${p.name} attacca ${s40Name(c)}`);return 'att'}}
   }
   /* scartare */
-  const pool=p.hand.filter(c=>c.id!==g.fromPit&&(c.r!=='X'||p.hand.every(x=>x.r==='X')));
+  const pool0=p.hand.filter(c=>c.id!==g.fromPit&&(c.r!=='X'||p.hand.every(x=>x.r==='X'))),free=pool0.filter(c=>!s40DiscBlocked(p.hand,c,g.melds,g.fromPit)),pool=free.length?free:pool0;
   const nx=g.players[s40NextI(i)];
   const c=pool.slice().sort((a,b)=>(s40Keep(p,a,g)*10-s40Val(a)+(nx.opened&&g.melds.some(m=>s40CanAttach(m,[a]))?30:0))-(s40Keep(p,b,g)*10-s40Val(b)+(nx.opened&&g.melds.some(m=>s40CanAttach(m,[b]))?30:0)))[0]||p.hand[0];
   s40Discard(i,c);return 'disc';
@@ -11082,7 +11100,7 @@ function vS40(){
     ctl=`<div class="s40-res"><b class="s40-rt">${fin?(R.winner===0?'Hai vinto la partita!':esc(WM.name)+' vince la partita'):(R.w===0?'Hai chiuso la smazzata!':esc(W.name)+' chiude la smazzata')}</b>
 ${fin&&g.stake?`<span class="mut sm">${R.winner===0?'+'+fchip(R.pot)+' fiches':'Posta persa: '+fchip(g.stake)+' fiches'}</span>`:''}
 <div class="s40-tab">${g.players.map((p,i)=>`<div class="${i===0?'me':''} ${p.out?'out':''}"><span>${p.emo||'🙂'} ${esc(i===0?'Tu':p.name)}</span><span class="num">${p.last?'+'+p.last:'0'}</span><b class="num">${p.score}${p.out?' · fuori':''}</b></div>`).join('')}</div>
-${g.mode==='101'&&!fin?'<span class="mut xs">A 101 punti si è fuori. Vince l\'ultimo che resta.</span>':''}
+
 <div class="bj-acts two"><button class="t3-go fold" data-act="s40quit">${fin?'Esci':'Abbandona'}</button><button class="t3-go raise" data-act="${fin?'s40again':'s40next'}">${fin?'Nuova partita':'Prossima smazzata'}</button></div></div>`;
   }else if(my&&g.phase==='draw'){
     ctl=`<div class="bj-acts two"><button class="t3-go call" data-act="s40stock">Pesca dal mazzo</button><button class="t3-go fold" data-act="s40pit" ${top?'':'disabled'}>Prendi lo scarto${top?`<small>${esc(s40Name(top))}</small>`:''}</button></div>`;
@@ -11097,7 +11115,7 @@ ${g.mode==='101'&&!fin?'<span class="mut xs">A 101 punti si è fuori. Vince l\'u
   const log=(g.log||[]).slice(-1)[0];
   return `<div class="bj s40" id="s40root">
 <header class="t3-top"><button class="t3-ib" data-act="vtlobby" aria-label="Torna alla sala giochi">${ico('back',22)}</button>
-<div class="t3-tt"><b>Scala 40</b><span>Smazzata ${g.round} · ${g.mode==='101'?'a 101 punti':'una smazzata'}${g.stake?' · posta '+fchip(g.stake):''}</span></div>
+<div class="t3-tt"><b>Scala 40</b><span>Smazzata ${g.round} · ${s40ModeTx(g.mode)}${g.stake?' · posta '+fchip(g.stake):''}</span></div>
 <button class="t3-ib" data-act="rules" data-g="scala40" aria-label="Regole della Scala 40">?</button><button class="t3-ib" data-act="s40sort" aria-label="Ordina le carte">${g.sort==='rank'?'7·7':'♠♥'}</button></header>
 <div class="s40-ops">${opp}</div>
 <div class="s40-tbl">
@@ -11121,10 +11139,10 @@ view=function(){if(V&&V.name==='s40'&&S.me)return vS40();return _viewS40()};
 let s40Err=function(t){toast(t,'err');if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}
 function s40Me(){const g=G4;return g&&g.turn===0&&['draw','play'].includes(g.phase)}
 Object.assign(H,{
-  s40open0(){F.s40n=F.s40n||{bots:LS.get('s40bots',2),mode:LS.get('s40mode','101'),stake:LS.get('s40stake',100)};openSheet({type:'s40new'})},
+  s40open0(){F.s40n=F.s40n||{bots:LS.get('s40bots',2),mode:LS.get('s40mode','101'),re:LS.get('s40re',0),stake:LS.get('s40stake',100)};openSheet({type:'s40new'})},
   s40set(d){F.s40n[d.k]=d.k==='mode'?d.v:+d.v;render()},
   s40start(){const o=F.s40n;if(o.stake>bank()){s40Err('Fiches insufficienti per la posta');return}
-    LS.set('s40bots',o.bots);LS.set('s40mode',o.mode);LS.set('s40stake',o.stake);SH=null;s40NewMatch(o);go('s40');s40Run()},
+    LS.set('s40bots',o.bots);LS.set('s40mode',o.mode);LS.set('s40re',o.re?1:0);LS.set('s40stake',o.stake);SH=null;s40NewMatch(o);go('s40');s40Run()},
   s40resume(){go('s40');s40Run()},
   s40sel(d){const g=G4;if(!g||!['draw','play'].includes(g.phase))return;const id=+d.id;g.sel=g.sel.includes(id)?g.sel.filter(x=>x!==id):g.sel.concat([id]);SND.check&&SND.check();render()},
   s40sort(){const g=G4;g.sort=g.sort==='rank'?'suit':'rank';LS.set('s40sort',g.sort);s40Save();render()},
@@ -11162,9 +11180,10 @@ Object.assign(H,{
     if(g.fromPit&&!me.opened){s40Err('Lo scarto preso va usato per aprire: aprì o rimettilo');return}
     if(sel[0].id===g.fromPit){s40Err('Non puoi scartare la carta appena presa dagli scarti');return}
     if(g.mustJ&&me.hand.some(c=>c.id===g.mustJ)){s40Err('Il jolly preso dal tavolo va usato in questo turno');return}
+    if(s40DiscBlocked(me.hand,sel[0],g.melds,g.fromPit)){s40Err(S4ERR.attaches);return}
     s40Discard(0,sel[0]);render();s40Run()},
   s40next(){if(!G4)return;s40Deal();render();s40Run()},
-  s40again(){const g=G4;F.s40n={bots:g.players.length-1,mode:g.mode,stake:g.stake};G4=null;s40Save();go('vlobby');H.s40open0()},
+  s40again(){const g=G4;F.s40n={bots:g.players.length-1,mode:g.mode,re:g.re?1:0,stake:g.stake};G4=null;s40Save();go('vlobby');H.s40open0()},
   s40quit(){const g=G4;if(g&&g.phase!=='matchEnd'&&!armed.s40quit){armed.s40quit=1;toast(g.stake?'Tocca ancora: perdi la posta di '+fchip(g.stake)+' fiches':'Tocca ancora per abbandonare','ok');setTimeout(()=>{armed.s40quit=0},3000);return}
     armed.s40quit=0;G4=null;s40Save();go('vlobby')}
 });
@@ -11178,8 +11197,10 @@ function s40NewSheet(){
   return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Scala 40 contro il computer"><div class="grab"></div><div class="sheet-body">
 <div class="row sp"><h2 style="font-size:22px">Scala 40</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
 <div class="lbl in">Avversari</div><div class="seg">${opt('bots',1,'1')}${opt('bots',2,'2')}${opt('bots',3,'3')}</div>
-<div class="lbl in">Durata</div><div class="seg">${opt('mode','101','A 101 punti')}${opt('mode','one','Una smazzata')}</div>
-<p class="mut xs" style="margin:-2px 0 0">${o.mode==='101'?'Dopo ogni smazzata chi resta con carte in mano prende i loro punti (100 se non ha aperto). A 101 si è fuori: vince l\'ultimo che resta.':'Vince chi chiude per primo.'}</p>
+<div class="lbl in">Si gioca a punti</div><div class="seg">${opt('mode','101','101')}${opt('mode','151','151')}${opt('mode','201','201')}${opt('mode','one','Una smazzata')}</div>
+<p class="mut xs" style="margin:-2px 0 0">${s40Lim(o.mode)?`Dopo ogni smazzata chi resta con carte in mano prende i loro punti (100 se non ha aperto). A ${s40Lim(o.mode)} punti si è fuori: vince l'ultimo che resta.`:'Vince chi chiude per primo.'}</p>
+${s40Lim(o.mode)?`<div class="lbl in">Rientro</div><div class="seg">${opt('re',0,'No')}${opt('re',1,'Sì, una volta')}</div>
+<p class="mut xs" style="margin:-2px 0 0">${o.re?`Chi arriva a ${s40Lim(o.mode)} rientra con il punteggio più alto tra chi è ancora in gioco (se ne restano almeno due)${o.stake?', rimettendo la posta':''}.`:'Chi arriva al limite è fuori fino alla fine della partita.'}</p>`:''}
 <div class="lbl in">Posta</div><div class="seg">${opt('stake',0,'Niente')}${opt('stake',100,'100',b<100)}${opt('stake',500,'500',b<500)}${opt('stake',1000,'1000',b<1000)}</div>
 <p class="mut xs" style="margin:-2px 0 0">${o.stake?`Ognuno mette ${fchip(o.stake)} fiches: chi vince la partita prende ${fchip(o.stake*(o.bots+1))}. Hai ${fchip(b)} fiches.`:'Si gioca solo per il gusto di vincere.'}</p>
 <button class="btn" data-act="s40start" ${o.stake>b?'disabled':''}>Distribuisci le carte</button>
@@ -11191,12 +11212,12 @@ sheetHtml=function(){if(SH&&SH.type==='s40new'&&F.s40n)return s40NewSheet();retu
 /* --- le regole, nella guida «Impara a giocare» --- */
 const s40Ex=(codes)=>`<div class="gd-hand">${codes.map(k=>s40Card(k==='JK'?{r:'X'}:{r:k[0],s:k[1]},'m')).join('')}</div>`;
 function gdScala40(){return [
-  {t:'Lo scopo',h:()=>`<p>Si gioca con <b>due mazzi e quattro jolly</b>. Ognuno riceve <b>13 carte</b>.</p><p>Lo scopo è <b>liberarsi di tutte le carte</b> mettendole in tavola in combinazioni. Chi resta con carte in mano prende punti: a <b>101 punti</b> si è fuori.</p>${s40Ex(['7h','8h','9h','Ks','Kd','Kc'])}`},
+  {t:'Lo scopo',h:()=>`<p>Si gioca con <b>due mazzi e quattro jolly</b>. Ognuno riceve <b>13 carte</b>.</p><p>Lo scopo è <b>liberarsi di tutte le carte</b> mettendole in tavola in combinazioni. Chi resta con carte in mano prende punti: al limite concordato (<b>101, 151 o 201</b>) si è fuori.</p>${s40Ex(['7h','8h','9h','Ks','Kd','Kc'])}`},
   {t:'Le combinazioni',h:()=>`<p><b>Tris o poker</b>: 3 o 4 carte dello stesso valore e di semi diversi.</p>${s40Ex(['9s','9h','9d'])}<p><b>Scala</b>: 3 o più carte dello stesso seme, in fila. L'asso va prima del 2 (A-2-3) o dopo il re (Q-K-A), mai in mezzo (K-A-2 non vale).</p>${s40Ex(['Ad','2d','3d','4d'])}`},
   {t:'Il jolly',h:()=>`<p>Il jolly sostituisce una carta qualsiasi. Qui se ne usa <b>uno solo per combinazione</b>.</p>${s40Ex(['5c','JK','7c'])}<p>Dopo che hai aperto, se in tavola c'è un jolly e tu hai la carta che sostituisce, puoi <b>prenderlo</b>: metti la carta al suo posto e il jolly va in mano a te. Va usato <b>nello stesso turno</b>.</p>`},
-  {t:'Il turno',h:()=>`<p>1. <b>Peschi</b> una carta: dal mazzo, oppure l'ultima scartata.</p><p>2. Se vuoi, <b>cali</b> combinazioni o <b>attacchi</b> carte a quelle in tavola (tue o degli altri).</p><p>3. <b>Scarti</b> una carta: il turno passa.</p><p>Nell'app: tocca le carte per selezionarle, poi «Cala», «Scarta», oppure tocca una combinazione evidenziata sul tavolo per attaccare.</p>`},
+  {t:'Il turno',h:()=>`<p>1. <b>Peschi</b> una carta: dal mazzo, oppure l'ultima scartata.</p><p>2. Se vuoi, <b>cali</b> combinazioni o <b>attacchi</b> carte a quelle in tavola (tue o degli altri).</p><p>3. <b>Scarti</b> una carta: il turno passa. Non puoi scartare una carta che <b>si attacca</b> a una combinazione in tavola, a meno che sia l'ultima (chiudi) o che si attacchino tutte. Il jolly non si scarta.</p><p>Nell'app: tocca le carte per selezionarle, poi «Cala», «Scarta», oppure tocca una combinazione evidenziata sul tavolo per attaccare.</p>`},
   {t:'L\'apertura a 40',h:()=>`<p>La prima volta che cali devi mettere giù combinazioni che valgono <b>almeno 40 punti</b>, tutte nello stesso turno. Prima di aprire non puoi attaccare.</p><p>Valori: asso 11 (1 nella scala A-2-3), figure 10, le altre quanto dicono. Il jolly vale la carta che sostituisce.</p>${s40Ex(['Js','Qs','Ks'])}<p class="mut sm">J-Q-K di picche = 30 punti: non basta. Aggiungi un tris di 4 (12 punti) e apri con 42.</p><p>Lo <b>scarto</b> si può prendere prima di aprire solo se lo usi subito per aprire.</p>`},
-  {t:'Chiudere e contare',h:()=>`<p>Chiudi quando <b>scarti l'ultima carta</b>: per questo devi tenerne sempre almeno una.</p><p>Gli altri contano le carte rimaste: asso 11, figure 10, jolly 25, le altre il loro valore. Chi <b>non ha aperto</b> prende <b>100 punti</b>.</p><p>A 101 punti si è fuori; vince l'ultimo che resta. Puoi anche giocare una sola smazzata: vince chi chiude.</p>`}
+  {t:'Chiudere e contare',h:()=>`<p>Chiudi quando <b>scarti l'ultima carta</b>: per questo devi tenerne sempre almeno una.</p><p>Gli altri contano le carte rimaste: asso 11, figure 10, jolly 25, le altre il loro valore. Chi <b>non ha aperto</b> prende <b>100 punti</b>.</p><p>Al limite (101, 151 o 201 punti) si è fuori; vince l'ultimo che resta. Con il <b>rientro</b>, chi sballa torna in gioco una volta con il punteggio più alto tra chi è ancora dentro, se ne restano almeno due. Puoi anche giocare una sola smazzata: vince chi chiude.</p>`}
 ]}
 GD_GAMES.scala40=['Scala 40',gdScala40];
 const _rulesS40=H.rules;
@@ -11215,7 +11236,7 @@ H.rules=function(d){if(d&&d.g==='scala40'){if(SH&&SH.type==='rules'){SH.g='scala
    ===================================================================== */
 S.s4={rooms:{},rid:null,st:null,cards:null,drawn:null,hv:-1,busy:false,want:null,off:0,netErr:0,painted:null,flash:null};
 F.s4={sel:[],stage:[],order:null};
-const S4ERR={not_your_turn:'Non è il tuo turno',bad_phase:'Mossa non valida in questo momento',bad_cards:'Le carte non tornano: aggiorno il tavolo',bad_meld:'Queste carte non formano una combinazione',need_40:'Servono almeno 40 punti per aprire',keep_one:'Ti deve restare almeno una carta da scartare',pit_unused:'Lo scarto preso va usato per aprire: apri o rimettilo',pit_back:'Non puoi scartare la carta appena presa dagli scarti',must_joker:'Il jolly preso dal tavolo va usato in questo turno',no_joker_disc:'Il jolly non si scarta',no_attach:'Queste carte non si attaccano a questa combinazione',no_meld:'Quella combinazione non c\'è più',empty_pit:'Non ci sono scarti',no_cards:'Il mazzo è finito: prendi lo scarto',need_players:'Servono almeno 2 giocatori seduti',table_full:'Il tavolo è pieno',started:'La partita è già iniziata: potrai sederti alla fine',room_closed:'Questo tavolo è chiuso',room_gone:'Questo tavolo non esiste più',too_many_rooms:'Ci sono già troppi tavoli aperti: chiudetene qualcuno',not_seated:'Prima siediti al tavolo',not_member:'Non fai parte di questo tavolo',no_player:'Il tuo profilo non è collegato a un giocatore del tavolo',busy:'Il tavolo è occupato, riprova',not_playing:'La smazzata è finita',not_manager:'Solo un gestore può chiudere il tavolo'};
+const S4ERR={not_your_turn:'Non è il tuo turno',bad_phase:'Mossa non valida in questo momento',bad_cards:'Le carte non tornano: aggiorno il tavolo',bad_meld:'Queste carte non formano una combinazione',need_40:'Servono almeno 40 punti per aprire',keep_one:'Ti deve restare almeno una carta da scartare',pit_unused:'Lo scarto preso va usato per aprire: apri o rimettilo',pit_back:'Non puoi scartare la carta appena presa dagli scarti',must_joker:'Il jolly preso dal tavolo va usato in questo turno',no_joker_disc:'Il jolly non si scarta',attaches:'Non puoi scartare una carta che si attacca a una combinazione in tavola',no_attach:'Queste carte non si attaccano a questa combinazione',no_meld:'Quella combinazione non c\'è più',empty_pit:'Non ci sono scarti',no_cards:'Il mazzo è finito: prendi lo scarto',need_players:'Servono almeno 2 giocatori seduti',table_full:'Il tavolo è pieno',started:'La partita è già iniziata: potrai sederti alla fine',room_closed:'Questo tavolo è chiuso',room_gone:'Questo tavolo non esiste più',too_many_rooms:'Ci sono già troppi tavoli aperti: chiudetene qualcuno',not_seated:'Prima siediti al tavolo',not_member:'Non fai parte di questo tavolo',no_player:'Il tuo profilo non è collegato a un giocatore del tavolo',busy:'Il tavolo è occupato, riprova',not_playing:'La smazzata è finita',not_manager:'Solo un gestore può chiudere il tavolo'};
 const s4Now=()=>Date.now()+(S.s4.off||0);
 const s4Play=st=>!!st&&(st.phase==='draw'||st.phase==='play');
 function s4Mine(st){const a=myAcct();return st&&a?st.seats.findIndex(x=>x&&x.acct===a):-1}
@@ -11364,10 +11385,10 @@ function sqTickUi(){
   const n=$$id('sq-net');if(n)n.hidden=!(S.s4.netErr&&Date.now()-S.s4.netErr<15000)&&navigator.onLine!==false;
 }
 let sqMode=()=>{const st=S.s4.st;return !st?'load':st.phase==='wait'?'wait':'game'};
-const sqCfgTx=st=>(st.cfg.mode==='101'?'A 101 punti':'Una smazzata')+' · '+(st.cfg.turnSec>=120?st.cfg.turnSec/60+' min':st.cfg.turnSec+' s')+' a turno';
+const sqCfgTx=st=>(s40Lim(st.cfg.mode)?'A '+s40Lim(st.cfg.mode)+' punti'+(st.cfg.re?' con rientro':''):'Una smazzata')+' · '+(st.cfg.turnSec>=120?st.cfg.turnSec/60+' min':st.cfg.turnSec+' s')+' a turno';
 
 function sqTop(st){
-  const sub=!st?'Mi collego al tavolo…':st.phase==='wait'?'Sala d\'attesa':'Smazzata '+st.round+' · '+(st.cfg.mode==='101'?'a 101 punti':'una smazzata');
+  const sub=!st?'Mi collego al tavolo…':st.phase==='wait'?'Sala d\'attesa':'Smazzata '+st.round+' · '+s40ModeTx(st.cfg.mode);
   return `<button class="sqib" data-act="s4back" aria-label="Torna alla sala giochi">${ico('back',20)}</button>
 <div class="sq-tt"><b class="ell">${esc(st?st.room.name:'Scala 40')}</b><span class="ell">${sub}</span></div>
 <span class="sq-net" id="sq-net" hidden>Riconnessione…</span>
@@ -11455,7 +11476,9 @@ function sqActs(st,i){
   else if(sel.length===2)hint='Una combinazione ha almeno 3 carte';
   else if(sel.length>2)hint='Queste carte non formano una combinazione';
   const pitLock=sel.length===1&&sel[0].id===st.fromPit&&hand.some(x=>x.id!==st.fromPit&&x.r!=='X');
-  if(pitLock){if(!hint)hint=tg.size?'Attacca la carta presa dagli scarti a una combinazione evidenziata':'La carta presa dagli scarti va usata: non si può riscartare'}
+  const attLock=sel.length===1&&!pitLock&&s40DiscBlocked(hand.concat(s4Ids([].concat(...F.s4.stage))),sel[0],st.melds,st.fromPit);
+  if(attLock){if(!hint)hint=me.opened?'Questa carta si attacca a una combinazione in tavola: attaccala, non si può scartare':'Questa carta si attacca a una combinazione in tavola: non si può scartare'}
+  else if(pitLock){if(!hint)hint=tg.size?'Attacca la carta presa dagli scarti a una combinazione evidenziata':'La carta presa dagli scarti va usata: non si può riscartare'}
   else if(sel.length===1){const c=sel[0];b+=btn('s4disc','Scarta '+esc(s40Name(c)),'e finisci il turno','pri');if(!hint)hint=tg.size?'Attaccala a una combinazione evidenziata o scartala':'Scartala per finire il turno, o trascinala sugli scarti'}
   if(F.s4.stage.length&&!me.opened){b=btn('s4open','Apri',stp+' punti','alt',stp<40)+b}
   return wrap(hint,`${clr}${b}`);
@@ -11468,11 +11491,11 @@ function sqOver(st,i){
   if(F.s4.ovMin)return `<button class="sqov-mini" data-act="s4ov">${fin?ico('trophy',18)+' Risultati della partita':'Risultati della smazzata'} <span>Mostra</span></button>`;
   const idx=st.seats.map((p,k)=>p?k:-1).filter(k=>k>=0);
   const rows=(fin&&R.ranking?R.ranking.map(x=>x.i).filter(k=>st.seats[k]).concat(idx.filter(k=>!(R.ranking||[]).some(x=>x.i===k))):idx.slice().sort((a,b)=>(st.seats[a].out-st.seats[b].out)||st.seats[a].score-st.seats[b].score));
-  const lim=st.cfg.mode==='101';
+  const lim=s40Lim(st.cfg.mode);
   const body=rows.map((k,pos)=>{const p=st.seats[k],sh=!fin&&R.shown&&R.shown[k];const win=fin?k===R.winner:k===R.w;
     return `<div class="sqr ${k===i?'me':''} ${p.out?'out':''} ${win?'win':''}"><span class="sqr-p">${fin?`<i class="sqr-n">${pos+1}</i>`:''}${ava(p.name,'s')}</span>
-<span class="sqr-b"><b class="ell">${esc(k===i?'Tu':p.name)}${win?(fin?' <em>vince</em>':' <em>chiude</em>'):''}${p.out&&!win?` <em class="o">${p.left?'uscito':'fuori'}</em>`:''}</b>
-${lim?`<span class="sqbar ${p.score>=80?'hot':''}"><i style="width:${Math.min(100,p.score/101*100)}%"></i></span>`:''}
+<span class="sqr-b"><b class="ell">${esc(k===i?'Tu':p.name)}${win?(fin?' <em>vince</em>':' <em>chiude</em>'):''}${p.out&&!win?` <em class="o">${p.left?'uscito':'fuori'}</em>`:''}${!fin&&p.reIn===st.round?' <em class="o">rientra</em>':''}</b>
+${lim?`<span class="sqbar ${p.score>=lim*.8?'hot':''}"><i style="width:${Math.min(100,p.score/lim*100)}%"></i></span>`:''}
 ${sh&&sh.length?`<span class="sqr-sh">${sh.map(c=>c.r==='X'?'<i class="j">★</i>':`<i class="${c.s==='h'||c.s==='d'?'r':''}">${c.r==='T'?'10':c.r}${SQ_SUIT[c.s]}\uFE0E</i>`).join('')}</span>`:''}</span>
 <span class="sqr-s">${fin?'':`<small class="num">${p.last?'+'+p.last:'0'}</small>`}<b class="num">${p.score}</b></span></div>`}).join('');
   const hist=fin&&(st.sc||[]).length>1?`<details class="sqhist"><summary>Punti smazzata per smazzata</summary><div class="sqhist-t" style="--c:${idx.length}"><span></span>${idx.map(k=>`<b class="ell">${sqFirst(st.seats[k].name)}</b>`).join('')}${st.sc.map(x=>`<span>${x.r}ª</span>${idx.map(k=>`<span class="num ${x.w===k?'w':''}">${x.p[k]==null?'–':x.p[k]}</span>`).join('')}`).join('')}</div></details>`:'';
@@ -11485,7 +11508,7 @@ ${sh&&sh.length?`<span class="sqr-sh">${sh.map(c=>c.r==='X'?'<i class="j">★</i
 ${fin&&WM?`<div class="sqtro">${ava(WM.name)}<i>${ico('trophy',20)}</i></div>`:''}
 <span class="sqov-k">${fin?'Fine partita · '+st.round+(st.round===1?' smazzata':' smazzate'):'Smazzata '+st.round}</span><h2>${t}</h2>
 <div class="sqrs">${body}</div>${hist}
-${!fin&&lim?'<p class="sqov-n">A 101 punti si è fuori · vince l\'ultimo che resta</p>':''}
+${!fin&&lim?`<p class="sqov-n">A ${lim} punti si è fuori${(V.name==='s40'?G4.re:st.cfg.re)?' · si rientra una volta con il punteggio più alto':''} · vince l'ultimo che resta</p>`:''}
 <div class="sqov-f">${foot}</div></div></div>`;
 }
 /* la sala d'attesa: i posti intorno al tavolo, inviti e regole della partita */
@@ -11494,11 +11517,12 @@ function sqWait(st,i){
   const pos=k=>{const a=Math.PI/2+k*2*Math.PI/ms;return `left:${(50+42*Math.cos(a)).toFixed(1)}%;top:${(50+40*Math.sin(a)).toFixed(1)}%`};
   const seats=Array.from({length:ms},(_,k)=>{const s=st.seats[k];return s?`<div class="sqw-s sat" style="${pos(k)}">${ava(s.name)}<b class="ell">${esc(s.acct===acct?'Tu':sqFirst(s.name))}</b></div>`
     :`<button class="sqw-s free" style="${pos(k)}" data-act="${me?'s4inv':'s4sit'}" aria-label="${me?'Invita qualcuno':'Siediti qui'}"><span class="sqw-plus">+</span><b>${me?'Invita':'Siediti'}</b></button>`}).join('');
-  const opt=(k,v,l)=>`<button class="${String(st.cfg[k])===String(v)?'on':''}" data-act="s4cfg" data-k="${k}" data-v="${v}" ${me?'':'disabled'}>${l}</button>`;
+  const opt=(k,v,l)=>`<button class="${String(k==='re'?!!st.cfg.re:st.cfg[k])===String(v)?'on':''}" data-act="s4cfg" data-k="${k}" data-v="${v}" ${me?'':'disabled'}>${l}</button>`;
   return `<div class="sqw">
 <div class="sqw-t"><div class="sqw-felt"><div class="sqw-c"><span class="sqw-k">Scala 40</span><b>${sat.length<2?'Aspettiamo gli amici':'Si può cominciare'}</b><span>${sat.length} su ${ms} al tavolo</span></div>${seats}</div></div>
 <div class="sqw-p">
-<div class="sqw-o"><span class="sqw-l">Durata</span><div class="seg sm">${opt('mode','101','A 101 punti')}${opt('mode','one','Una smazzata')}</div></div>
+<div class="sqw-o"><span class="sqw-l">Si gioca a punti</span><div class="seg sm">${opt('mode','101','101')}${opt('mode','151','151')}${opt('mode','201','201')}${opt('mode','one','1 smazzata')}</div></div>
+${s40Lim(st.cfg.mode)?`<div class="sqw-o"><span class="sqw-l">Rientro con il punteggio più alto</span><div class="seg sm">${opt('re',false,'No')}${opt('re',true,'Sì, una volta')}</div></div>`:''}
 <div class="sqw-o"><span class="sqw-l">Tempo per turno</span><div class="seg sm">${opt('turnSec',60,'1 min')}${opt('turnSec',90,'1½ min')}${opt('turnSec',120,'2 min')}${opt('turnSec',180,'3 min')}</div></div>
 <div class="sqw-a"><button class="sqbtn ghost" data-act="s4inv">${ico('uplus',18)}<span>Invita</span></button><button class="sqbtn ghost" data-act="s4share">${ico('share',18)}<span>Condividi link</span></button></div>
 ${me?`<button class="sqbtn pri lg" data-act="s4start" ${sat.length>=2&&!S.s4.busy?'':'disabled'}><span>${sat.length>=2?'Distribuisci le carte':'Serve almeno un altro giocatore'}</span>${sat.length>=2?'<small>13 carte a testa</small>':''}</button>`
@@ -11675,7 +11699,7 @@ Object.assign(H,{
   async s4sit(d){const rid=(d&&d.rid)||S.s4.rid;if(!rid)return;if(rid!==S.s4.rid)s4Open(rid);S.s4.busy=true;render();const r=await s4Call('sit',{room_id:rid});S.s4.busy=false;if(r){toast('Sei seduto al tavolo','ok');sqSnd('card')}render()},
   async s4start(){S.s4.busy=true;render();await s4Call('start');S.s4.busy=false;render()},
   s4next(){s4Call('next')},
-  async s4cfg(d){const st=S.s4.st;if(!st||s4Mine(st)<0)return;const v=d.k==='mode'?d.v:+d.v;if(String(st.cfg[d.k])===String(v))return;await s4Call('config',{cfg:{[d.k]:v}});sqSnd('tick')},
+  async s4cfg(d){const st=S.s4.st;if(!st||s4Mine(st)<0)return;const v=d.k==='mode'?d.v:d.k==='re'?d.v==='true':+d.v;if(String(st.cfg[d.k])===String(v))return;await s4Call('config',{cfg:{[d.k]:v}});sqSnd('tick')},
   s4leave(){if(!arm('s4leave'))return;SH=null;const st=S.s4.st,playing=st&&(s4Play(st)||st.phase==='roundEnd');
     s4Call('leave').then(r=>{if(r){toast(playing?'Ti sei alzato: per questa partita sei fuori':'Ti sei alzato dal tavolo','ok');S.s4.rid=null;S.s4.st=null;F.sala='scala';go('vlobby');vtLoad()}})},
   s4sel(d){sqTap(+d.id)},
@@ -11719,10 +11743,10 @@ Object.assign(H,{
     try{if(navigator.share){await navigator.share({title:'Scala 40',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
     try{await navigator.clipboard.writeText(text+' '+url);toast('Link copiato: incollalo dove vuoi','ok')}catch(e){window.open(waHref(text+' '+url),'_blank')}},
   async s4kill(){if(!arm('s4kill'))return;const rid=S.s4.rid;SH=null;const r=await s4Call('kill');if(r){s4Gone(rid);toast('Tavolo chiuso','ok')}},
-  s4new0(){F.s4n=F.s4n||{ms:LS.get('s4ms',4),mode:LS.get('s4mode','101'),turn:LS.get('s4turn',90)};openSheet({type:'s4new'})},
+  s4new0(){F.s4n=F.s4n||{ms:LS.get('s4ms',4),mode:LS.get('s4mode','101'),re:LS.get('s4re',0),turn:LS.get('s4turn',90)};openSheet({type:'s4new'})},
   s4nset(d){F.s4n[d.k]=d.k==='mode'?d.v:+d.v;render()},
-  async s4create(){const o=F.s4n;if(S.s4.busy)return;LS.set('s4ms',o.ms);LS.set('s4mode',o.mode);LS.set('s4turn',o.turn);
-    S.s4.busy=true;render();const r=await s4Call('create',{room_id:'',name:'',maxSeats:o.ms,cfg:{mode:o.mode,turnSec:o.turn}});S.s4.busy=false;
+  async s4create(){const o=F.s4n;if(S.s4.busy)return;LS.set('s4ms',o.ms);LS.set('s4mode',o.mode);LS.set('s4re',o.re?1:0);LS.set('s4turn',o.turn);
+    S.s4.busy=true;render();const r=await s4Call('create',{room_id:'',name:'',maxSeats:o.ms,cfg:{mode:o.mode,re:!!o.re,turnSec:o.turn}});S.s4.busy=false;
     if(r&&r.rid){S.s4.rooms[r.rid]=r.state;SH=null;s4Open(r.rid)}else render()}
 });
 /* dalla sala giochi */
@@ -11734,8 +11758,10 @@ function s4NewSheet(){
   return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Scala 40 con gli amici"><div class="grab"></div><div class="sheet-body">
 <div class="row sp"><h2 style="font-size:22px">Scala 40 con gli amici</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
 <div class="lbl in">Posti al tavolo</div><div class="seg">${[2,3,4,5,6].map(n=>opt('ms',n,String(n))).join('')}</div>
-<div class="lbl in">Durata</div><div class="seg">${opt('mode','101','A 101 punti')}${opt('mode','one','Una smazzata')}</div>
-<p class="mut xs" style="margin:-2px 0 0">${o.mode==='101'?'Dopo ogni smazzata chi resta con carte in mano prende i loro punti (100 se non ha aperto). A 101 si è fuori: vince l\'ultimo che resta.':'Vince chi chiude per primo.'}</p>
+<div class="lbl in">Si gioca a punti</div><div class="seg">${opt('mode','101','101')}${opt('mode','151','151')}${opt('mode','201','201')}${opt('mode','one','Una smazzata')}</div>
+<p class="mut xs" style="margin:-2px 0 0">${s40Lim(o.mode)?`Dopo ogni smazzata chi resta con carte in mano prende i loro punti (100 se non ha aperto). A ${s40Lim(o.mode)} punti si è fuori: vince l'ultimo che resta.`:'Vince chi chiude per primo.'}</p>
+${s40Lim(o.mode)?`<div class="lbl in">Rientro</div><div class="seg">${opt('re',0,'No')}${opt('re',1,'Sì, una volta')}</div>
+<p class="mut xs" style="margin:-2px 0 0">${o.re?`Chi arriva a ${s40Lim(o.mode)} rientra con il punteggio più alto tra chi è ancora in gioco (se ne restano almeno due).`:'Chi arriva al limite è fuori fino alla fine della partita.'}</p>`:''}
 <div class="lbl in">Tempo per ogni turno</div><div class="seg">${opt('turn',60,'1 min')}${opt('turn',90,'1½ min')}${opt('turn',120,'2 min')}${opt('turn',180,'3 min')}</div>
 <p class="mut xs" style="margin:-2px 0 0">Se il tempo finisce l'app pesca e scarta da sola la carta più alta. Si gioca senza soldi: conta solo chi vince. Durata e tempo si possono cambiare anche dopo, nella sala d'attesa.</p>
 <button class="btn" data-act="s4create" ${S.s4.busy?'disabled':''}>${S.s4.busy?'Preparo il tavolo…':'Apri il tavolo'}</button>
@@ -11781,7 +11807,7 @@ function s40Ava(i,cls){const g=G4,p=g.players[i],act=['draw','play'].includes(g.
   return `<span class="sqav ${cls||''} ${act?'on think':''}" style="--p:${act?1:0}">${i===0?ava(p.name):`<span class="sqemo" aria-hidden="true">${p.emo}</span>`}${p.opened?'<i class="sqav-op" title="Ha aperto"></i>':''}</span>`}
 function s40qTop(){const g=G4;
   return `<button class="sqib" data-act="vtlobby" aria-label="Torna alla sala giochi">${ico('back',20)}</button>
-<div class="sq-tt"><b class="ell">Scala 40 · contro il computer</b><span class="ell">Smazzata ${g.round} · ${g.mode==='101'?'a 101 punti':'una smazzata'}${g.stake?' · posta '+fchip(g.stake):''}</span></div>
+<div class="sq-tt"><b class="ell">Scala 40 · contro il computer</b><span class="ell">Smazzata ${g.round} · ${s40ModeTx(g.mode)}${g.re&&s40Lim(g.mode)?' · rientro':''}${g.stake?' · posta '+fchip(g.stake):''}</span></div>
 <button class="sqib" data-act="vtsound" aria-label="${S.vt.sound!==false?'Spegni i suoni':'Accendi i suoni'}">${ico(S.vt.sound!==false?'vol':'mute',18)}</button>
 <button class="sqib" data-act="rules" data-g="scala40" aria-label="Regole della Scala 40"><b>?</b></button>`}
 function s40qOpps(){const g=G4,n=g.players.length-1;
@@ -11842,7 +11868,9 @@ function s40qActs(){const g=G4,me=g.players[0],F0=S.s4.flash&&Date.now()-S.s4.fl
   else if(sel.length===2)hint='Una combinazione ha almeno 3 carte';
   else if(sel.length>2)hint='Queste carte non formano una combinazione';
   const pitLock=sel.length===1&&sel[0].id===g.fromPit&&me.hand.some(x=>x.id!==g.fromPit&&x.r!=='X');
-  if(pitLock){if(!hint)hint=tg.size?'Attacca la carta presa dagli scarti a una combinazione evidenziata':'La carta presa dagli scarti va usata: non si può riscartare'}
+  const attLock=sel.length===1&&!pitLock&&s40DiscBlocked(me.hand,sel[0],g.melds,g.fromPit);
+  if(attLock){if(!hint)hint=me.opened?'Questa carta si attacca a una combinazione in tavola: attaccala, non si può scartare':'Questa carta si attacca a una combinazione in tavola: non si può scartare'}
+  else if(pitLock){if(!hint)hint=tg.size?'Attacca la carta presa dagli scarti a una combinazione evidenziata':'La carta presa dagli scarti va usata: non si può riscartare'}
   else if(sel.length===1){b+=btn('s40disc','Scarta '+esc(s40Name(sel[0])),'e finisci il turno','pri');if(!hint)hint=tg.size?'Attaccala a una combinazione evidenziata o scartala':'Scartala per finire il turno'}
   if(g.stage.length&&!me.opened)b=btn('s40open','Apri',stp+' punti','alt',stp<40)+b;
   return wrap(hint,`${clr}${b}`)}
@@ -11851,12 +11879,12 @@ function s40qOver(){const g=G4;if(g.phase!=='roundEnd'&&g.phase!=='matchEnd')ret
   if(F.s4.ovMin)return `<button class="sqov-mini" data-act="s4ov">${fin?ico('trophy',18)+' Risultati della partita':'Risultati della smazzata'} <span>Mostra</span></button>`;
   const idx=g.players.map((p,k)=>k);
   const rows=fin?idx.slice().sort((a,b)=>(a===R.winner?-1:b===R.winner?1:0)||(g.players[a].out-g.players[b].out)||g.players[a].score-g.players[b].score):idx.slice().sort((a,b)=>(g.players[a].out-g.players[b].out)||g.players[a].score-g.players[b].score);
-  const lim=g.mode==='101';
+  const lim=s40Lim(g.mode);
   const pv=(i,s)=>i===0?ava(g.players[0].name,s):`<span class="sqemo lg" aria-hidden="true">${g.players[i].emo}</span>`;
   const body=rows.map((k,pos)=>{const p=g.players[k],win=fin?k===R.winner:k===R.w,sh=!fin&&k!==R.w&&p.hand&&p.hand.length?p.hand:null;
     return `<div class="sqr ${k===0?'me':''} ${p.out&&!win?'out':''} ${win?'win':''}"><span class="sqr-p">${fin?`<i class="sqr-n">${pos+1}</i>`:''}${pv(k,'s')}</span>
-<span class="sqr-b"><b class="ell">${esc(k===0?'Tu':p.name)}${win?(fin?' <em>vince</em>':' <em>chiude</em>'):''}${p.out&&!win?' <em class="o">fuori</em>':''}</b>
-${lim?`<span class="sqbar ${p.score>=80?'hot':''}"><i style="width:${Math.min(100,p.score/101*100)}%"></i></span>`:''}
+<span class="sqr-b"><b class="ell">${esc(k===0?'Tu':p.name)}${win?(fin?' <em>vince</em>':' <em>chiude</em>'):''}${p.out&&!win?' <em class="o">fuori</em>':''}${!fin&&p.reIn===g.round?' <em class="o">rientra</em>':''}</b>
+${lim?`<span class="sqbar ${p.score>=lim*.8?'hot':''}"><i style="width:${Math.min(100,p.score/lim*100)}%"></i></span>`:''}
 ${sh?`<span class="sqr-sh">${s40Sorted(sh).map(c=>c.r==='X'?'<i class="j">★</i>':`<i class="${c.s==='h'||c.s==='d'?'r':''}">${c.r==='T'?'10':c.r}${SQ_SUIT[c.s]}\uFE0E</i>`).join('')}</span>`:''}</span>
 <span class="sqr-s">${fin?'':`<small class="num">${p.last?'+'+p.last:'0'}</small>`}<b class="num">${p.score}</b></span></div>`}).join('');
   const won=fin?R.winner===0:R.w===0;
@@ -11869,7 +11897,7 @@ ${sh?`<span class="sqr-sh">${s40Sorted(sh).map(c=>c.r==='X'?'<i class="j">★</i
 ${fin&&WM?`<div class="sqtro">${pv(R.winner)}<i>${ico('trophy',20)}</i></div>`:''}
 <span class="sqov-k">${fin?'Fine partita · '+g.round+(g.round===1?' smazzata':' smazzate'):'Smazzata '+g.round}</span><h2>${t}</h2>${prize}
 <div class="sqrs">${body}</div>
-${!fin&&lim?'<p class="sqov-n">A 101 punti si è fuori · vince l\'ultimo che resta</p>':''}
+${!fin&&lim?`<p class="sqov-n">A ${lim} punti si è fuori${(V.name==='s40'?G4.re:st.cfg.re)?' · si rientra una volta con il punteggio più alto':''} · vince l'ultimo che resta</p>`:''}
 <div class="sqov-f">${foot}</div></div></div>`}
 function s40Parts(){const sel=s40SelCards();
   return {top:s40qTop(),opps:s40qOpps(),piles:s40qPiles(),melds:s40qMelds(s40qTargets(sel)),me:s40qMe(),stage:s40qStage(),hand:s40qHand(),act:s40qActs(),over:s40qOver()}}

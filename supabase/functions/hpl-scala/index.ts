@@ -68,7 +68,7 @@ const S4 = (() => {
   }
   function swapOk(m, c) { if (c.r === "X") return false; const a = an(m.cards); return !!(a && a.rep.length && m.cards.some((x) => x.r === "X") && a.rep.some((x) => x.r === c.r && x.s === c.s)); }
 
-  function initState(room) { return { game: "scala40", room: room || null, closed: false, v: 0, cfg: { mode: "101", turnSec: 90 }, seats: Array(MAXS).fill(null), phase: "wait", round: 0, dealer: -1, turn: -1, deadline: 0, pitTop: null, pitN: 0, stockN: 0, melds: [], uid: 0, fromPit: null, mustJ: null, acts: 0, log: [], res: null, nextAt: 0, matchNo: 0, lastAct: null, sc: [] }; }
+  function initState(room) { return { game: "scala40", room: room || null, closed: false, v: 0, cfg: { mode: "101", turnSec: 90, re: false }, seats: Array(MAXS).fill(null), phase: "wait", round: 0, dealer: -1, turn: -1, deadline: 0, pitTop: null, pitN: 0, stockN: 0, melds: [], uid: 0, fromPit: null, mustJ: null, acts: 0, log: [], res: null, nextAt: 0, matchNo: 0, lastAct: null, sc: [] }; }
   const maxSeats = (st) => Math.min(MAXS, Math.max(2, (st.room && st.room.maxSeats) || 4));
   const seatOf = (st, acct) => st.seats.findIndex((s) => s && s.acct === acct);
   const live = (st, i) => !!(st.seats[i] && !st.seats[i].out);
@@ -93,9 +93,21 @@ const S4 = (() => {
     st.seats[i] = { acct: who.acct, pid: who.pid, name: who.name, score: 0, out: st.phase === "matchEnd", opened: false, n: 0, hv: 0, last: 0, away: false, to: 0 };
     return true;
   }
+  /* limite di punti: a 101, 151 o 201 si è fuori; "one" è una smazzata sola */
+  const LIM = (st) => ({ "101": 101, "151": 151, "201": 201 })[st.cfg.mode] || 0;
+  /* una carta "attacca" se si può aggiungere a una combinazione sul tavolo (anche al posto del jolly) */
+  function attaches(st, c) { return c.r !== "X" && st.melds.some((m) => canAttach(m, [c]) || swapOk(m, c)); }
+  /* regolamento: non si scarta una carta che attacca, salvo che sia l'ultima (si chiude)
+     o che tutte le altre carte scartabili attacchino anche loro (altrimenti il giocatore resterebbe bloccato) */
+  function discBlocked(st, h, c) {
+    if (h.length <= 1 || !attaches(st, c)) return false;
+    const others = h.filter((x) => x.id !== c.id && x.r !== "X" && x.id !== st.fromPit);
+    return !others.every((x) => attaches(st, x));
+  }
   function config(st, c) {
     if (playing(st) || st.phase === "roundEnd") E("started");
-    if (c.mode === "101" || c.mode === "one") st.cfg.mode = c.mode;
+    if (["101", "151", "201", "one"].includes(c.mode)) st.cfg.mode = c.mode;
+    if (typeof c.re === "boolean") st.cfg.re = c.re;
     if ([45, 60, 90, 120, 180].includes(Number(c.turnSec))) st.cfg.turnSec = Number(c.turnSec);
     if (Number.isInteger(Number(c.maxSeats)) && st.room) { const m = Number(c.maxSeats); if (m >= 2 && m <= MAXS && m >= st.seats.filter(Boolean).length) st.room.maxSeats = m; }
     return true;
@@ -109,7 +121,9 @@ const S4 = (() => {
     st.dealer = nextLive(st, st.dealer < 0 ? rnd(st.seats.length) : st.dealer);
     for (let k = 0; k < 13; k++) L.forEach((i) => priv.hands[st.seats[i].acct].push(d.pop()));
     L.forEach((i) => st.seats[i].n = 13);
-    priv.pit = [d.pop()]; priv.stock = d; priv.drawn = {};
+    /* la prima carta scoperta non può essere un jolly: torna in fondo al mazzo */
+    let top = d.pop(); while (top.r === "X") { d.unshift(top); top = d.pop(); }
+    priv.pit = [top]; priv.stock = d; priv.drawn = {};
     st.melds = []; st.fromPit = null; st.mustJ = null; st.acts = 0; st.res = null; st.log = []; st.nextAt = 0;
     st.turn = nextLive(st, st.dealer); st.phase = "draw"; st.deadline = now + turnMs(st, st.turn);
     syncPiles(st, priv); mark(st, st.dealer, "deal", now);
@@ -120,7 +134,7 @@ const S4 = (() => {
     if (playing(st) || st.phase === "roundEnd") return false;
     const sat = st.seats.filter(Boolean);
     if (sat.length < 2) E("need_players");
-    sat.forEach((s) => { s.score = 0; s.out = false; s.last = 0; s.to = 0; s.away = false; delete s.place; });
+    sat.forEach((s) => { s.score = 0; s.out = false; s.last = 0; s.to = 0; s.away = false; s.re = 0; delete s.reIn; delete s.place; });
     st.round = 0; st.matchNo = (st.matchNo || 0) + 1; st.dealer = -1; st.sc = []; st.lastAct = null;
     if (st.room) st.room.started = true;
     deal(st, priv, now);
@@ -144,7 +158,20 @@ const S4 = (() => {
       s.last = pts; s.score += pts; rows.push({ i, pts });
     });
     st.sc = (st.sc || []).concat([{ r: st.round, w, p: Object.fromEntries(rows.map((x) => [x.i, x.pts])) }]);
-    if (st.cfg.mode === "101") st.seats.forEach((s) => { if (s && !s.out && s.score >= 101) { s.out = true; s.outAt = st.round; } });
+    const lim = LIM(st);
+    if (lim) {
+      /* chi arriva al limite è fuori; con il rientro torna in gioco (una volta) con il punteggio
+         più alto tra chi è ancora dentro, purché ne restino almeno due */
+      const bust = st.seats.map((_, i) => i).filter((i) => { const s = st.seats[i]; return s && !s.out && s.score >= lim; });
+      const inn = st.seats.filter((s) => s && !s.out && s.score < lim);
+      bust.forEach((i) => {
+        const s = st.seats[i];
+        if (st.cfg.re && inn.length >= 2 && !s.re) {
+          const hi = Math.max(...inn.map((x) => x.score)); s.re = 1; s.reIn = st.round; s.score = hi;
+          say(st, s.name + " rientra con " + hi + " punti", now);
+        } else { s.out = true; s.outAt = st.round; }
+      });
+    }
     const alive = st.seats.map((s, i) => i).filter((i) => live(st, i));
     let winner = null;
     if (st.cfg.mode === "one") winner = w;
@@ -254,6 +281,7 @@ const S4 = (() => {
       if (id === st.fromPit && rest.some((x) => x.r !== "X")) E("pit_back");
       if (st.mustJ && hand(st, priv, i).some((x) => x.id === st.mustJ)) E("must_joker");
       if (c.r === "X" && rest.some((x) => x.r !== "X")) E("no_joker_disc");
+      if (discBlocked(st, hand(st, priv, i), c)) E("attaches");
       priv.pit.push(c); setHand(st, priv, i, rest); mark(st, i, "disc", now);
       say(st, s.name + " scarta " + name(c), now);
       endTurn(st, priv, i, now);
@@ -278,8 +306,8 @@ const S4 = (() => {
       const J = h.find((x) => x.id === st.mustJ), m = J && h.length > 1 && st.melds.find((mm) => canAttach(mm, [J]));
       if (m) { m.cards = order(m.cards.concat([J])); h = h.filter((x) => x !== J); setHand(st, priv, i, h); }
     }
-    const pool = h.filter((c) => c.id !== st.fromPit && c.r !== "X");
-    const c = (pool.length ? pool : h).slice().sort((a, b) => val(b) - val(a))[0];
+    const pool = h.filter((c) => c.id !== st.fromPit && c.r !== "X"), free = pool.filter((c) => !discBlocked(st, h, c));
+    const c = (free.length ? free : pool.length ? pool : h).slice().sort((a, b) => val(b) - val(a))[0];
     if (c) { priv.pit.push(c); setHand(st, priv, i, h.filter((x) => x !== c)); mark(st, i, "disc", now); say(st, s.name + (s.away ? " è assente: scarta " : " finisce il tempo: scarta ") + name(c), now); }
     endTurn(st, priv, i, now);
     syncPiles(st, priv);
@@ -311,7 +339,7 @@ const S4 = (() => {
       priv.stock = h.concat(priv.stock || []); delete priv.hands[s.acct];
       const wasTurn = playing(st) && st.turn === i;
       if (wasTurn && st.fromPit) { /* lo scarto preso torna in cima */ const k = priv.stock.findIndex((c) => c.id === st.fromPit); if (k >= 0) priv.pit.push(priv.stock.splice(k, 1)[0]); }
-      s.out = true; s.left = true; s.n = 0; s.score = Math.max(s.score, 101);
+      s.out = true; s.left = true; s.n = 0; s.score = Math.max(s.score, LIM(st) || 101);
       say(st, s.name + " si alza dal tavolo", now);
       const alive = st.seats.map((x, k) => k).filter((k) => live(st, k));
       if (alive.length <= 1) {
