@@ -3515,6 +3515,10 @@ body:has(.lv) #toast{bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));f
 @media (min-width:600px){.lvf-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 @media (max-height:520px){.lvx{flex-direction:row;flex-wrap:wrap;gap:8px;padding:8px}.lvx-h{flex:1 1 200px}.lvx-amt{display:none}.lvx-a{flex:1 1 100%}.lvx-rb,.lvx-pay,.lvx-co{min-height:46px;flex-direction:row;gap:6px}.lv.lv-dk{padding-bottom:200px}.lv-sum{padding:8px 6px 10px}.lv-k b{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.lvf .ava,.lvq-h i,.lvs-dot,.lvx,.lvq-r{animation:none!important}}
+.pnb{display:flex;gap:12px;align-items:center;padding:14px;margin:0 0 14px;border-radius:18px;background:linear-gradient(135deg,rgba(232,184,75,.18),rgba(232,184,75,.06));border:1px solid rgba(232,184,75,.45)}
+.pnb-i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#e8b84b);color:#1a1206;font-size:20px}
+.pnb-t{flex:1;min-width:0}.pnb-t b{display:block;font-size:15px}.pnb-t span{font-size:12.5px;opacity:.8;line-height:1.35;display:block;margin-top:2px}
+.pnb-a{display:flex;flex-direction:column;gap:6px;flex:none}.pnb-a .btn-s{min-height:40px;padding:0 14px;white-space:nowrap}.pnb-x{background:none;border:0;color:inherit;opacity:.6;font-size:12px;min-height:28px}
 </style>
 
 <div id="app"></div>
@@ -10931,7 +10935,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1798274197312';
+const APP_VERSION='1798293246236';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -14146,6 +14150,23 @@ Object.assign(H,{
     F.ap.gname='';render()},
   apguestdel(d){F.ap.guests.splice(+d.i,1);render()}
 });
+
+/* avviso in home: senza notifiche attive gli inviti non arrivano */
+function pushBanner(){
+  if(!S.table||!S.acct||inNativeApp()||S.pushOn!==false)return '';
+  if(+LS.get('pnbLater','0')>Date.now())return '';
+  const ios=isIOS()&&!isStandalone();
+  if(!ios&&!pushSupported())return '';
+  const denied=!ios&&'Notification' in window&&Notification.permission==='denied';
+  const txt=ios?'Su iPhone: tocca Condividi → «Aggiungi alla schermata Home», apri l\'app da lì e attivale.'
+    :denied?'Il telefono le ha bloccate: tocca «Attiva» e ti spiego come sbloccarle.'
+    :'Senza, non ti arrivano inviti alle serate, ai tavoli e alla chat.';
+  return `<div class="pnb"><span class="pnb-i">🔔</span><div class="pnb-t"><b>Attiva le notifiche</b><span>${txt}</span></div><div class="pnb-a">${ios?'':`<button class="btn-s go" data-act="pushtoggle">Attiva</button>`}<button class="pnb-x" data-act="pnblater">Più tardi</button></div></div>`;
+}
+H.pnblater=()=>{LS.set('pnbLater',String(Date.now()+3*864e5));render()};
+setTimeout(()=>{if(V.name==='home'&&pushBanner())render()},2600);setTimeout(()=>{if(V.name==='home'&&pushBanner())render()},9000);
+const _vHomePN=vHome;
+vHome=function(){const h=_vHomePN();if(TAB()!=='serata')return h;const b=pushBanner();return b?h.replace('<main class="pg">','<main class="pg">'+b):h};
 </script>
 
 
