@@ -10931,7 +10931,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1798273203590';
+const APP_VERSION='1798274197312';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -14104,6 +14104,19 @@ ${cents?`<div class="lvc-net num ${net>=0?'green':'red'}">${net>=0?'In vincita d
 <div class="pay2"><button class="big ${rq.paid?'sel-g':''}" data-act="lvrqpaid" data-v="1">Pago subito</button><button class="big ${rq.paid?'':'sel-r'}" data-act="lvrqpaid" data-v="0">Lo pago dopo</button></div>
 <button class="btn" data-act="lvrqsend">Chiedi re-buy · ${eur(rq.amt)}</button><div class="mut xs" style="text-align:center;margin-top:-6px">Il banco ti dà le fiches e conferma con un tocco.</div>`);
   }
+  if(s.type==='add'){
+    const ap=F.ap,q=String(ap.q||'').trim().toLowerCase(),at=new Set(plist(g).map(p=>p.playerId)),ts=targetsFrom(ap.sel);
+    const atNames=new Set(plist(g).map(p=>p.playerName.toLowerCase())),isAt=t=>(t.id&&at.has(t.id))||atNames.has(t.name.toLowerCase()),nre=ts.filter(isAt).length;
+    const P=rubrica().filter(p=>!q||p.name.toLowerCase().includes(q)).sort((a,b)=>(at.has(a.id)-at.has(b.id))||a.name.localeCompare(b.name,'it'));
+    return wrap('Aggiungi giocatori',`<p class="mut sm" style="margin:0">Scegli chi entra, anche chi non ha l'app: il buy-in vale per tutti i selezionati.</p>
+${rubrica().length>8?`<input class="in" id="ap-q" data-bind="ap.q" value="${esc(ap.q||'')}" placeholder="🔍 Cerca un giocatore" autocomplete="off">`:''}
+${P.length?`<div class="pgrid">${P.map(p=>`<button class="pick ${ap.sel[p.id]?'on':''}" data-act="selpl" data-id="${p.id}">${ava(p.name,'xs')}<span class="pnm">${esc(p.name)}${p.reg?'':'<i class="gst">ospite</i>'}${at.has(p.id)?'<i class="gst" style="color:var(--gold-l)">al tavolo</i>':''}</span><span class="tick">${ico('check',14)}</span></button>`).join('')}</div>`:'<div class="mut sm">Nessuno si chiama così.</div>'}
+<div class="cap">Non ha l'app o è la prima volta?</div>
+<div class="row" style="gap:8px"><input class="in" id="ap-gname" data-bind="ap.gname" value="${esc(ap.gname||'')}" placeholder="Scrivi il nome, es. Paolo" maxlength="24" style="flex:1"><button class="btn-s go" style="min-height:48px" data-act="apguest" ${String(ap.gname||'').trim()?'':'disabled'}>${ico('plus',16)} Aggiungi</button></div>
+${(ap.guests||[]).length?`<div class="chips">${ap.guests.map((x,i)=>`<button class="chip t on" data-act="apguestdel" data-i="${i}">${esc(x)} ✕</button>`).join('')}</div>`:''}
+${ts.length?`<div class="hr"></div><div class="row sp"><b>${ts.length} giocator${ts.length===1?'e':'i'} selezionat${ts.length===1?'o':'i'}</b>${nre?`<span class="gold xs">${nre} già al tavolo → re-buy</span>`:''}</div>
+${buyForm(g,nre===ts.length?'Registra re-buy':'Siedi al tavolo',ts.length)}`:`<a class="link" style="align-self:flex-start;min-height:36px" href="${inviteFriends()}" target="_blank" rel="noopener">${ico('share',16)}&nbsp;Invita qualcuno a scaricare l'app</a>`}`);
+  }
   if(s.type==='lvp'&&g.players[s.pid]){
     const p=g.players[s.pid],A=isAdmin(V.gid);
     return wrap(p.playerName,`<div class="lvc-who">${ava(p.playerName)}<div class="grow"><b class="num" style="font-size:20px">${eur(lvStack(g,p))}</b> <span class="mut sm">in gioco</span><div class="mut sm num">Ha messo ${eur(inv(p))}${safeOf(p)?' · ritirati '+eur(safeOf(p)):''}</div></div></div>
@@ -14117,6 +14130,22 @@ ${(p.cashOuts||[]).map((c,k)=>{const ck=c.id||('i'+k);return `<div class="mv"><i
   return _sheetLV();
 };
 
+
+const _tfLV=targetsFrom;
+targetsFrom=function(sel){
+  if(!(F.ap&&sel===F.ap.sel))return _tfLV(sel);
+  const out=Object.keys(sel||{}).filter(id=>sel[id]&&S.players[id]).map(id=>({id,name:S.players[id].name}));
+  (F.ap.guests||[]).forEach(nm=>{if(!out.some(t=>t.name.toLowerCase()===nm.toLowerCase()))out.push({name:nm})});
+  return out;
+};
+Object.assign(H,{
+  addpl(){F.ap={sel:{},names:'',guests:[],q:'',gname:''};freshBi(S.games[V.gid]);openSheet({type:'add'})},
+  apguest(){const nm=String(F.ap.gname||'').trim().replace(/\s+/g,' ').slice(0,24);if(!nm)return;
+    const ex=Object.entries(S.players).find(([id,p])=>String(p.name).toLowerCase()===nm.toLowerCase());
+    if(ex)F.ap.sel[ex[0]]=true;else if(!(F.ap.guests=F.ap.guests||[]).some(x=>x.toLowerCase()===nm.toLowerCase()))F.ap.guests.push(nm);
+    F.ap.gname='';render()},
+  apguestdel(d){F.ap.guests.splice(+d.i,1);render()}
+});
 </script>
 
 
