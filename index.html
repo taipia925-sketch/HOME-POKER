@@ -4390,7 +4390,7 @@ ${d.paidAmount>0&&own&&!dn.can?`<div class="mut xs">Se hai segnato più soldi di
     body=`<p class="mut sm" style="margin:0">Le fiches ritirate vengono accreditate nel saldo assicurato: non sono più a rischio nelle giocate successive.</p>
 <div class="two"><div class="card tight"><div class="xs mut">Stack attivo</div><b class="num">${fch(stack)} fiches</b><div class="xs mut num">≈ ${eur(activeE)}</div></div><div class="card tight" style="border-color:var(--gold)"><div class="xs gold">Già al sicuro</div><b class="num gold">${eur(safe)}</b><div class="xs mut">non più a rischio</div></div></div>
 <div class="field"><span>Quanto ritiri?</span><div class="chips"><button class="chip" data-act="copct" data-p="25">25%</button><button class="chip" data-act="copct" data-p="50">50%</button><button class="chip" data-act="copct" data-p="100">Tutto</button></div></div>
-<div class="row"><input class="in big-n" id="co-v" inputmode="decimal" data-bind="co.v" value="${esc(co.v)}" placeholder="${co.mode==='chips'?'Fiches':'Euro'}"><div class="seg"><button class="${co.mode==='chips'?'on':''}" data-act="comode" data-m="chips">Fiches</button><button class="${co.mode==='eur'?'on':''}" data-act="comode" data-m="eur">€</button></div></div>
+<div class="row"><input class="in big-n" id="co-v" inputmode="decimal" data-bind="co.v" value="${esc(co.v)}" placeholder="${co.mode==='chips'?'Fiches':'Euro'}"><div class="seg"><button class="${co.mode==='eur'?'on':''}" data-act="comode" data-m="eur">€</button><button class="${co.mode==='chips'?'on':''}" data-act="comode" data-m="chips">Fiches</button></div></div>
 <div class="sm num">${cents>0?`Verranno messi al sicuro <b class="gold">${eur(cents)}</b>${cents>activeE?' <span class="mut">(più dello stack iniziale: include eventuali vincite)</span>':''}`:'Inserisci quanto ritiri'}</div>
 <button class="btn" data-act="cosave" ${cents>0?'':'disabled'}>Incassa e metti al sicuro${cents>0?' · '+eur(cents):''}</button>`;
   }else if(s.type==='delpl'){
@@ -4559,7 +4559,7 @@ const H={
   bamt(d){if(d.v==='custom')F.bi.custom=true;else{F.bi.custom=false;F.bi.amt=+d.v}render()},
   bst(d){F.bi.status=d.s;render()},
   bsave(){if(SH.type==='rebuy')addBuyIn(SH.pid);else seatMany()},
-  cashout(d){F.co={mode:'chips',v:''};openSheet({type:'cashout',pid:d.pid})},
+  cashout(d){F.co={mode:'eur',v:''};openSheet({type:'cashout',pid:d.pid})},
   comode(d){F.co.mode=d.m;F.co.v='';render()},
   copct(d){const g=S.games[V.gid],p=g.players[SH.pid],stack=Math.max(0,toChips(inv(p)-safeOf(p),g)),ch=Math.round(stack*(+d.p)/100);F.co.v=F.co.mode==='chips'?String(ch):(toEuro(ch,g)/100).toFixed(2).replace('.',',');render()},
   async cosave(){
@@ -10829,7 +10829,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1798014074513';
+const APP_VERSION='1798271148420';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
