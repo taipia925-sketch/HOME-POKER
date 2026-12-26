@@ -3413,6 +3413,108 @@ button.bgws{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
   .bg-wrap{transition:none}
   .bgt-eraser{display:none}
 }
+
+/* ===== Cassa live 2 ===== */
+.lv{padding-bottom:140px}
+.lv.lv-dk{padding-bottom:300px}
+.lv-hd{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.lv-hd .back-p{flex:none}
+.lv-tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.lv-tt b{font-family:var(--serif);font-style:italic;font-weight:800;font-size:26px;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+.lv-tt span{font-size:13px;color:var(--mut);margin-top:2px}
+.lv-sum{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:12px 6px 14px;border-radius:20px;background:linear-gradient(160deg,#5a1224,#2a0d18 60%,#1d1020);box-shadow:inset 0 0 0 1px rgba(255,120,120,.18),inset 0 1px 0 rgba(255,255,255,.08),0 18px 36px -22px rgba(0,0,0,.9)}
+.lv-k{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:14px;min-width:0}
+.lv-k span{font-size:12.5px;font-weight:600;color:rgba(255,235,225,.7);display:flex;align-items:center;gap:3px}
+.lv-k b{font-family:var(--serif);font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+button.lv-k.on{background:rgba(255,92,80,.16);box-shadow:inset 0 0 0 1.5px rgba(255,106,96,.6)}
+.lv-m{grid-column:1/-1;margin:8px 10px 0;height:6px}
+.lv-sec{display:flex;align-items:baseline;justify-content:space-between;margin:18px 2px 10px}
+.lv-sec>span{font-family:var(--serif);font-style:italic;font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.01em}
+.lv-sec small{font-size:13px;color:var(--mut)}
+.lv-sec .link{min-height:32px;font-size:14px}
+/* richieste */
+.lvq{margin-top:12px;padding:12px;border-radius:20px;background:linear-gradient(180deg,rgba(228,182,86,.16),rgba(228,182,86,.05));box-shadow:inset 0 0 0 1.5px rgba(228,182,86,.55),0 16px 34px -20px rgba(228,182,86,.5);display:flex;flex-direction:column;gap:8px;animation:fadeIn .35s var(--ease)}
+.lvq-h{display:flex;align-items:center;gap:8px;font-weight:750;font-size:14px;color:var(--gold-l)}
+.lvq-h i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(228,182,86,.6);animation:lvPing 1.6s infinite}
+.lvq-h b{margin-left:auto;min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:var(--on-acc);font-size:13px}
+@keyframes lvPing{70%{box-shadow:0 0 0 8px rgba(228,182,86,0)}100%{box-shadow:0 0 0 0 rgba(228,182,86,0)}}
+.lvq-r{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:16px;background:rgba(10,6,12,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);animation:lvIn .4s var(--spring) both}
+@keyframes lvIn{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.lvq-r .grow{min-width:0;display:flex;flex-direction:column}
+.lvq-r .grow>b{font-size:15.5px}
+.lvq-r .grow>span{font-size:13px;color:var(--mut)}
+.lvq-r em{font-style:normal;font-weight:650}
+.lvq-no{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--mut);background:rgba(255,255,255,.06);flex:none}
+.lvq-ok{height:44px;padding:0 14px;border-radius:14px;display:flex;align-items:center;gap:6px;font-weight:750;font-size:15px;color:#05210f;background:linear-gradient(180deg,#7CEBA6,#2fb866);box-shadow:0 8px 18px -8px rgba(70,218,128,.7);flex:none}
+.lvq-r.co .lvq-ok{color:var(--on-cta);background:var(--cta);box-shadow:0 8px 18px -8px rgba(255,194,26,.7)}
+/* facce */
+.lvf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px}
+.lvf{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;border-radius:18px;transition:background .2s,box-shadow .2s,transform .2s var(--spring)}
+.lvf:active{transform:scale(.94)}
+.lvf-a{position:relative;display:block}
+.lvf .ava{width:58px;height:58px;font-size:20px;transition:transform .25s var(--spring)}
+.lvf b{font-size:13.5px;font-weight:700;max-width:100%;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lvf>span.num{font-family:var(--serif);font-weight:800;font-size:16px;letter-spacing:-.01em;line-height:1.1}
+.lvf small{font-family:var(--sans);font-size:11px;font-weight:650;color:var(--gold)}
+.lvf-d{position:absolute;right:-8px;top:-4px;min-width:26px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(180deg,#ff6a5e,#d42f28);box-shadow:0 0 0 2.5px #160d1a,0 4px 10px -2px rgba(255,80,70,.6)}
+.lvf-n{position:absolute;left:-6px;bottom:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px;color:var(--green-l);background:#12301f;box-shadow:0 0 0 2px #160d1a,inset 0 0 0 1px rgba(70,218,128,.5)}
+.lvf.on{background:linear-gradient(180deg,rgba(228,182,86,.2),rgba(228,182,86,.06));box-shadow:inset 0 0 0 2px var(--gold),0 10px 24px -12px rgba(228,182,86,.6)}
+.lvf.on .ava{transform:scale(1.06)}
+.lv-dk .lvf:not(.on){opacity:.55}
+.lvf.add .ava{background:transparent!important;box-shadow:inset 0 0 0 2px rgba(228,182,86,.45)!important;color:var(--gold-l)}
+.lvf.add .ava::before,.lvf.add .ava::after{display:none}
+.lvf.add>span{font-size:12px;color:var(--mut);font-family:var(--sans);font-weight:500}
+.fl-rb .ava{animation:lvPop .6s var(--spring)}
+.fl-pay .ava,.fl-co .ava{animation:lvPop .6s var(--spring)}
+@keyframes lvPop{40%{transform:scale(1.18)}}
+/* barra azioni */
+.lv-bar .bar-in{max-width:520px}
+.lvx{width:100%;padding:12px;border-radius:24px;background:linear-gradient(180deg,#2a1c33,#1a1220);box-shadow:inset 0 0 0 1px rgba(228,182,86,.35),0 -10px 40px -10px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:10px;animation:lvUp .3s var(--snap)}
+@keyframes lvUp{from{transform:translateY(24px);opacity:0}}
+.lvx-h{display:flex;align-items:center;gap:10px}
+.lvx-h .grow{min-width:0;display:flex;flex-direction:column}
+.lvx-h b{font-size:16px}
+.lvx-h span{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvx-h em{font-style:normal;color:var(--red-l);font-weight:650}
+.lvx-i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--mut);background:rgba(255,255,255,.06);flex:none}
+.lvx-amt{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;padding:3px;border-radius:14px;background:rgba(0,0,0,.3)}
+.lvx-amt button{min-height:34px;border-radius:11px;font-weight:700;font-size:14px;color:var(--mut)}
+.lvx-amt button.on{background:rgba(70,218,128,.18);color:var(--green-l);box-shadow:inset 0 0 0 1px rgba(70,218,128,.45)}
+.lvx-amt.big button{min-height:48px;font-size:17px}
+.lvx-a{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.lvx-a.three{grid-template-columns:1.15fr 1.15fr 1fr}
+.lvx-rb,.lvx-pay,.lvx-co{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;border-radius:18px;font-weight:750;font-size:14.5px;line-height:1.15;text-align:center;transition:transform .15s var(--ease)}
+.lvx-rb:active,.lvx-pay:active,.lvx-co:active{transform:scale(.95)}
+.lvx-rb b,.lvx-pay b{font-weight:800}
+.lvx-rb{color:#05210f;background:linear-gradient(180deg,#7CEBA6,#2fb866);box-shadow:0 10px 22px -10px rgba(70,218,128,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.lvx-pay{color:#fff;background:linear-gradient(180deg,#ff7a6e,#c9261f);box-shadow:0 10px 22px -10px rgba(255,80,70,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.lvx-co{color:var(--on-cta);background:var(--cta);box-shadow:0 10px 22px -10px rgba(255,194,26,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+/* il posto di chi gioca */
+.lvs{margin-top:12px;padding:14px;border-radius:22px;background:linear-gradient(180deg,#2a1c33,#1a1220);box-shadow:inset 0 0 0 1.5px rgba(228,182,86,.4);display:flex;flex-direction:column;gap:12px}
+.lvs-h{display:flex;align-items:center;gap:12px}
+.lvs-h .grow{display:flex;flex-direction:column}
+.lvs-h b{font-family:var(--serif);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.lvs-h em{font-style:normal;font-weight:650}
+.lvs-w{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(228,182,86,.1);font-size:14px}
+.lvs-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:lvPing 1.6s infinite;flex:none}
+/* cash out con tastierino */
+.lvc-who{display:flex;align-items:center;gap:12px}
+.lvc-disp{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;border-radius:20px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px var(--hair)}
+.lvc-disp b{display:block;font-family:var(--serif);font-weight:800;font-size:42px;line-height:1.05;letter-spacing:-.025em}
+.lvc-disp b.ph{color:rgba(255,255,255,.22)}
+.lvc-disp .seg button{min-height:40px;padding:0 13px}
+.lvc-net{font-weight:700;font-size:14px;margin-top:-6px;padding-left:4px}
+.lvc-q{display:grid;grid-template-columns:1fr 1.4fr;gap:6px}
+.lvc-q button{min-height:44px;border-radius:14px;font-weight:650;font-size:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--hair);color:var(--ivory)}
+.lvc-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lvc-kp button{min-height:54px;border-radius:15px;font-family:var(--serif);font-weight:700;font-size:24px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);display:grid;place-items:center;transition:background .12s}
+.lvc-kp button:active{background:rgba(255,255,255,.16)}
+body:has(.lv) #toast{bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));flex-direction:column}
+.lvtst{padding-right:6px!important}
+.lvtst .undo{white-space:nowrap;padding:9px 14px}
+@media (min-width:600px){.lvf-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+@media (max-height:520px){.lvx{flex-direction:row;flex-wrap:wrap;gap:8px;padding:8px}.lvx-h{flex:1 1 200px}.lvx-amt{display:none}.lvx-a{flex:1 1 100%}.lvx-rb,.lvx-pay,.lvx-co{min-height:46px;flex-direction:row;gap:6px}.lv.lv-dk{padding-bottom:200px}.lv-sum{padding:8px 6px 10px}.lv-k b{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.lvf .ava,.lvq-h i,.lvs-dot,.lvx,.lvq-r{animation:none!important}}
 </style>
 
 <div id="app"></div>
@@ -4390,7 +4492,7 @@ ${d.paidAmount>0&&own&&!dn.can?`<div class="mut xs">Se hai segnato più soldi di
     body=`<p class="mut sm" style="margin:0">Le fiches ritirate vengono accreditate nel saldo assicurato: non sono più a rischio nelle giocate successive.</p>
 <div class="two"><div class="card tight"><div class="xs mut">Stack attivo</div><b class="num">${fch(stack)} fiches</b><div class="xs mut num">≈ ${eur(activeE)}</div></div><div class="card tight" style="border-color:var(--gold)"><div class="xs gold">Già al sicuro</div><b class="num gold">${eur(safe)}</b><div class="xs mut">non più a rischio</div></div></div>
 <div class="field"><span>Quanto ritiri?</span><div class="chips"><button class="chip" data-act="copct" data-p="25">25%</button><button class="chip" data-act="copct" data-p="50">50%</button><button class="chip" data-act="copct" data-p="100">Tutto</button></div></div>
-<div class="row"><input class="in big-n" id="co-v" inputmode="decimal" data-bind="co.v" value="${esc(co.v)}" placeholder="${co.mode==='chips'?'Fiches':'Euro'}"><div class="seg"><button class="${co.mode==='eur'?'on':''}" data-act="comode" data-m="eur">€</button><button class="${co.mode==='chips'?'on':''}" data-act="comode" data-m="chips">Fiches</button></div></div>
+<div class="row"><input class="in big-n" id="co-v" inputmode="decimal" data-bind="co.v" value="${esc(co.v)}" placeholder="${co.mode==='chips'?'Fiches':'Euro'}"><div class="seg"><button class="${co.mode==='chips'?'on':''}" data-act="comode" data-m="chips">Fiches</button><button class="${co.mode==='eur'?'on':''}" data-act="comode" data-m="eur">€</button></div></div>
 <div class="sm num">${cents>0?`Verranno messi al sicuro <b class="gold">${eur(cents)}</b>${cents>activeE?' <span class="mut">(più dello stack iniziale: include eventuali vincite)</span>':''}`:'Inserisci quanto ritiri'}</div>
 <button class="btn" data-act="cosave" ${cents>0?'':'disabled'}>Incassa e metti al sicuro${cents>0?' · '+eur(cents):''}</button>`;
   }else if(s.type==='delpl'){
@@ -4559,7 +4661,7 @@ const H={
   bamt(d){if(d.v==='custom')F.bi.custom=true;else{F.bi.custom=false;F.bi.amt=+d.v}render()},
   bst(d){F.bi.status=d.s;render()},
   bsave(){if(SH.type==='rebuy')addBuyIn(SH.pid);else seatMany()},
-  cashout(d){F.co={mode:'eur',v:''};openSheet({type:'cashout',pid:d.pid})},
+  cashout(d){F.co={mode:'chips',v:''};openSheet({type:'cashout',pid:d.pid})},
   comode(d){F.co.mode=d.m;F.co.v='';render()},
   copct(d){const g=S.games[V.gid],p=g.players[SH.pid],stack=Math.max(0,toChips(inv(p)-safeOf(p),g)),ch=Math.round(stack*(+d.p)/100);F.co.v=F.co.mode==='chips'?String(ch):(toEuro(ch,g)/100).toFixed(2).replace('.',',');render()},
   async cosave(){
@@ -10829,7 +10931,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1798271148420';
+const APP_VERSION='1798273203590';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -13839,6 +13941,181 @@ rulesSheet=function(){const h=_rulesSheetBG();if(!SH||!BG.GAMES[SH.g])return h;
   const nav=`<div class="rl-tabs bgt-tabs" role="tablist">${BG_LIST.map(k=>`<button class="bgpk-${k} ${SH.g===k?'on':''}" role="tab" aria-selected="${SH.g===k}" data-act="rules" data-g="${k}"><span class="bgpk-sw">${bgArt(k)}</span><span>${BGI[k].n}</span></button>`).join('')}</div>`;
   const i=h.indexOf('<div class="rl-tabs">');if(i<0)return h;let j=i,d=0;const re=/<\/?div\b/g;re.lastIndex=i;let m;while((m=re.exec(h))){d+=m[0]==='<div'?1:-1;if(d===0){j=h.indexOf('>',m.index)+1;break}}
   return h.slice(0,i)+nav+h.slice(j)};
+
+
+/* ===== Cassa live 2: il banco non cerca più nessuno =====
+   1) chi gioca chiede re-buy o cash out dal suo telefono: al banco arriva la richiesta con il nome, un tocco e fatto
+   2) il banco vede tutte le facce in una schermata: tocca la faccia, poi l'azione (niente scorrere, niente finestre) */
+const LVK=()=>(F.lv=F.lv||{sel:null,owe:false,flash:null,amt:0,rq:null});
+const lvStack=(g,p)=>Math.max(0,inv(p)-safeOf(p));
+const lvFlash=pid=>{const f=F.lv&&F.lv.flash;return f&&f.pid===pid&&Date.now()-f.at<900?(' fl-'+f.k):''};
+/* richieste dal tavolo */
+function lvSubReq(gid){
+  if(S.creqGid===gid)return;
+  if(S.unsubCreq){try{S.unsubCreq()}catch(e){}S.unsubCreq=null}
+  S.creq=[];S.creqGid=gid;if(!gid||!db)return;
+  S.unsubCreq=db.collection('games/'+gid+'/cassareq').onSnapshot(sn=>{const n=sn.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+    const before=(S.creq||[]).length;S.creq=n;if(n.length>before&&isAdmin(gid))lvVib(30);render()},()=>{});
+}
+const lvMine=g=>S.me&&plist(g).find(p=>p.playerId===S.me.id);
+function lvVib(n){try{navigator.vibrate&&navigator.vibrate(n||12)}catch(e){}}
+function lvHead(g,A,L){
+  const total=grossOf(g),paid=sum(L.map(p=>sum(p.buyIns.filter(b=>b.paymentStatus==='PAID').map(b=>b.amountCents)))),pend=sum(L.map(pendOf)),safe=sum(L.map(safeOf)),lv=LVK();
+  return `<div class="lv-hd">${backBtn('home','Home')}<div class="lv-tt"><b>Cassa live</b><span>${dDay(g.scheduledAt)} ${dMon(g.scheduledAt)} · ${L.length} al tavolo</span></div><span class="badge ${A?'paid':'grey'}">${A?'Banco':'Giocatore'}</span></div>
+<div class="lv-sum">
+<div class="lv-k"><span>Sul tavolo</span><b class="num">${eurS(total-safe)}</b></div>
+<div class="lv-k"><span>Incassati</span><b class="num green">${eurS(paid)}</b></div>
+<button class="lv-k ${lv.owe?'on':''}" ${A&&pend?'data-act="lvowe"':'disabled'}><span>Da pagare${A&&pend?' '+ico(lv.owe?'close':'chev',13):''}</span><b class="num" style="color:${pend>0?'#FF6A60':'var(--mut)'}">${eurS(pend)}</b></button>
+${total>0?`<div class="meter lv-m" role="img" aria-label="Incassato ${eur(paid)}, da pagare ${eur(pend)}"><i class="m-g" style="flex:${paid} 1 0"></i><i class="m-r" style="flex:${pend} 1 0"></i></div>`:''}</div>`;
+}
+/* la coda delle richieste, in cima allo schermo del banco */
+function lvQueue(g){
+  const Q=(S.creq||[]).filter(r=>g.players[r.pid]);if(!Q.length)return '';
+  return `<div class="lvq"><div class="lvq-h"><i></i>Richieste dal tavolo <b>${Q.length}</b></div>${Q.map(r=>{const p=g.players[r.pid];
+    return `<div class="lvq-r ${r.k}">${ava(p.playerName,'s')}<div class="grow"><b>${esc(p.playerName)}</b><span>${r.k==='rb'?`Re-buy <b class="num">${eurS(r.amt)}</b> · ${r.paid?'<em class="green">paga subito</em>':'<em class="red">lo paga dopo</em>'}`:`Cash out <b class="num">${eurS(r.amt)}</b>`}</span></div>
+<button class="lvq-no" data-act="lvqno" data-id="${esc(r.id)}" aria-label="Rifiuta">${ico('close',18)}</button><button class="lvq-ok" data-act="lvqok" data-id="${esc(r.id)}">${ico('check',18)} Fatto</button></div>`}).join('')}</div>`;
+}
+/* le facce: tutte in una schermata */
+function lvFace(g,p,sel){
+  const pe=pendOf(p),s=safeOf(p),n=p.buyIns.length;
+  return `<button class="lvf ${sel?'on':''} ${pe?'owe':''}${lvFlash(p.playerId)}" data-act="lvsel" data-pid="${p.playerId}" aria-pressed="${sel}" aria-label="${esc(p.playerName)}, ${eur(lvStack(g,p))} in gioco${pe?', deve '+eur(pe):''}">
+<span class="lvf-a">${ava(p.playerName)}${pe?`<i class="lvf-d num">${eurS(pe).replace(' €','')}</i>`:''}${n>1?`<i class="lvf-n num">${n}</i>`:''}</span>
+<b>${esc(firstNm(p.playerName))}</b><span class="num">${eurS(lvStack(g,p))}${s?'<small> +'+eurS(s).replace(' €','')+'</small>':''}</span></button>`;
+}
+/* la barra azioni del giocatore scelto: resta aperta, cambi giocatore con un tocco */
+function lvDock(g,p){
+  const pe=pendOf(p),lv=LVK(),amts=[...new Set([g.buyInCents,1000,2000,5000])].sort((a,b)=>a-b),amt=lv.amt||g.buyInCents;
+  return `<div class="lvx" role="region" aria-label="Azioni per ${esc(p.playerName)}">
+<div class="lvx-h">${ava(p.playerName,'s')}<div class="grow"><b>${esc(p.playerName)}</b><span class="num">${eur(lvStack(g,p))} in gioco · ha messo ${eurS(inv(p))}${pe?` · <em>deve ${eurS(pe)}</em>`:''}</span></div><button class="lvx-i" data-act="lvp" data-pid="${p.playerId}" aria-label="Movimenti">${ico('list',18)}</button><button class="lvx-i" data-act="lvsel" data-pid="${p.playerId}" aria-label="Chiudi">${ico('close',18)}</button></div>
+<div class="lvx-amt">${amts.map(a=>`<button class="${amt===a?'on':''}" data-act="lvamt" data-v="${a}">${eurS(a)}</button>`).join('')}</div>
+<div class="lvx-a ${pe?'three':''}"><button class="lvx-rb" data-act="lvrb" data-pid="${p.playerId}">${ico('plus',20)}<span>Re-buy <b class="num">${eurS(amt)}</b></span></button>
+${pe?`<button class="lvx-pay" data-act="lvpay" data-pid="${p.playerId}">${ico('check',20)}<span>Ha pagato <b class="num">${eurS(pe)}</b></span></button>`:''}
+<button class="lvx-co" data-act="lvco" data-pid="${p.playerId}">${ico('coins',20)}<span>Cash out</span></button></div></div>`;
+}
+/* chi gioca: il suo posto con i due pulsanti per chiedere */
+function lvSeat(g,me){
+  const mine=(S.creq||[]).filter(r=>r.pid===me.playerId),pe=pendOf(me);
+  return `<div class="lvs"><div class="lvs-h">${ava(me.playerName)}<div class="grow"><span class="mut sm">Il tuo posto</span><b class="num">${eur(lvStack(g,me))}</b><span class="mut xs num">ha messo ${eurS(inv(me))}${safeOf(me)?' · ritirati '+eurS(safeOf(me)):''}${pe?` · <em class="red">devi ${eurS(pe)}</em>`:''}</span></div></div>
+${mine.length?mine.map(r=>`<div class="lvs-w"><span class="lvs-dot"></span><span class="grow">${r.k==='rb'?'Re-buy '+eurS(r.amt):'Cash out '+eurS(r.amt)}: <b>in attesa del banco</b></span><button class="link" data-act="lvqno" data-id="${esc(r.id)}">Annulla</button></div>`).join('')
+  :`<div class="two"><button class="lvx-rb" data-act="lvask" data-k="rb">${ico('plus',20)}<span>Chiedi re-buy</span></button><button class="lvx-co" data-act="lvask" data-k="co">${ico('coins',20)}<span>Chiedi cash out</span></button></div>`}</div>`;
+}
+vLive=function(){
+  const gid=V.gid,g=S.games[gid];if(!g)return notFound();
+  if(g.status==='closed')return `<div class="wrap">${topbar()}<h1 style="margin-top:20px">Partita già conclusa</h1><p class="mut">Questa serata è chiusa: trovi tutti i dati nel resoconto.</p><button class="btn" data-act="detail" data-gid="${gid}">Vai al resoconto</button></div>`;
+  lvSubReq(gid);
+  const A=isAdmin(gid),L=plist(g),lv=LVK(),pin=adminPinOf(gid),R=resSorted(),so=!!F.open['serata:'+gid],me=lvMine(g);
+  if(lv.sel&&!g.players[lv.sel])lv.sel=null;
+  const shown=lv.owe?L.filter(p=>pendOf(p)>0):L,selP=A&&lv.sel&&g.players[lv.sel];
+  return `<div class="wrap lv ${selP?'lv-dk':''}">${lvHead(g,A,L)}
+${A?lvQueue(g):''}
+${!A&&me?lvSeat(g,me):''}
+<div class="lv-sec"><span>${lv.owe?'Chi deve pagare':'Al tavolo'}</span>${A?`<small>${lv.owe?'<button class="link" data-act="lvowe">Mostra tutti</button>':'Tocca una faccia'}</small>`:''}</div>
+${L.length?`<div class="lvf-grid">${shown.map(p=>lvFace(g,p,lv.sel===p.playerId)).join('')}${A&&!lv.owe?`<button class="lvf add" data-act="addpl"><span class="lvf-a"><span class="ava">${ico('plus',22)}</span></span><b>Aggiungi</b><span>giocatore</span></button>`:''}</div>`:'<div class="card mut sm">Nessun giocatore al tavolo.</div>'}
+${A?'':pinBox(gid,'Sei il banco? Inserisci il PIN Admin per registrare re-buy, cash out e chiudere la partita.')}
+<div class="card" style="margin-top:14px"><button class="row sp" style="width:100%;min-height:40px" data-act="serataopen" data-gid="${gid}"><span><b>Serata e inviti</b><span class="mut sm" style="display:block">${seatsText(g,R.length)}</span></span><span class="gold">${ico(so?'chevu':'chev',20)}</span></button>
+${so?`<div class="stack" style="gap:12px;margin-top:12px">
+<div class="ir"><span class="ic">${ico('cal',20)}</span><div>${dLong(g.scheduledAt)} · ore ${tHM(g.scheduledAt)}</div></div>
+<div class="ir"><span class="ic">${ico('pin',20)}</span><div>${esc(g.location||g.hostName)}</div></div>
+<a class="btn wa" href="${waHref(inviteText(gid))}" target="_blank" rel="noopener">Invita su WhatsApp</a>
+<div class="stack" style="gap:0">${resList(g,A)}</div>
+${A?`<button class="link" style="align-self:center;color:#FF6A60" data-act="delgame">${armed.delgame?'Elimina partita · tocca ancora per confermare':'Elimina partita'}</button>`:''}</div>`:''}</div>
+${A?`<div style="margin-top:10px">${pinBar(pin)}</div>`:''}
+${histBlock(g,'live')}</div>
+<div class="bar lv-bar"><div class="bar-in">${selP?lvDock(g,selP):A?`<button class="btn" data-act="startclose" ${closable(g)&&canWrite?'':'disabled'}>Chiudi e conta le fiches</button>`:'<div class="mut sm" style="text-align:center;padding:6px 0">La cassa si aggiorna da sola mentre giocate.</div>'}</div></div>`;
+};
+/* --- azioni --- */
+function lvToast(msg,btns){
+  document.querySelectorAll('#toast .t.u').forEach(x=>x.remove());
+  const el=document.createElement('div');el.className='t ok u lvtst';
+  el.innerHTML=ico('check',16)+'<span></span>'+btns.map((b,i)=>`<button type="button" class="undo ${b.c||''}" data-i="${i}">${b.t}</button>`).join('');
+  el.querySelector('span').textContent=msg;let used=false;
+  el.querySelectorAll('button').forEach(x=>x.onclick=e=>{e.stopPropagation();if(used)return;used=true;el.remove();btns[+x.dataset.i].f()});
+  $('#toast').appendChild(el);setTimeout(()=>el.remove(),5000);
+}
+async function lvSave(fn,msg){SAVE_QUIET=true;let ok;try{ok=await saveGame(V.gid,fn,msg)}finally{SAVE_QUIET=false}const h=ok&&(S.games[V.gid].hist||[]).slice(-1)[0];return ok?(h||{}):null}
+async function lvRebuy(pid,amt,paid){
+  const gid=V.gid,g=S.games[gid],p=g&&g.players[pid];if(!p)return null;amt=amt||g.buyInCents;
+  const bi={buyInId:nid('b'),amountCents:amt,paymentStatus:paid?'PAID':'PENDING',timestamp:new Date().toISOString()};
+  F.lv.flash={pid,k:'rb',at:Date.now()};lvVib();
+  const h=await lvSave(gg=>{if(!gg.players[pid])return false;gg.players[pid].buyIns.push(bi)},`Re-buy ${eur(amt)} · ${p.playerName}`);
+  if(h)lvToast(`Re-buy ${eurS(amt)} · ${firstNm(p.playerName)}${paid?' · pagato':''}`,[{t:'Annulla',f:()=>h.id&&undoEntry(gid,h.id)}]);
+  return h;
+}
+async function lvPay(pid){
+  const gid=V.gid,g=S.games[gid],p=g&&g.players[pid];if(!p)return;const pe=pendOf(p);if(!pe)return;
+  F.lv.flash={pid,k:'pay',at:Date.now()};lvVib();
+  const h=await lvSave(gg=>{const q=gg.players[pid];if(!q)return false;q.buyIns.forEach(b=>{if(b.paymentStatus==='PENDING')b.paymentStatus='PAID'})},`${p.playerName} ha pagato ${eur(pe)}`);
+  if(h)lvToast(`${firstNm(p.playerName)} ha pagato ${eurS(pe)}`,[{t:'Annulla',f:()=>h.id&&undoEntry(gid,h.id)}]);
+}
+async function lvCashOut(pid,cents){
+  const gid=V.gid,g=S.games[gid],p=g&&g.players[pid];if(!p||!(cents>0))return null;
+  F.lv.flash={pid,k:'co',at:Date.now()};lvVib();
+  const h=await lvSave(gg=>{const q=gg.players[pid];if(!q)return false;q.cashOuts=(q.cashOuts||[]).concat([{id:nid('c'),amountCents:cents,createdAt:new Date().toISOString()}])},`Cash out ${eur(cents)} · ${p.playerName}`);
+  if(h)lvToast(`Cash out ${eurS(cents)} · ${firstNm(p.playerName)}`,[{t:'Annulla',f:()=>h.id&&undoEntry(gid,h.id)}]);
+  return h;
+}
+const lvReqDoc=id=>db.collection('games/'+V.gid+'/cassareq').doc(id);
+const lvCo=()=>{const g=S.games[V.gid],co=F.co;return co.mode==='chips'?toEuro(parseCh(co.v)||0,g):(parseEur(co.v)||0)};
+Object.assign(H,{
+  lvowe(){const lv=LVK();lv.owe=!lv.owe;render()},
+  lvsel(d){const lv=LVK();lv.sel=lv.sel===d.pid?null:d.pid;lv.amt=0;lvVib(6);render()},
+  lvamt(d){LVK().amt=+d.v;render()},
+  lvrb(d){lvRebuy(d.pid,LVK().amt)},
+  lvpay(d){lvPay(d.pid)},
+  lvco(d){F.co={mode:'eur',v:''};openSheet({type:'cashout',pid:d.pid})},
+  lvp(d){openSheet({type:'lvp',pid:d.pid})},
+  lvkey(d){const co=F.co;let v=co.v||'';if(d.k==='del')v=v.slice(0,-1);else if(d.k===','){if(co.mode==='eur'&&!v.includes(','))v=(v||'0')+','}else{if(v.includes(',')&&v.split(',')[1].length>=2)return;if(v.replace(',','').length>=7)return;v=(v==='0'?'':v)+d.k}co.v=v;render()},
+  lvq(d){const g=S.games[V.gid],p=g.players[SH.pid],st=lvStack(g,p),c=d.q==='all'?st:Math.round(st/200)*100;F.co.v=F.co.mode==='chips'?String(toChips(c,g)):(c/100).toFixed(c%100?2:0).replace('.',',');render()},
+  lvrbo(d){freshBi(S.games[V.gid]);SH={type:'rebuy',pid:d.pid,anim:false};render()},
+  async cosave(){const pid=SH&&SH.pid,cents=lvCo();if(!pid||!(cents>0))return;
+    if(SH.req){const g=S.games[V.gid],id=nid('q');try{await lvReqDoc(id).set({pid,k:'co',amt:cents,at:new Date().toISOString(),by:S.me?S.me.name:''})}catch(e){toast(errMsg(e),'err');return}SH=null;render();toast('Richiesta inviata al banco','ok');return}
+    SH=null;render();await lvCashOut(pid,cents)},
+  /* chi gioca chiede */
+  lvask(d){const g=S.games[V.gid],me=lvMine(g);if(!me)return;if(d.k==='co'){F.co={mode:'eur',v:''};openSheet({type:'cashout',pid:me.playerId,req:true})}else{F.lv.rq={amt:g.buyInCents,paid:true};openSheet({type:'lvask'})}},
+  lvrqamt(d){F.lv.rq.amt=+d.v;render()},
+  lvrqpaid(d){F.lv.rq.paid=d.v==='1';render()},
+  async lvrqsend(){const g=S.games[V.gid],me=lvMine(g),rq=F.lv.rq;if(!me||!rq)return;const id=nid('q');
+    try{await lvReqDoc(id).set({pid:me.playerId,k:'rb',amt:rq.amt,paid:rq.paid,at:new Date().toISOString(),by:me.playerName})}catch(e){toast(errMsg(e),'err');return}
+    SH=null;render();toast('Richiesta inviata al banco','ok')},
+  /* il banco risponde */
+  async lvqok(d){const r=(S.creq||[]).find(x=>x.id===d.id);if(!r)return;S.creq=S.creq.filter(x=>x!==r);render();
+    try{await lvReqDoc(r.id).delete()}catch(e){}
+    if(r.k==='rb')await lvRebuy(r.pid,r.amt,r.paid);else await lvCashOut(r.pid,r.amt)},
+  async lvqno(d){S.creq=(S.creq||[]).filter(x=>x.id!==d.id);render();try{await lvReqDoc(d.id).delete()}catch(e){toast(errMsg(e),'err')}}
+});
+const _sheetLV=sheetHtml;
+sheetHtml=function(){
+  const s=SH,g=V.gid&&S.games[V.gid];if(!s||!g)return _sheetLV();
+  const wrap=(title,body,cls)=>`<div class="back" data-act="closesheet"><div class="sheet ${cls||''} ${s.anim?'anim':''}" role="dialog" aria-label="${esc(title)}"><div class="grab"></div><div class="sheet-body"><div class="row sp"><h2 style="font-size:22px">${esc(title)}</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>${body}</div></div></div>`;
+  if(s.type==='cashout'&&g.players[s.pid]){
+    const p=g.players[s.pid],co=F.co,st=lvStack(g,p),cents=lvCo(),net=cents+safeOf(p)-inv(p);
+    const shown=co.v?co.v+(co.mode==='eur'?' €':''):(co.mode==='eur'?'0 €':'0');
+    return wrap(s.req?'Chiedi cash out':'Cash out · '+p.playerName,`<div class="lvc-who">${ava(p.playerName)}<div class="grow"><div class="mut sm">${s.req?'Hai':'Ha'} messo <b class="num" style="color:var(--ivory)">${eur(inv(p))}</b>${safeOf(p)?` · già ritirati <b class="num gold">${eur(safeOf(p))}</b>`:''}</div>${pendOf(p)?`<div class="sm" style="color:var(--red-l)">${s.req?'Devi':'Deve'} ancora pagare ${eur(pendOf(p))}</div>`:''}</div></div>
+<div class="lvc-disp"><div><div class="mut xs">${s.req?'Quanto ritiri?':'Quanto ritira?'}</div><b class="num ${co.v?'':'ph'}">${shown}</b>${co.mode==='chips'&&cents?`<div class="mut sm num">= ${eur(cents)}</div>`:''}</div>
+<div class="seg sm"><button class="${co.mode==='eur'?'on':''}" data-act="comode" data-m="eur">€</button><button class="${co.mode==='chips'?'on':''}" data-act="comode" data-m="chips">Fiches</button></div></div>
+${cents?`<div class="lvc-net num ${net>=0?'green':'red'}">${net>=0?'In vincita di '+eur(net):'In perdita di '+eur(-net)} sulla serata</div>`:''}
+<div class="lvc-q"><button data-act="lvq" data-q="half">Metà · ${eurS(Math.round(st/200)*100)}</button><button data-act="lvq" data-q="all">Tutto lo stack · ${eurS(st)}</button></div>
+<div class="lvc-kp">${['1','2','3','4','5','6','7','8','9',co.mode==='eur'?',':'','0','del'].map(k=>k?`<button data-act="lvkey" data-k="${k}" ${k==='del'?'aria-label="Cancella"':''}>${k==='del'?ico('back',22):k}</button>`:'<span></span>').join('')}</div>
+<button class="btn" data-act="cosave" ${cents>0?'':'disabled'}>${cents>0?(s.req?'Chiedi '+eur(cents)+' al banco':'Incassa '+eur(cents)):'Scrivi quanto '+(s.req?'ritiri':'ritira')}</button>`,'lvc');
+  }
+  if(s.type==='lvask'&&F.lv&&F.lv.rq){
+    const rq=F.lv.rq,amts=[...new Set([g.buyInCents,1000,2000,5000])].sort((a,b)=>a-b);
+    return wrap('Chiedi re-buy',`<div class="lvx-amt big">${amts.map(a=>`<button class="${rq.amt===a?'on':''}" data-act="lvrqamt" data-v="${a}">${eurS(a)}</button>`).join('')}</div>
+<div class="pay2"><button class="big ${rq.paid?'sel-g':''}" data-act="lvrqpaid" data-v="1">Pago subito</button><button class="big ${rq.paid?'':'sel-r'}" data-act="lvrqpaid" data-v="0">Lo pago dopo</button></div>
+<button class="btn" data-act="lvrqsend">Chiedi re-buy · ${eur(rq.amt)}</button><div class="mut xs" style="text-align:center;margin-top:-6px">Il banco ti dà le fiches e conferma con un tocco.</div>`);
+  }
+  if(s.type==='lvp'&&g.players[s.pid]){
+    const p=g.players[s.pid],A=isAdmin(V.gid);
+    return wrap(p.playerName,`<div class="lvc-who">${ava(p.playerName)}<div class="grow"><b class="num" style="font-size:20px">${eur(lvStack(g,p))}</b> <span class="mut sm">in gioco</span><div class="mut sm num">Ha messo ${eur(inv(p))}${safeOf(p)?' · ritirati '+eur(safeOf(p)):''}</div></div></div>
+${A?`<button class="btn-s" data-act="lvrbo" data-pid="${p.playerId}">${ico('plus',16)} Re-buy di un altro importo</button>`:''}
+<div class="lbl in" style="margin-top:4px">Movimenti</div>
+<div class="lpx" style="margin:0">${p.buyIns.map((b,k)=>`<div class="mv"><i class="dt" style="background:${b.paymentStatus==='PAID'?'var(--green)':'var(--red)'}"></i><span class="num">${k?'Re-buy':'Buy-in'} · ${tHM(b.timestamp)}</span>
+${A?`<button class="bdg-btn" data-act="flip" data-pid="${p.playerId}" data-bid="${b.buyInId}">${stBadge(b.paymentStatus)}</button>`:stBadge(b.paymentStatus)}
+<b class="num grow" style="text-align:right">${eur(b.amountCents)}</b>${A?`<button class="x" data-act="delbi" data-pid="${p.playerId}" data-bid="${b.buyInId}" aria-label="Elimina movimento">${armed['bi'+b.buyInId]?'<span class="red xs">Sicuro?</span>':ico('close',16)}</button>`:''}</div>`).join('')}
+${(p.cashOuts||[]).map((c,k)=>{const ck=c.id||('i'+k);return `<div class="mv"><i class="dt" style="background:var(--gold)"></i><span class="gold">Cash out · ${tHM(c.createdAt||g.scheduledAt)}</span><b class="num grow gold" style="text-align:right">${eur(c.amountCents)}</b>${A?`<button class="x" data-act="delco" data-pid="${p.playerId}" data-cid="${esc(ck)}" aria-label="Elimina cash out">${armed['co'+p.playerId+ck]?'<span class="red xs">Sicuro?</span>':ico('close',16)}</button>`:''}</div>`}).join('')}</div>`);
+  }
+  return _sheetLV();
+};
 
 </script>
 
