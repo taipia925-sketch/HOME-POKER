@@ -10935,7 +10935,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1798361478162';
+const APP_VERSION='1798364233200';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -14176,6 +14176,7 @@ debtPerm=function(gid,d,down){
   if(r.can)return r;
   const side=down?guestSide(d.fromPlayerId,d.fromPlayerName):guestSide(d.toPlayerId,d.toPlayerName);
   if(side&&iAmHostOf(gid))return {can:true,needPin:true,who:'chi ha aperto il tavolo'};
+  if(!down&&guestSide(d.fromPlayerId,d.fromPlayerName)&&iAmHostOf(gid))return {can:true,needPin:true,who:'chi ha aperto il tavolo'};
   if(side){const g=S.games[gid];return {can:false,needPin:true,who:(g&&g.hostId?nmP(g.hostId):'chi ha aperto il tavolo')}}
   return r;
 };
@@ -14188,13 +14189,23 @@ debtRow=function(gid,d){
   }
   if(mv&&d.remainingAmount>0&&!d.paidAmount){const mvA=sum(d.transactions.filter(t=>t.status==='MOVED').map(t=>t.amount));h=h.replace(`<b class="num amt">${eur(d.totalAmount)}</b>`,`<b class="num amt">${eur(d.remainingAmount)}</b><div class="mut xs">${eur(mvA)} girati</div>`)}
   const gTo=guestSide(d.toPlayerId,d.toPlayerName),gFrom=guestSide(d.fromPlayerId,d.fromPlayerName);
+  if(iAmHostOf(gid)&&d.remainingAmount>0&&gTo&&d.toPlayerId&&S.games[gid].status==='closed'&&!isNetted(d))h=h.replace(/<\/div>$/,`<button class="btn ghost sm" style="margin-top:8px" data-act="dpmove" data-k="${esc(pKey(d.fromPlayerId,d.fromPlayerName))}" data-o="${esc(d.toPlayerId)}">⤳ Gira il credito di ${esc(firstNm(pName(d.toPlayerId,d.toPlayerName)))}</button></div>`);
   if(iAmHostOf(gid)&&d.remainingAmount>0&&(gTo||gFrom))h=h.replace(/<\/div>$/,`<div class="mut xs" style="margin-top:8px">${esc(gTo?pName(d.toPlayerId,d.toPlayerName):pName(d.fromPlayerId,d.fromPlayerName))} non ha il profilo: questo saldo lo segni tu, che hai aperto il tavolo.</div></div>`);
   return h;
 };
 
+function mvCredits(k,o){
+  if(!o)return personCredits(k);
+  const items=[];let name='';
+  Object.entries(S.games).forEach(([gid,g])=>{if(g.status!=='closed'||g.hostId!==(S.me&&S.me.id))return;(g.debts||[]).forEach(d=>{
+    if(!(d.remainingAmount>0)||isNetted(d)||d.toPlayerId!==o||pKey(d.fromPlayerId,d.fromPlayerName)!==k)return;
+    name=pName(d.fromPlayerId,d.fromPlayerName);items.push({gid,g,d})})});
+  if(!items.length)return null;items.sort((a,b)=>String(a.g.scheduledAt).localeCompare(String(b.g.scheduledAt)));
+  return {k,name,tot:sum(items.map(it=>it.d.remainingAmount)),items};
+}
 /* ---------- gira un credito: chi deve ricevere soldi ne passa una parte (o tutto) a un altro ---------- */
-async function moveCredit(k,toId,amt){
-  const x=personCredits(k);if(!x||!(amt>0)||amt>x.tot||!S.players[toId]||F.mvBusy)return;
+async function moveCredit(k,toId,amt,o){
+  const x=mvCredits(k,o);if(!x||!(amt>0)||amt>x.tot||!S.players[toId]||F.mvBusy)return;
   F.mvBusy=true;render();
   const stop=m=>{F.mvBusy=false;render();if(m)toast(m,'err')};
   if(!(await authMine()))return stop();
@@ -14213,11 +14224,11 @@ async function moveCredit(k,toId,amt){
           else{d.transactions.splice(i,1,{subId:nid('s'),amount:need,status:'MOVED',movedBy:tid,lastUpdated:now},{subId:nid('s'),amount:t.amount-need,status:'PENDING',lastUpdated:now});took+=need;i++}}
         recompute(d);return took>0?undefined:false;
       },()=>`Credito girato a ${toNm}: ${eur(took)}`);
-      if(ok&&took>0){left-=took;repl.push({gid:it.gid,debtId:it.d.debtId,amt:took,from:fromNm,to:S.me.name,at:it.g.scheduledAt})}
+      if(ok&&took>0){left-=took;repl.push({gid:it.gid,debtId:it.d.debtId,amt:took,from:fromNm,to:o?nmP(o):S.me.name,at:it.g.scheduledAt})}
     }
   }finally{SAVE_QUIET=false}
   const moved=amt-left;if(!(moved>0))return stop('Non è andata: riprova');
-  const doc={kind:'netting',sub:'move',status:'closed',scheduledAt:now,closedAt:now,createdAt:now,hostName:S.me.name,hostId:S.me.id,mvFrom:fromId,mvFromName:fromNm,mvBy:S.me.id,mvTo:toId,players:{},hist:[],replaced:repl,
+  const doc={kind:'netting',sub:'move',status:'closed',scheduledAt:now,closedAt:now,createdAt:now,hostName:S.me.name,hostId:S.me.id,mvFrom:fromId,mvFromName:fromNm,mvBy:S.me.id,mvOwner:o||S.me.id,mvTo:toId,players:{},hist:[],replaced:repl,
     debts:[{debtId:'debt_m1_'+Math.random().toString(36).slice(2,6),fromPlayerName:fromNm,toPlayerName:toNm,fromPlayerId:fromId,toPlayerId:toId,totalAmount:moved,paidAmount:0,remainingAmount:moved,transactions:[{subId:nid('s'),amount:moved,status:'PENDING',lastUpdated:now}]}]};
   try{await db.doc('games/'+tid).set(doc);S.games[tid]=doc}catch(e){return stop(errMsg(e))}
   F.mvBusy=false;SH=null;go('detail',tid);toast(`Fatto: ${firstNm(fromNm)} ora deve ${eur(moved)} a ${firstNm(toNm)}`,'ok');
@@ -14246,33 +14257,33 @@ vNettingDetail=function(){
 <h1>Credito girato</h1><div class="mut sm" style="margin-top:4px">${dDay(g.scheduledAt)} ${dMon(g.scheduledAt)} · ${tHM(g.scheduledAt)}</div>
 <div class="hero stack" style="margin-top:14px;gap:12px;padding:20px;text-align:center">
 <div class="bignum gold" style="font-size:38px">${eur(tot)}</div>
-<div class="sm">${esc(nmP(g.mvBy))} ha girato a <b>${esc(toNm)}</b> questa parte del suo credito verso <b>${esc(g.mvFromName)}</b>.</div>
-<div class="mut xs">Ora ${esc(firstNm(g.mvFromName))} li deve a ${esc(firstNm(toNm))}, non più a ${esc(firstNm(nmP(g.mvBy)))}. Il totale che deve non cambia.</div></div>
+<div class="sm">${g.mvOwner&&g.mvOwner!==g.mvBy?`${esc(nmP(g.mvBy))}, per conto di ${esc(nmP(g.mvOwner))},`:esc(nmP(g.mvBy))} ha girato a <b>${esc(toNm)}</b> questa parte del suo credito verso <b>${esc(g.mvFromName)}</b>.</div>
+<div class="mut xs">Ora ${esc(firstNm(g.mvFromName))} li deve a ${esc(firstNm(toNm))}, non più a ${esc(firstNm(nmP(g.mvOwner||g.mvBy)))}. Il totale che deve non cambia.</div></div>
 ${D.length?`<div class="sec">Da pagare <small>${payCount(D)}</small></div><div class="card stack" style="gap:0;padding:8px 16px 10px">${D.map(x=>debtRow(gid,x)).join('')}</div>`:''}
 <details class="card" style="margin-top:12px"><summary class="mut sm" style="cursor:pointer">Da quali serate (${(g.replaced||[]).length})</summary><div class="stack" style="gap:6px;margin-top:10px">${(g.replaced||[]).map(r=>`<div class="row sp sm"><span>${esc(r.from)} → ${esc(r.to)} <span class="mut xs">· ${dDay(r.at)} ${dMon(r.at)}</span></span><b class="num">${eur(r.amt)}</b></div>`).join('')}</div></details>
 ${can?`<div style="text-align:center;margin-top:14px"><button class="link" data-act="mvundo" data-gid="${gid}">${armed.mvundo?'Annulla · tocca ancora per confermare':'Annulla il credito girato'}</button></div>`:''}</div>`;
 };
-H.dpmove=function(d){F.mv={to:null,v:'',all:true,q:''};F.pinp='';openSheet({type:'dpmove',k:d.k})};
+H.dpmove=function(d){F.mv={to:null,v:'',all:true,q:''};F.pinp='';openSheet({type:'dpmove',k:d.k,o:d.o||null})};
 H.mvto=d=>{F.mv.to=d.id;render()};
 H.mvall=d=>{F.mv.all=d.v==='1';render()};
-H.mvok=()=>{const x=SH&&personCredits(SH.k);if(!x)return;moveCredit(SH.k,F.mv.to,F.mv.all?x.tot:parseEur(F.mv.v))};
+H.mvok=()=>{const x=SH&&mvCredits(SH.k,SH.o);if(!x)return;moveCredit(SH.k,F.mv.to,F.mv.all?x.tot:parseEur(F.mv.v),SH.o)};
 const _sheetMv=sheetHtml;
 sheetHtml=function(){
   if(!(SH&&SH.type==='dpmove'))return _sheetMv();
-  const x=personCredits(SH.k);if(!x){SH=null;return ''}
+  const x=mvCredits(SH.k,SH.o),own=SH.o?nmP(SH.o):'';if(!x){SH=null;return ''}
   const m=F.mv,fromId=x.items[0].d.fromPlayerId,q=String(m.q||'').trim().toLowerCase();
-  const P=rubrica().filter(p=>p.id!==(S.me&&S.me.id)&&p.id!==fromId&&(!q||p.name.toLowerCase().includes(q)));
+  const P=rubrica().filter(p=>p.id!==(SH.o||(S.me&&S.me.id))&&p.id!==fromId&&(!q||p.name.toLowerCase().includes(q)));
   const a=m.all?x.tot:parseEur(m.v),okA=a>0&&a<=x.tot,perm={can:true,needPin:true},pr=pinReady(perm),toNm=m.to&&S.players[m.to]?S.players[m.to].name:'';
   return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Gira il credito"><div class="grab"></div><div class="sheet-body">
 <div class="row sp"><h2 style="font-size:22px">Gira il credito</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
-<p class="mut sm" style="margin:0">${esc(x.name)} ti deve <b class="green">${eur(x.tot)}</b>. Puoi passarne una parte, o tutto, a un'altra persona: ${esc(firstNm(x.name))} li darà a lei invece che a te.</p>
+<p class="mut sm" style="margin:0">${own?`${esc(x.name)} deve <b class="green">${eur(x.tot)}</b> a ${esc(own)}, che non ha il profilo: lo gestisci tu perché hai aperto il tavolo. Puoi girarne una parte, o tutto, a un'altra persona.`:`${esc(x.name)} ti deve <b class="green">${eur(x.tot)}</b>. Puoi passarne una parte, o tutto, a un'altra persona: ${esc(firstNm(x.name))} li darà a lei invece che a te.`}</p>
 <div class="lbl in">Quanto giri</div>
 <div class="seg" style="display:flex"><button class="${m.all?'on':''}" style="flex:1" data-act="mvall" data-v="1">Tutto · ${eur(x.tot)}</button><button class="${m.all?'':'on'}" style="flex:1" data-act="mvall" data-v="0">Una parte</button></div>
 ${m.all?'':`<input class="in big-n" id="mv-v" inputmode="decimal" data-bind="mv.v" value="${esc(m.v)}" placeholder="Es. 30,00">${a>x.tot?`<span class="xs red">Al massimo ${eur(x.tot)}</span>`:''}`}
 <div class="lbl in">A chi</div>
 ${rubrica().length>8?`<input class="in" id="mv-q" data-bind="mv.q" value="${esc(m.q||'')}" placeholder="🔍 Cerca" autocomplete="off">`:''}
 <div class="pgrid">${P.map(p=>`<button class="pick ${m.to===p.id?'on':''}" data-act="mvto" data-id="${p.id}">${ava(p.name,'xs')}<span class="pnm">${esc(p.name)}${p.reg?'':'<i class="gst">ospite</i>'}</span><span class="tick">${ico('check',14)}</span></button>`).join('')||'<div class="mut sm">Nessuno.</div>'}</div>
-${okA&&toNm?`<div class="box g sm"><b>Dopo:</b> ${esc(firstNm(x.name))} deve ${eur(x.tot-a)} a te e ${eur(a)} a ${esc(toNm)}.</div>`:''}
+${okA&&toNm?`<div class="box g sm"><b>Dopo:</b> ${esc(firstNm(x.name))} deve ${eur(x.tot-a)} a ${own?esc(own):'te'} e ${eur(a)} a ${esc(toNm)}.</div>`:''}
 ${pinField(perm)}
 <button class="btn" data-act="mvok" ${okA&&toNm&&pr&&!F.mvBusy?'':'disabled'}>${F.mvBusy?'Un attimo…':okA&&toNm?`Gira ${eur(a)} a ${esc(firstNm(toNm))}`:'Scegli importo e persona'}</button>
 </div></div></div>`;
