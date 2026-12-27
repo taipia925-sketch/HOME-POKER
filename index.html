@@ -5337,7 +5337,7 @@ function vNetting(){
   const {iO,tO}=pairView(p),stale=r&&r.sig!==p.sig,inq=r&&r.to===me&&!stale,out=r&&r.from===me&&!stale;
   const b=bioMine(),useBio=b&&!F.usePin,pinOk=(useBio||PIN_RE.test(F.pinp))&&!F.netBusy;
   const hasAcct=!!(S.players[o]&&S.players[o].acct);
-  const lines=xs=>xs.map(x=>`<div class="row sp sm"><span class="mut">${dDay(x.g.scheduledAt)} ${dMon(x.g.scheduledAt)}${x.g.kind==='netting'?' · da compensazione':''}</span><b class="num">${eur(x.d.remainingAmount)}</b></div>`).join('');
+  const lines=xs=>xs.map(x=>`<div class="row sp sm"><span class="mut">${dDay(x.g.scheduledAt)} ${dMon(x.g.scheduledAt)}${x.g.kind==='netting'?(x.g.sub==='move'?' · credito girato':' · da compensazione'):''}</span><b class="num">${eur(x.d.remainingAmount)}</b></div>`).join('');
   const mine=p.old.filter(x=>x.d.fromPlayerId===me),theirs=p.old.filter(x=>x.d.fromPlayerId===o);
   const res=iO===tO?`<div class="bignum" style="font-size:30px">Pari</div><div class="mut sm">Nessuno deve più niente all'altro.</div>`
     :iO>tO?`<div class="bignum red" style="font-size:40px">${eur(iO-tO)}</div><div class="mut sm">resti a dare a ${esc(on)}</div>`
@@ -8600,7 +8600,7 @@ function debtPeople(f){
   return `<div class="dp-sum ${get?'get':'give'}"><span>${get?'Da riscuotere in tutto':'Da dare in tutto'}</span><b class="num">${eur(tot)}</b><span class="mut xs">${L.length} person${L.length===1?'a':'e'}</span></div>
 <div class="stack" style="gap:10px">${L.map(x=>{const open=!!F.open['dp:'+f+x.k];return `<div class="dp ${open?'open':''}">
 <button class="dp-h" data-act="dpopen" data-k="${esc(f+x.k)}" aria-expanded="${open}">${ava(x.name)}<span class="grow"><b>${esc(x.name)}</b><span class="mut xs">${x.items.length} serat${x.items.length===1?'a':'e'}</span>${oldBadge(x.items.map(it=>it.g.scheduledAt).sort()[0])}</span><b class="num dp-amt ${get?'green':'red'}">${eur(x.tot)}</b><span class="mut chv">${ico('chev',16)}</span></button>
-${open?`<div class="dp-x">${get?`<button class="btn green" style="margin:2px 0 6px" data-act="dppay" data-k="${esc(x.k)}">${ico('check',18)} Segna un incasso da ${esc(x.name)}</button>`:`<button class="btn green" style="margin:2px 0 6px" data-act="dpgive" data-k="${esc(x.k)}">${ico('check',18)} Paga ${esc(x.name)} · Ho pagato</button>`}${x.items.sort((a,b)=>String(b.g.scheduledAt).localeCompare(String(a.g.scheduledAt))).map(it=>`<button class="li" data-act="detail" data-gid="${it.gid}"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?'Compensazione':'Serata di '+new Date(it.g.scheduledAt).toLocaleDateString('it-IT',{weekday:'long'})}</b><span class="mut xs" style="display:block">${[it.g.kind==='netting'?'':it.g.location?esc(it.g.location):plist(it.g).length+' giocatori',it.d.paidAmount>0?`pagati ${eur(it.d.paidAmount)} su ${eur(it.d.totalAmount)}`:''].filter(Boolean).join(' · ')}</span></span><b class="num">${eur(it.d.remainingAmount)}</b>${ico('chevr',16)}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
+${open?`<div class="dp-x">${get?`<button class="btn green" style="margin:2px 0 6px" data-act="dppay" data-k="${esc(x.k)}">${ico('check',18)} Segna un incasso da ${esc(x.name)}</button><button class="btn ghost" style="margin:0 0 6px" data-act="dpmove" data-k="${esc(x.k)}">⤳ Gira il credito a un altro</button>`:`<button class="btn green" style="margin:2px 0 6px" data-act="dpgive" data-k="${esc(x.k)}">${ico('check',18)} Paga ${esc(x.name)} · Ho pagato</button>`}${x.items.sort((a,b)=>String(b.g.scheduledAt).localeCompare(String(a.g.scheduledAt))).map(it=>`<button class="li" data-act="detail" data-gid="${it.gid}"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?'Compensazione':'Serata di '+new Date(it.g.scheduledAt).toLocaleDateString('it-IT',{weekday:'long'})}</b><span class="mut xs" style="display:block">${[it.g.kind==='netting'?'':it.g.location?esc(it.g.location):plist(it.g).length+' giocatori',it.d.paidAmount>0?`pagati ${eur(it.d.paidAmount)} su ${eur(it.d.totalAmount)}`:''].filter(Boolean).join(' · ')}</span></span><b class="num">${eur(it.d.remainingAmount)}</b>${ico('chevr',16)}</button>`).join('')}</div>`:''}</div>`}).join('')}</div>`;
 }
 H.dpopen=function(d){const k='dp:'+d.k;F.open[k]=!F.open[k];render()};
 
@@ -8644,7 +8644,7 @@ sheetHtml=function(){
   if(!(SH&&SH.type==='dppay'))return _sheetDpPay();
   const x=personCredits(SH.k);if(!x){SH=null;return ''}
   const perm={can:true,needPin:true},pr=pinReady(perm),pv=parseEur(F.pay.v),many=x.items.length>1;
-  const rows=x.items.map(it=>`<div class="li" style="cursor:default"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?'Compensazione':'Serata'}</b>${oldBadge(it.g.scheduledAt)}${it.d.paidAmount>0?`<span class="mut xs" style="display:block">già dati ${eur(it.d.paidAmount)}</span>`:''}</span><b class="num green">${eur(it.d.remainingAmount)}</b></div>`).join('');
+  const rows=x.items.map(it=>`<div class="li" style="cursor:default"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?(it.g.sub==='move'?'Credito girato':'Compensazione'):'Serata'}</b>${oldBadge(it.g.scheduledAt)}${it.d.paidAmount>0?`<span class="mut xs" style="display:block">già dati ${eur(it.d.paidAmount)}</span>`:''}</span><b class="num green">${eur(it.d.remainingAmount)}</b></div>`).join('');
   return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Incasso da ${esc(x.name)}"><div class="grab"></div><div class="sheet-body">
 <div class="row sp"><h2 style="font-size:22px">Incasso da ${esc(x.name)}</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
 <div class="row" style="gap:12px">${ava(x.name)}<div class="grow"><div class="mut sm">Da riscuotere da ${esc(x.name)}</div><div class="num" style="font-size:30px;font-weight:800;color:var(--green)">${eur(x.tot)}</div></div><button class="btn-s" style="min-height:44px" data-act="nudge" data-k="${esc(x.k)}">${nudgeOk('n:'+x.k)?'🔔 Sollecita':'✓ Sollecitato'}</button></div>
@@ -8789,7 +8789,7 @@ ${F.pay.partial?`<label class="field"><span>Quanto hai dato a ${esc(firstNm(to))
   }
   const x=giveList(s.k);if(!x){SH=null;return ''}
   const it0=x.items[0],pend=sum(x.items.map(it=>claimTot(it.d))),free=x.tot-pend;
-  const rows=x.items.map(it=>`<div class="li" style="cursor:default"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?'Compensazione':'Serata'}</b>${oldBadge(it.g.scheduledAt)}${claimTot(it.d)?`<span class="mut xs" style="display:block">${eurS(claimTot(it.d))} in attesa di conferma</span>`:''}</span><b class="num red">${eur(it.d.remainingAmount)}</b></div>`).join('');
+  const rows=x.items.map(it=>`<div class="li" style="cursor:default"><span class="dtile sm"><b>${dDay(it.g.scheduledAt)}</b><span>${dMon(it.g.scheduledAt)}</span></span><span class="grow"><b>${it.g.kind==='netting'?(it.g.sub==='move'?'Credito girato':'Compensazione'):'Serata'}</b>${oldBadge(it.g.scheduledAt)}${claimTot(it.d)?`<span class="mut xs" style="display:block">${eurS(claimTot(it.d))} in attesa di conferma</span>`:''}</span><b class="num red">${eur(it.d.remainingAmount)}</b></div>`).join('');
   return wrap(`Da dare a ${firstNm(x.name)}`,`<div class="row" style="gap:12px">${ava(x.name)}<div class="grow"><div class="mut sm">${x.items.length===1?`Serata del ${dDay(it0.g.scheduledAt)} ${dMon(it0.g.scheduledAt)}`:`${x.items.length} serate, dal ${dDay(it0.g.scheduledAt)} ${dMon(it0.g.scheduledAt)}`}</div><div class="num" style="font-size:30px;font-weight:800;color:var(--red)">${eur(x.tot)}</div></div></div>
 ${x.items.length>1?`<div class="list">${rows}</div>`:''}
 ${pend?`<div class="box o sm"><b>${eur(pend)} in attesa di conferma</b><div class="mut xs">Hai detto di averli pagati: ${esc(firstNm(x.name))} deve confermare.</div></div>`:''}
@@ -10935,7 +10935,7 @@ afterData=async function(){const r=await _afterDataDeep.apply(this,arguments);
   return r};
 
 /* ===== Aggiornamento automatico (anche per l'app installata sul telefono) ===== */
-const APP_VERSION='1798293246236';
+const APP_VERSION='1798361478162';
 let updShown=false;
 async function checkUpdate(){
   if(updShown||!/^https?:/.test(location.protocol))return;
@@ -14167,6 +14167,116 @@ H.pnblater=()=>{LS.set('pnbLater',String(Date.now()+3*864e5));render()};
 setTimeout(()=>{if(V.name==='home'&&pushBanner())render()},2600);setTimeout(()=>{if(V.name==='home'&&pushBanner())render()},9000);
 const _vHomePN=vHome;
 vHome=function(){const h=_vHomePN();if(TAB()!=='serata')return h;const b=pushBanner();return b?h.replace('<main class="pg">','<main class="pg">'+b):h};
+/* ---------- ospiti senza profilo: i loro saldi li gestisce chi ha aperto il tavolo ---------- */
+const guestSide=(id,nm)=>{if(id==='dealer'||String(nm)==='Dealer')return false;const p=id&&S.players[id];return !p||!isReg(p)};
+const iAmHostOf=gid=>!!(S.me&&S.games[gid]&&S.games[gid].hostId===S.me.id);
+const _debtPermG=debtPerm;
+debtPerm=function(gid,d,down){
+  const r=_debtPermG(gid,d,down);
+  if(r.can)return r;
+  const side=down?guestSide(d.fromPlayerId,d.fromPlayerName):guestSide(d.toPlayerId,d.toPlayerName);
+  if(side&&iAmHostOf(gid))return {can:true,needPin:true,who:'chi ha aperto il tavolo'};
+  if(side){const g=S.games[gid];return {can:false,needPin:true,who:(g&&g.hostId?nmP(g.hostId):'chi ha aperto il tavolo')}}
+  return r;
+};
+const _debtRowG=debtRow;
+debtRow=function(gid,d){
+  let h=_debtRowG(gid,d);
+  const mv=(d.transactions||[]).some(t=>t.status==='MOVED');
+  if(mv&&d.remainingAmount===0&&!d.paidAmount){
+    h=h.replace('<span class="st ok">Pagato</span>','<span class="st" style="color:var(--mut)">Girato</span>').replace(/<button class="link"[^>]*data-act="settle"[^>]*>Modifica<\/button>/,'');
+  }
+  if(mv&&d.remainingAmount>0&&!d.paidAmount){const mvA=sum(d.transactions.filter(t=>t.status==='MOVED').map(t=>t.amount));h=h.replace(`<b class="num amt">${eur(d.totalAmount)}</b>`,`<b class="num amt">${eur(d.remainingAmount)}</b><div class="mut xs">${eur(mvA)} girati</div>`)}
+  const gTo=guestSide(d.toPlayerId,d.toPlayerName),gFrom=guestSide(d.fromPlayerId,d.fromPlayerName);
+  if(iAmHostOf(gid)&&d.remainingAmount>0&&(gTo||gFrom))h=h.replace(/<\/div>$/,`<div class="mut xs" style="margin-top:8px">${esc(gTo?pName(d.toPlayerId,d.toPlayerName):pName(d.fromPlayerId,d.fromPlayerName))} non ha il profilo: questo saldo lo segni tu, che hai aperto il tavolo.</div></div>`);
+  return h;
+};
+
+/* ---------- gira un credito: chi deve ricevere soldi ne passa una parte (o tutto) a un altro ---------- */
+async function moveCredit(k,toId,amt){
+  const x=personCredits(k);if(!x||!(amt>0)||amt>x.tot||!S.players[toId]||F.mvBusy)return;
+  F.mvBusy=true;render();
+  const stop=m=>{F.mvBusy=false;render();if(m)toast(m,'err')};
+  if(!(await authMine()))return stop();
+  const tid='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),now=new Date().toISOString();
+  const first=x.items[0].d,fromId=first.fromPlayerId||null,fromNm=pName(first.fromPlayerId,first.fromPlayerName),toNm=S.players[toId].name;
+  let left=amt;const repl=[];
+  SAVE_QUIET=true;
+  try{
+    for(const it of x.items){
+      if(left<=0)break;let took=0;
+      const ok=await saveGame(it.gid,g=>{
+        const d=(g.debts||[]).find(y=>y.debtId===it.d.debtId);if(!d||!(d.remainingAmount>0))return false;
+        took=0;
+        for(let i=0;i<d.transactions.length&&left-took>0;i++){const t=d.transactions[i];if(t.status!=='PENDING')continue;const need=left-took;
+          if(t.amount<=need){t.status='MOVED';t.movedBy=tid;t.lastUpdated=now;took+=t.amount}
+          else{d.transactions.splice(i,1,{subId:nid('s'),amount:need,status:'MOVED',movedBy:tid,lastUpdated:now},{subId:nid('s'),amount:t.amount-need,status:'PENDING',lastUpdated:now});took+=need;i++}}
+        recompute(d);return took>0?undefined:false;
+      },()=>`Credito girato a ${toNm}: ${eur(took)}`);
+      if(ok&&took>0){left-=took;repl.push({gid:it.gid,debtId:it.d.debtId,amt:took,from:fromNm,to:S.me.name,at:it.g.scheduledAt})}
+    }
+  }finally{SAVE_QUIET=false}
+  const moved=amt-left;if(!(moved>0))return stop('Non è andata: riprova');
+  const doc={kind:'netting',sub:'move',status:'closed',scheduledAt:now,closedAt:now,createdAt:now,hostName:S.me.name,hostId:S.me.id,mvFrom:fromId,mvFromName:fromNm,mvBy:S.me.id,mvTo:toId,players:{},hist:[],replaced:repl,
+    debts:[{debtId:'debt_m1_'+Math.random().toString(36).slice(2,6),fromPlayerName:fromNm,toPlayerName:toNm,fromPlayerId:fromId,toPlayerId:toId,totalAmount:moved,paidAmount:0,remainingAmount:moved,transactions:[{subId:nid('s'),amount:moved,status:'PENDING',lastUpdated:now}]}]};
+  try{await db.doc('games/'+tid).set(doc);S.games[tid]=doc}catch(e){return stop(errMsg(e))}
+  F.mvBusy=false;SH=null;go('detail',tid);toast(`Fatto: ${firstNm(fromNm)} ora deve ${eur(moved)} a ${firstNm(toNm)}`,'ok');
+  pushSend({to:[toId],title:`${S.me.name} ti ha girato un credito di ${eurS(moved)}`,body:`Ora ${fromNm} deve dare ${eur(moved)} a te.`,url:deepUrl('detail',tid),tag:'mv-'+tid});
+  if(fromId)pushSend({to:[fromId],title:`${S.me.name} ha girato ${eurS(moved)} del suo credito a ${toNm}`,body:`Il totale non cambia: quei ${eur(moved)} ora li dai a ${toNm}, non più a ${S.me.name}.`,url:deepUrl('detail',tid),tag:'mv-'+tid});
+}
+async function undoMove(gid){
+  const n=S.games[gid];if(!n||n.sub!=='move')return;
+  if(!(isManager()||(S.me&&n.mvBy===S.me.id))){toast('Solo '+nmP(n.mvBy)+' può annullarlo','err');return}
+  if((n.debts||[]).some(d=>d.paidAmount>0||claimTot(d))){toast('È già stato segnato un pagamento: annulla prima quello.','err');return}
+  if(!arm('mvundo'))return;
+  const gs=[...new Set((n.replaced||[]).map(r=>r.gid))];
+  SAVE_QUIET=true;
+  try{for(const g0 of gs){if(!S.games[g0])continue;await saveGame(g0,g=>{(g.debts||[]).forEach(d=>{let ch=0;d.transactions.forEach(t=>{if(t.status==='MOVED'&&t.movedBy===gid){t.status='PENDING';delete t.movedBy;ch=1}});if(ch)recompute(d)})},()=>'Credito girato annullato')}}
+  finally{SAVE_QUIET=false}
+  try{await db.doc('games/'+gid).delete();delete S.games[gid]}catch(e){toast(errMsg(e),'err');return}
+  go('home');toast('Annullato: il credito torna come prima','ok');
+}
+H.mvundo=d=>undoMove(d.gid);
+const _vNetD=vNettingDetail;
+vNettingDetail=function(){
+  const gid=V.gid,g=S.games[gid];if(!g||g.sub!=='move')return _vNetD();
+  const D=g.debts||[],d=D[0],tot=sum((g.replaced||[]).map(r=>r.amt)),toNm=d?d.toPlayerName:'';
+  const can=isManager()||(S.me&&g.mvBy===S.me.id);
+  return `<div class="wrap">${backBtn('home','Home')}
+<h1>Credito girato</h1><div class="mut sm" style="margin-top:4px">${dDay(g.scheduledAt)} ${dMon(g.scheduledAt)} · ${tHM(g.scheduledAt)}</div>
+<div class="hero stack" style="margin-top:14px;gap:12px;padding:20px;text-align:center">
+<div class="bignum gold" style="font-size:38px">${eur(tot)}</div>
+<div class="sm">${esc(nmP(g.mvBy))} ha girato a <b>${esc(toNm)}</b> questa parte del suo credito verso <b>${esc(g.mvFromName)}</b>.</div>
+<div class="mut xs">Ora ${esc(firstNm(g.mvFromName))} li deve a ${esc(firstNm(toNm))}, non più a ${esc(firstNm(nmP(g.mvBy)))}. Il totale che deve non cambia.</div></div>
+${D.length?`<div class="sec">Da pagare <small>${payCount(D)}</small></div><div class="card stack" style="gap:0;padding:8px 16px 10px">${D.map(x=>debtRow(gid,x)).join('')}</div>`:''}
+<details class="card" style="margin-top:12px"><summary class="mut sm" style="cursor:pointer">Da quali serate (${(g.replaced||[]).length})</summary><div class="stack" style="gap:6px;margin-top:10px">${(g.replaced||[]).map(r=>`<div class="row sp sm"><span>${esc(r.from)} → ${esc(r.to)} <span class="mut xs">· ${dDay(r.at)} ${dMon(r.at)}</span></span><b class="num">${eur(r.amt)}</b></div>`).join('')}</div></details>
+${can?`<div style="text-align:center;margin-top:14px"><button class="link" data-act="mvundo" data-gid="${gid}">${armed.mvundo?'Annulla · tocca ancora per confermare':'Annulla il credito girato'}</button></div>`:''}</div>`;
+};
+H.dpmove=function(d){F.mv={to:null,v:'',all:true,q:''};F.pinp='';openSheet({type:'dpmove',k:d.k})};
+H.mvto=d=>{F.mv.to=d.id;render()};
+H.mvall=d=>{F.mv.all=d.v==='1';render()};
+H.mvok=()=>{const x=SH&&personCredits(SH.k);if(!x)return;moveCredit(SH.k,F.mv.to,F.mv.all?x.tot:parseEur(F.mv.v))};
+const _sheetMv=sheetHtml;
+sheetHtml=function(){
+  if(!(SH&&SH.type==='dpmove'))return _sheetMv();
+  const x=personCredits(SH.k);if(!x){SH=null;return ''}
+  const m=F.mv,fromId=x.items[0].d.fromPlayerId,q=String(m.q||'').trim().toLowerCase();
+  const P=rubrica().filter(p=>p.id!==(S.me&&S.me.id)&&p.id!==fromId&&(!q||p.name.toLowerCase().includes(q)));
+  const a=m.all?x.tot:parseEur(m.v),okA=a>0&&a<=x.tot,perm={can:true,needPin:true},pr=pinReady(perm),toNm=m.to&&S.players[m.to]?S.players[m.to].name:'';
+  return `<div class="back" data-act="closesheet"><div class="sheet ${SH.anim?'anim':''}" role="dialog" aria-label="Gira il credito"><div class="grab"></div><div class="sheet-body">
+<div class="row sp"><h2 style="font-size:22px">Gira il credito</h2><button class="x" data-act="closesheet" aria-label="Chiudi">${ico('close',20)}</button></div>
+<p class="mut sm" style="margin:0">${esc(x.name)} ti deve <b class="green">${eur(x.tot)}</b>. Puoi passarne una parte, o tutto, a un'altra persona: ${esc(firstNm(x.name))} li darà a lei invece che a te.</p>
+<div class="lbl in">Quanto giri</div>
+<div class="seg" style="display:flex"><button class="${m.all?'on':''}" style="flex:1" data-act="mvall" data-v="1">Tutto · ${eur(x.tot)}</button><button class="${m.all?'':'on'}" style="flex:1" data-act="mvall" data-v="0">Una parte</button></div>
+${m.all?'':`<input class="in big-n" id="mv-v" inputmode="decimal" data-bind="mv.v" value="${esc(m.v)}" placeholder="Es. 30,00">${a>x.tot?`<span class="xs red">Al massimo ${eur(x.tot)}</span>`:''}`}
+<div class="lbl in">A chi</div>
+${rubrica().length>8?`<input class="in" id="mv-q" data-bind="mv.q" value="${esc(m.q||'')}" placeholder="🔍 Cerca" autocomplete="off">`:''}
+<div class="pgrid">${P.map(p=>`<button class="pick ${m.to===p.id?'on':''}" data-act="mvto" data-id="${p.id}">${ava(p.name,'xs')}<span class="pnm">${esc(p.name)}${p.reg?'':'<i class="gst">ospite</i>'}</span><span class="tick">${ico('check',14)}</span></button>`).join('')||'<div class="mut sm">Nessuno.</div>'}</div>
+${okA&&toNm?`<div class="box g sm"><b>Dopo:</b> ${esc(firstNm(x.name))} deve ${eur(x.tot-a)} a te e ${eur(a)} a ${esc(toNm)}.</div>`:''}
+${pinField(perm)}
+<button class="btn" data-act="mvok" ${okA&&toNm&&pr&&!F.mvBusy?'':'disabled'}>${F.mvBusy?'Un attimo…':okA&&toNm?`Gira ${eur(a)} a ${esc(firstNm(toNm))}`:'Scegli importo e persona'}</button>
+</div></div></div>`;
+};
 </script>
 
 
